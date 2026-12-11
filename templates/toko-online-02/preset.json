@@ -1,0 +1,84 @@
+{
+  "site": {
+    "name": "TeknoMart Official",
+    "tagline": "Toko Elektronik, Gadget & Aksesoris Bergaransi Resmi",
+    "logoUrl": "./templates/toko-online-2/logo.svg",
+    "template": "toko-online-2",
+    "managementMode": "self",
+    "layoutMode": "full",
+    "primaryColor": "#f28b00",
+    "accentColor": "#dc2626",
+    "whatsapp": "6281234567890"
+  },
+  "blocks": [
+    {
+      "id": "blk-banner-1",
+      "type": "banner",
+      "slot": "header",
+      "enabled": true,
+      "data": {
+        "badge": "GARANSI RESMI",
+        "text": "Promo gadget, laptop & aksesoris original • Konsultasi spesifikasi langsung via WhatsApp.",
+        "ctaLabel": "Buka Halaman Full Template",
+        "ctaUrl": "./templates/toko-online-2/index.html"
+      }
+    },
+    {
+      "id": "blk-hero-1",
+      "type": "hero",
+      "slot": "main",
+      "enabled": true,
+      "data": {
+        "title": "Pusat Elektronik, Smartphone, Laptop & Aksesoris Resmi",
+        "subtitle": "Produk original bergaransi resmi, pengiriman aman dengan bubble wrap tebal, dan layanan konsultasi cepat via WhatsApp.",
+        "ctaLabel": "Lihat Katalog Gadget",
+        "ctaUrl": "#katalog",
+        "imageUrl": "./templates/toko-online-2/img/product-1.png"
+      }
+    },
+    {
+      "id": "blk-catalog-1",
+      "type": "catalog",
+      "slot": "main",
+      "enabled": true,
+      "data": {
+        "heading": "Produk Elektronik Unggulan",
+        "items": [
+          {
+            "title": "Tablet Kerja & Belajar 11 Inch",
+            "price": "Rp3.890.000",
+            "description": "Layar jernih, baterai tahan seharian, garansi resmi 1 tahun."
+          },
+          {
+            "title": "Kamera Mirrorless Vlog 4K",
+            "price": "Rp7.450.000",
+            "description": "Cocok untuk konten kreator dan dokumentasi bisnis UMKM."
+          },
+          {
+            "title": "Smartwatch Pro AMOLED",
+            "price": "Rp699.000",
+            "description": "Pantau kesehatan & notifikasi WhatsApp langsung dari pergelangan tangan."
+          },
+          {
+            "title": "Paket Aksesoris Fast Charging 65W",
+            "price": "Rp185.000",
+            "description": "Kepala charger GaN + kabel Type-C original bergaransi."
+          }
+        ]
+      }
+    },
+    {
+      "id": "blk-social-1",
+      "type": "social",
+      "slot": "footer",
+      "enabled": true,
+      "data": {
+        "heading": "Konsultasi & Order via WhatsApp",
+        "instagram": "",
+        "tiktok": "",
+        "facebook": "",
+        "whatsappText": "Halo TeknoMart, saya ingin tanya stok & harga produk elektronik"
+      }
+    }
+  ]
+}

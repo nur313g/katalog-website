@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="id" dir="ltr" data-bs-theme="auto">
+<head>
+  <script src="./assets/js/color-modes.js"></script>
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KiloanKu Laundry — Jasa Laundry Kiloan &amp; Antar-Jemput Terpercaya</title>
+  <meta
+    name="description"
+    content="Jasa laundry kiloan reguler, express 24 jam, cuci satuan bed cover &amp; sepatu, dengan layanan gratis antar-jemput dan kalkulator estimasi berat ke WhatsApp."
+  />
+  <meta name="keywords" content="laundry kiloan, laundry antar jemput, laundry express, cuci bed cover, cuci sepatu" />
+
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/logo/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/logo/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./assets/logo/favicon-16x16.png" />
+  <link rel="icon" type="image/x-icon" href="./assets/logo/favicon.ico" />
+  <link rel="manifest" href="./assets/logo/site.webmanifest" />
+
+  <link rel="stylesheet" href="./assets/libraries/aos/aos.css" />
+  <link rel="stylesheet" href="./assets/css/main.min.css" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body>
+  <div class="loader-wrapper">
+    <div class="spinner-border text-primary p-5" role="status">
+      <span class="visually-hidden">Memuat...</span>
+    </div>
+  </div>
+
+  <!-- Header & Navigasi -->
+  <header class="navigation position-sticky top-0 w-100 bg-body-tertiary shadow-sm border-bottom border-light border-opacity-10">
+    <nav class="navbar navbar-expand-xl" aria-label="Navigasi Utama">
+      <div class="container py-1">
+        <a href="#beranda" class="navbar-brand d-flex align-items-center gap-2">
+          <img src="./assets/logo/logo.png" height="38" alt="Logo KiloanKu Laundry" />
+          <span class="fw-bold fs-5">KiloanKu</span>
+        </a>
+
+        <div class="dropdown ms-3 order-last">
+          <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+            <symbol id="check2" viewBox="0 0 16 16">
+              <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z" />
+            </symbol>
+            <symbol id="circle-half" viewBox="0 0 16 16">
+              <path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z" />
+            </symbol>
+            <symbol id="moon-stars-fill" viewBox="0 0 16 16">
+              <path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z" />
+            </symbol>
+            <symbol id="sun-fill" viewBox="0 0 16 16">
+              <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8z" />
+            </symbol>
+          </svg>
+
+          <button
+            class="btn btn-primary text-white btn-sm rounded dropdown-toggle d-flex align-items-center"
+            id="bd-theme"
+            type="button"
+            aria-expanded="false"
+            data-bs-toggle="dropdown"
+            aria-label="Ubah tema tampilan"
+          >
+            <svg fill="currentColor" class="bi my-1 theme-icon-active" width="1em" height="1em"><use href="#circle-half"></use></svg>
+            <span class="visually-hidden" id="bd-theme-text">Tema</span>
+          </button>
+
+          <ul class="p-1 dropdown-menu dropdown-menu-end end-0 rounded-3 shadow bg-body-tertiary" style="--bs-dropdown-min-width: 9rem;" aria-labelledby="bd-theme-text">
+            <li>
+              <button type="button" class="dropdown-item rounded-1 d-flex align-items-center" data-bs-theme-value="light">
+                <svg fill="currentColor" class="bi me-2 opacity-50 theme-icon" width="1em" height="1em"><use href="#sun-fill"></use></svg>
+                Terang
+                <svg fill="currentColor" class="bi ms-auto d-none" width="1em" height="1em"><use href="#check2"></use></svg>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="dropdown-item rounded-1 d-flex align-items-center" data-bs-theme-value="dark">
+                <svg fill="currentColor" class="bi me-2 opacity-50 theme-icon" width="1em" height="1em"><use href="#moon-stars-fill"></use></svg>
+                Gelap
+                <svg fill="currentColor" class="bi ms-auto d-none" width="1em" height="1em"><use href="#check2"></use></svg>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="dropdown-item rounded-1 d-flex align-items-center active" data-bs-theme-value="auto">
+                <svg fill="currentColor" class="bi me-2 opacity-50 theme-icon" width="1em" height="1em"><use href="#circle-half"></use></svg>
+                Otomatis
+                <svg fill="currentColor" class="bi ms-auto d-none" width="1em" height="1em"><use href="#check2"></use></svg>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <button
+          class="navbar-toggler ms-auto"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#offcanvasNavbar2"
+          aria-controls="offcanvasNavbar2"
+          aria-label="Buka menu navigasi"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar2" aria-labelledby="offcanvasNavbar2Label">
+          <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title fw-bold" id="offcanvasNavbar2Label">KiloanKu Laundry</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
+          </div>
+          <div class="offcanvas-body align-items-center">
+            <ul class="navbar-nav justify-content-center flex-grow-1 gap-xl-3">
+              <li class="nav-item"><a class="nav-link fw-semibold" href="#beranda">Beranda</a></li>
+              <li class="nav-item"><a class="nav-link fw-semibold" href="#paket-kiloan">Paket Kiloan</a></li>
+              <li class="nav-item"><a class="nav-link fw-semibold" href="#layanan-satuan">Layanan Satuan</a></li>
+              <li class="nav-item"><a class="nav-link fw-semibold" href="#kalkulator-wa">Kalkulator WA</a></li>
+              <li class="nav-item"><a class="nav-link fw-semibold" href="#area-jemput">Area Jemput</a></li>
+              <li class="nav-item"><a class="nav-link fw-semibold" href="#kontak">Kontak</a></li>
+            </ul>
+            <div class="mt-3 mt-xl-0">
+              <a
+                href="https://wa.me/6281234567890?text=Halo%20KiloanKu%20Laundry%2C%20saya%20ingin%20pesan%20jemput%20cucian."
+                target="_blank"
+                rel="noopener"
+                class="btn btn-primary text-white fw-semibold px-4 rounded-pill"
+              >
+                Pesan Jemput WA
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="beranda" class="overflow-hidden position-relative py-5 py-lg-7">
+      <img
+        src="./assets/img/bg/bg1.jpg"
+        class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
+        style="z-index: -2;"
+        alt="Proses laundry kiloan bersih dan rapi"
+      />
+      <div
+        class="position-absolute top-0 start-0 w-100 h-100 bg-dark bg-opacity-75"
+        style="z-index: -1;"
+      ></div>
+
+      <div class="container py-5 text-white">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7" data-aos="fade-up">
+            <span class="badge bg-primary text-white rounded-pill px-3 py-2 mb-3">
+              Gratis Antar-Jemput • 1 Mesin 1 Pelanggan
+            </span>
+            <h1 class="display-4 fw-bold lh-sm mb-3">
+              Laundry Kiloan Bersih, Wangi &amp; Siap Antar-Jemput
+            </h1>
+            <p class="lead text-white-50 mb-4">
+              Tidak sempat mencuci? Serahkan cucian harian keluarga, anak kos, maupun perlengkapan rumah tangga kepada tim KiloanKu. Cuci higienis, setrika uap rapi, dan tepat waktu.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="#kalkulator-wa" class="btn btn-primary btn-lg text-white fw-semibold px-4 rounded-pill">
+                Hitung Estimasi &amp; Pesan WA
+              </a>
+              <a href="#paket-kiloan" class="btn btn-outline-light btn-lg fw-semibold px-4 rounded-pill">
+                Lihat Daftar Harga
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-5" data-aos="fade-left">
+            <div class="card border-0 shadow-lg rounded-4 bg-body text-body p-4">
+              <h2 class="h5 fw-bold mb-3">Kenapa Pelanggan Memilih Kami?</h2>
+              <ul class="list-unstyled mb-0 d-grid gap-3">
+                <li class="d-flex gap-3 align-items-start">
+                  <span class="badge bg-primary-subtle text-primary rounded-pill p-2">01</span>
+                  <div>
+                    <strong>1 Mesin 1 Pelanggan</strong>
+                    <div class="small text-body-secondary">Pakaian Anda tidak pernah dicampur dengan pelanggan lain.</div>
+                  </div>
+                </li>
+                <li class="d-flex gap-3 align-items-start">
+                  <span class="badge bg-primary-subtle text-primary rounded-pill p-2">02</span>
+                  <div>
+                    <strong>Gratis Antar-Jemput</strong>
+                    <div class="small text-body-secondary">Kurir siap menjemput dan mengantar sesuai jadwal pilihan Anda.</div>
+                  </div>
+                </li>
+                <li class="d-flex gap-3 align-items-start">
+                  <span class="badge bg-primary-subtle text-primary rounded-pill p-2">03</span>
+                  <div>
+                    <strong>Detergen &amp; Pewangi Premium</strong>
+                    <div class="small text-body-secondary">Bersih maksimal, wangi tahan lama, dan lembut di kulit.</div>
+                  </div>
+                </li>
+                <li class="d-flex gap-3 align-items-start">
+                  <span class="badge bg-primary-subtle text-primary rounded-pill p-2">04</span>
+                  <div>
+                    <strong>Garansi Tepat Waktu</strong>
+                    <div class="small text-body-secondary">Layanan reguler hingga kilat 6 jam dengan notifikasi WhatsApp.</div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paket Harga Kiloan Reguler & Express -->
+    <section id="paket-kiloan" class="py-5 py-lg-6 bg-body-tertiary">
+      <div class="container py-3">
+        <div class="text-center mx-auto mb-5" style="max-width: 680px;" data-aos="fade-up">
+          <span class="text-primary fw-semibold text-uppercase small">Paket Harga Kiloan</span>
+          <h2 class="display-6 fw-bold mt-2">Pilih Paket Reguler atau Express</h2>
+          <p class="text-body-secondary mb-0">
+            Minimal order 3 kg untuk layanan antar-jemput. Harga transparan tanpa biaya tersembunyi.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-xl-3" data-aos="fade-up">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-4">
+              <span class="badge bg-secondary-subtle text-secondary-emphasis align-self-start mb-3">Reguler 2–3 Hari</span>
+              <h3 class="h5 fw-bold">Cuci Kering Lipat</h3>
+              <div class="display-6 fw-bold text-primary my-2">Rp6.000<small class="fs-6 text-body-secondary fw-normal">/kg</small></div>
+              <p class="small text-body-secondary">Cocok untuk pakaian santai, kaos, dan cucian harian tanpa setrika.</p>
+              <ul class="list-unstyled small d-grid gap-2 mb-4">
+                <li>✓ Cuci bersih 1 mesin 1 pelanggan</li>
+                <li>✓ Pengeringan mesin 100%</li>
+                <li>✓ Lipat rapi + pewangi</li>
+              </ul>
+              <a
+                href="https://wa.me/6281234567890?text=Halo%20KiloanKu%2C%20saya%20mau%20pesan%20Paket%20Reguler%20Cuci%20Kering%20Lipat%20(Rp6.000%2Fkg)."
+                target="_blank"
+                rel="noopener"
+                class="btn btn-outline-primary rounded-pill mt-auto fw-semibold"
+              >
+                Pesan Paket Ini
+              </a>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-xl-3" data-aos="fade-up" data-aos-delay="100">
+            <div class="card h-100 border-primary border-2 shadow rounded-4 p-4 position-relative">
+              <span class="badge bg-primary text-white align-self-start mb-3">Paling Laris • 2 Hari</span>
+              <h3 class="h5 fw-bold">Reguler Komplit</h3>
+              <div class="display-6 fw-bold text-primary my-2">Rp7.500<small class="fs-6 text-body-secondary fw-normal">/kg</small></div>
+              <p class="small text-body-secondary">Cuci bersih, kering higienis, dan setrika uap rapi siap masuk lemari.</p>
+              <ul class="list-unstyled small d-grid gap-2 mb-4">
+                <li>✓ Cuci + Setrika Uap + Lipat/Gantung</li>
+                <li>✓ Detergen &amp; pelembut premium</li>
+                <li>✓ Gratis antar-jemput (min. 3 kg)</li>
+              </ul>
+              <a
+                href="https://wa.me/6281234567890?text=Halo%20KiloanKu%2C%20saya%20mau%20pesan%20Paket%20Reguler%20Komplit%20Cuci%20Setrika%20(Rp7.500%2Fkg)."
+                target="_blank"
+                rel="noopener"
+                class="btn btn-primary text-white rounded-pill mt-auto fw-semibold"
+              >
+                Pesan Paket Ini
+              </a>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-xl-3" data-aos="fade-up" data-aos-delay="200">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-4">
+              <span class="badge bg-warning-subtle text-warning-emphasis align-self-start mb-3">Express 24 Jam</span>
+              <h3 class="h5 fw-bold">Express 1 Hari</h3>
+              <div class="display-6 fw-bold text-primary my-2">Rp12.000<small class="fs-6 text-body-secondary fw-normal">/kg</small></div>
+              <p class="small text-body-secondary">Prioritas pengerjaan selesai dalam 24 jam sejak kurir menjemput.</p>
+              <ul class="list-unstyled small d-grid gap-2 mb-4">
+                <li>✓ Selesai maksimal 24 jam</li>
+                <li>✓ Cuci + Setrika Uap rapi</li>
+                <li>✓ Notifikasi siap antar via WA</li>
+              </ul>
+              <a
+                href="https://wa.me/6281234567890?text=Halo%20KiloanKu%2C%20saya%20mau%20pesan%20Paket%20Express%2024%20Jam%20(Rp12.000%2Fkg)."
+                target="_blank"
+                rel="noopener"
+                class="btn btn-outline-primary rounded-pill mt-auto fw-semibold"
+              >
+                Pesan Paket Ini
+              </a>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-xl-3" data-aos="fade-up" data-aos-delay="300">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-4">
+              <span class="badge bg-danger-subtle text-danger-emphasis align-self-start mb-3">Kilat 6 Jam</span>
+              <h3 class="h5 fw-bold">Super Kilat Same Day</h3>
+              <div class="display-6 fw-bold text-primary my-2">Rp18.000<small class="fs-6 text-body-secondary fw-normal">/kg</small></div>
+              <p class="small text-body-secondary">Untuk kebutuhan mendadak, jemput pagi dan antar kembali sore hari.</p>
+              <ul class="list-unstyled small d-grid gap-2 mb-4">
+                <li>✓ Selesai dalam 6 jam</li>
+                <li>✓ Penanganan prioritas mesin khusus</li>
+                <li>✓ Kemasan anti-kusut &amp; wangi</li>
+              </ul>
+              <a
+                href="https://wa.me/6281234567890?text=Halo%20KiloanKu%2C%20saya%20mau%20pesan%20Paket%20Super%20Kilat%206%20Jam%20(Rp18.000%2Fkg)."
+                target="_blank"
+                rel="noopener"
+                class="btn btn-outline-primary rounded-pill mt-auto fw-semibold"
+              >
+                Pesan Paket Ini
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Layanan Satuan Bed Cover & Sepatu -->
+    <section id="layanan-satuan" class="py-5 py-lg-6">
+      <div class="container py-3">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-5" data-aos="fade-right">
+            <img
+              src="./assets/img/bg/bg2.jpg"
+              class="img-fluid rounded-4 shadow"
+              alt="Layanan cuci satuan bed cover dan sepatu"
+            />
+          </div>
+          <div class="col-lg-7" data-aos="fade-left">
+            <span class="text-primary fw-semibold text-uppercase small">Layanan Satuan Khusus</span>
+            <h2 class="display-6 fw-bold mt-2 mb-3">Cuci Satuan Bed Cover, Selimut &amp; Sepatu</h2>
+            <p class="text-body-secondary mb-4">
+              Item besar dan bahan sensitif ditangani terpisah dengan deterjen khusus agar bentuk, warna, dan serat kain tetap terjaga.
+            </p>
+
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <div class="p-3 rounded-3 border bg-body-tertiary h-100">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <strong>Bed Cover (Single / Double / King)</strong>
+                    <span class="badge bg-primary">Mulai Rp25.000</span>
+                  </div>
+                  <p class="small text-body-secondary mb-0">Cuci anti-tungau, pengeringan sempurna bebas bau apek, dikemas tas plastik rapi.</p>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="p-3 rounded-3 border bg-body-tertiary h-100">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <strong>Cuci Sepatu (Deep Clean)</strong>
+                    <span class="badge bg-primary">Mulai Rp30.000</span>
+                  </div>
+                  <p class="small text-body-secondary mb-0">Aman untuk sneakers, kanvas, mesh, maupun suede dengan sikat halus &amp; pengeringan suhu ruang.</p>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="p-3 rounded-3 border bg-body-tertiary h-100">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <strong>Selimut &amp; Sprei Set</strong>
+                    <span class="badge bg-primary">Mulai Rp15.000</span>
+                  </div>
+                  <p class="small text-body-secondary mb-0">Bersih higienis dan lembut, cocok untuk pergantian sprei mingguan keluarga.</p>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="p-3 rounded-3 border bg-body-tertiary h-100">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <strong>Jas, Kebaya &amp; Tas Ransel</strong>
+                    <span class="badge bg-primary">Mulai Rp25.000</span>
+                  </div>
+                  <p class="small text-body-secondary mb-0">Perawatan khusus bahan halus, termasuk setrika uap gantung dan cover pelindung.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kalkulator Estimasi Berat Cucian ke WhatsApp -->
+    <section id="kalkulator-wa" class="py-5 py-lg-6 bg-body-tertiary">
+      <div class="container py-3">
+        <div class="row g-5 align-items-start">
+          <div class="col-lg-5" data-aos="fade-up">
+            <span class="text-primary fw-semibold text-uppercase small">Kalkulator Order</span>
+            <h2 class="display-6 fw-bold mt-2 mb-3">Hitung Estimasi Berat &amp; Pesan ke WhatsApp</h2>
+            <p class="text-body-secondary mb-4">
+              Perkirakan total biaya cucian Anda sebelum kurir menjemput. Berat akhir akan ditimbang ulang secara transparan saat penjemputan.
+            </p>
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-body">
+              <h3 class="h6 fw-bold mb-3">Panduan Perkiraan Berat Cucian</h3>
+              <ul class="list-unstyled small text-body-secondary d-grid gap-2 mb-0">
+                <li>• 15 potong baju harian (kaos &amp; celana tipis) ≈ <strong>3 kg</strong></li>
+                <li>• 1 keranjang laundry ukuran sedang ≈ <strong>4 – 5 kg</strong></li>
+                <li>• 5 celana jeans + 5 jaket/hoodie ≈ <strong>5 – 6 kg</strong></li>
+                <li>• Minimal order layanan antar-jemput: <strong>3 kg</strong></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-lg-7" data-aos="fade-up" data-aos-delay="100">
+            <form id="laundry-calc-form" class="card border-0 shadow rounded-4 p-4 p-md-5 bg-body">
+              <div class="row g-3">
+                <div class="col-md-7">
+                  <label for="calc-package" class="form-label fw-semibold">Pilih Paket Kiloan</label>
+                  <select id="calc-package" class="form-select">
+                    <option value="6000">Reguler Cuci Kering Lipat (Rp6.000/kg)</option>
+                    <option value="7500" selected>Reguler Komplit Cuci Setrika (Rp7.500/kg)</option>
+                    <option value="12000">Express 24 Jam Cuci Setrika (Rp12.000/kg)</option>
+                    <option value="18000">Super Kilat 6 Jam (Rp18.000/kg)</option>
+                  </select>
+                </div>
+
+                <div class="col-md-5">
+                  <label for="calc-weight" class="form-label fw-semibold">Perkiraan Berat (kg)</label>
+                  <div class="input-group">
+                    <button type="button" class="btn btn-outline-secondary" data-step-target="calc-weight" data-step-delta="-1">-</button>
+                    <input id="calc-weight" type="number" class="form-control text-center" min="0" step="1" value="3" />
+                    <button type="button" class="btn btn-outline-secondary" data-step-target="calc-weight" data-step-delta="1">+</button>
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label fw-semibold mb-2">Tambahan Layanan Satuan (Opsional)</label>
+                  <div class="row g-2">
+                    <div class="col-sm-4">
+                      <div class="p-2 border rounded-3">
+                        <div class="small fw-semibold">Bed Cover (Rp30rb)</div>
+                        <input id="calc-bedcover" type="number" class="form-control form-control-sm mt-1" min="0" value="0" aria-label="Jumlah Bed Cover" />
+                      </div>
+                    </div>
+                    <div class="col-sm-4">
+                      <div class="p-2 border rounded-3">
+                        <div class="small fw-semibold">Sepatu (Rp35rb)</div>
+                        <input id="calc-shoes" type="number" class="form-control form-control-sm mt-1" min="0" value="0" aria-label="Jumlah Sepatu" />
+                      </div>
+                    </div>
+                    <div class="col-sm-4">
+                      <div class="p-2 border rounded-3">
+                        <div class="small fw-semibold">Selimut (Rp18rb)</div>
+                        <input id="calc-blanket" type="number" class="form-control form-control-sm mt-1" min="0" value="0" aria-label="Jumlah Selimut" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="calc-zone" class="form-label fw-semibold">Zona Area Jemput</label>
+                  <select id="calc-zone" class="form-select">
+                    <option value="Zona 1 - Sukun & Sekitarnya">Zona 1 — Sukun &amp; Sekitarnya</option>
+                    <option value="Zona 1 - Klojen & Pusat Kota">Zona 1 — Klojen &amp; Pusat Kota</option>
+                    <option value="Zona 1 - Lowokwaru & Area Kampus">Zona 1 — Lowokwaru &amp; Area Kampus</option>
+                    <option value="Zona 2 - Blimbing & Kedungkandang">Zona 2 — Blimbing &amp; Kedungkandang</option>
+                  </select>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="calc-pickup" class="form-label fw-semibold">Opsi Antar-Jemput</label>
+                  <select id="calc-pickup" class="form-select">
+                    <option value="0" selected>Gratis Antar-Jemput (Zona 1, min. 3 kg)</option>
+                    <option value="5000">Antar-Jemput Zona 2 (+Rp5.000)</option>
+                    <option value="0">Antar &amp; Ambil Sendiri di Outlet (Gratis)</option>
+                  </select>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="calc-name" class="form-label fw-semibold">Nama Anda</label>
+                  <input id="calc-name" type="text" class="form-control" placeholder="Contoh: Ibu Rina / Budi" required />
+                </div>
+
+                <div class="col-md-6">
+                  <label for="calc-address" class="form-label fw-semibold">Alamat Jemput</label>
+                  <input id="calc-address" type="text" class="form-control" placeholder="Jalan, nomor rumah, atau nama kos" required />
+                </div>
+
+                <div class="col-12">
+                  <label for="calc-note" class="form-label fw-semibold">Catatan Khusus (Opsional)</label>
+                  <input id="calc-note" type="text" class="form-control" placeholder="Contoh: pisahkan baju putih, jemput jam 10 pagi" />
+                </div>
+
+                <div class="col-12">
+                  <div class="p-3 rounded-3 bg-primary-subtle border border-primary-subtle">
+                    <div class="d-flex justify-content-between small mb-1">
+                      <span>Estimasi Kiloan:</span>
+                      <strong id="summary-kilo">Rp22.500 (3 kg)</strong>
+                    </div>
+                    <div class="d-flex justify-content-between small mb-1">
+                      <span>Layanan Satuan:</span>
+                      <strong id="summary-unit">Rp0</strong>
+                    </div>
+                    <div class="d-flex justify-content-between small mb-2">
+                      <span>Biaya Antar-Jemput:</span>
+                      <strong id="summary-delivery">Gratis</strong>
+                    </div>
+                    <hr class="my-2" />
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="fw-bold">Estimasi Total Biaya:</span>
+                      <span id="summary-total" class="fs-4 fw-bold text-primary">Rp22.500</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <button id="calc-wa-submit" type="submit" class="btn btn-primary btn-lg text-white w-100 rounded-pill fw-semibold">
+                    Kirim Order &amp; Jadwalkan Jemput ke WhatsApp
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Area Jangkauan Antar-Jemput -->
+    <section id="area-jemput" class="py-5 py-lg-6">
+      <div class="container py-3">
+        <div class="text-center mx-auto mb-5" style="max-width: 680px;" data-aos="fade-up">
+          <span class="text-primary fw-semibold text-uppercase small">Jangkauan Kurir</span>
+          <h2 class="display-6 fw-bold mt-2">Area Jangkauan &amp; Jadwal Antar-Jemput</h2>
+          <p class="text-body-secondary mb-0">
+            Kurir kami beroperasi setiap hari Senin – Minggu untuk memastikan cucian Anda dijemput dan diantar tepat waktu.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4" data-aos="fade-up">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-4 bg-body-tertiary">
+              <span class="badge bg-success-subtle text-success-emphasis align-self-start mb-3">Zona 1 • Gratis Ongkir</span>
+              <h3 class="h5 fw-bold">Area Dalam Kota &amp; Kampus</h3>
+              <p class="small text-body-secondary mb-3">Gratis antar-jemput untuk minimal order 3 kg atau transaksi minimal Rp22.500.</p>
+              <ul class="list-unstyled small d-grid gap-1 mb-0">
+                <li>• Kecamatan Sukun &amp; sekitarnya</li>
+                <li>• Kecamatan Klojen &amp; Alun-Alun</li>
+                <li>• Lowokwaru, Dinoyo &amp; Area Kampus</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-4 bg-body-tertiary">
+              <span class="badge bg-info-subtle text-info-emphasis align-self-start mb-3">Zona 2 • Subsidi Ongkir</span>
+              <h3 class="h5 fw-bold">Area Perumahan &amp; Sekitar</h3>
+              <p class="small text-body-secondary mb-3">Ongkir flat Rp5.000 per penjemputan, atau gratis jika order minimal 7 kg.</p>
+              <ul class="list-unstyled small d-grid gap-1 mb-0">
+                <li>• Kecamatan Blimbing &amp; Sawojajar</li>
+                <li>• Kedungkandang &amp; Gadang</li>
+                <li>• Cluster perumahan radius 3–7 km</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-4 bg-body-tertiary">
+              <span class="badge bg-primary-subtle text-primary align-self-start mb-3">3 Sesi Harian</span>
+              <h3 class="h5 fw-bold">Jadwal Penjemputan Kurir</h3>
+              <p class="small text-body-secondary mb-3">Pilih jam penjemputan yang paling sesuai dengan aktivitas Anda:</p>
+              <ul class="list-unstyled small d-grid gap-1 mb-0">
+                <li>• <strong>Sesi Pagi:</strong> 08.00 – 11.00 WIB</li>
+                <li>• <strong>Sesi Siang:</strong> 13.00 – 16.00 WIB</li>
+                <li>• <strong>Sesi Sore:</strong> 16.30 – 19.30 WIB</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimoni Pelanggan -->
+    <section class="py-5 py-lg-6 bg-body-tertiary">
+      <div class="container py-3">
+        <div class="text-center mx-auto mb-5" style="max-width: 640px;" data-aos="fade-up">
+          <span class="text-primary fw-semibold text-uppercase small">Testimoni Pelanggan</span>
+          <h2 class="display-6 fw-bold mt-2">Dipercaya Keluarga &amp; Anak Kos</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4" data-aos="fade-up">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-4 bg-body">
+              <p class="small text-body-secondary mb-4">
+                "Sudah langganan 8 bulan. Hasil lipatannya rapi, wanginya lembut tidak bikin pusing, dan kurirnya selalu konfirmasi dulu lewat WA."
+              </p>
+              <div class="d-flex align-items-center gap-3 mt-auto">
+                <img src="./assets/img/small-team/st1.jpg" width="44" height="44" class="rounded-circle object-fit-cover" alt="Foto Nadia" />
+                <div>
+                  <strong class="d-block small">Nadia Putri</strong>
+                  <small class="text-body-secondary">Ibu Rumah Tangga, Sukun</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-4 bg-body">
+              <p class="small text-body-secondary mb-4">
+                "Paket Express 24 jam sangat membantu waktu butuh kemeja kerja mendadak. Harganya jelas dan tidak pernah tertukar."
+              </p>
+              <div class="d-flex align-items-center gap-3 mt-auto">
+                <img src="./assets/img/small-team/st2.jpg" width="44" height="44" class="rounded-circle object-fit-cover" alt="Foto Dimas" />
+                <div>
+                  <strong class="d-block small">Dimas Pratama</strong>
+                  <small class="text-body-secondary">Karyawan Swasta, Klojen</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-4 bg-body">
+              <p class="small text-body-secondary mb-4">
+                "Kalkulator estimasi di websitenya enak banget, jadi langsung tahu perkiraan biaya cuci kiloan sekalian bed cover."
+              </p>
+              <div class="d-flex align-items-center gap-3 mt-auto">
+                <img src="./assets/img/small-team/st3.jpg" width="44" height="44" class="rounded-circle object-fit-cover" alt="Foto Raka" />
+                <div>
+                  <strong class="d-block small">Raka Wijaya</strong>
+                  <small class="text-body-secondary">Mahasiswa, Lowokwaru</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer & Kontak -->
+  <footer id="kontak" class="py-5 border-top bg-body">
+    <div class="container">
+      <div class="row g-4 justify-content-between align-items-center">
+        <div class="col-lg-5">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <img src="./assets/logo/logo.png" height="34" alt="Logo KiloanKu" />
+            <strong class="fs-5">KiloanKu Laundry</strong>
+          </div>
+          <p class="small text-body-secondary mb-1">
+            Jl. Merdeka Barat No. 45, Sukun, Malang • Buka Setiap Hari 07.00 – 21.00 WIB
+          </p>
+          <p class="small text-body-secondary mb-0">
+            WhatsApp: <a href="https://wa.me/6281234567890" target="_blank" rel="noopener">0812-3456-7890</a>
+          </p>
+        </div>
+
+        <div class="col-lg-6 text-lg-end">
+          <div class="d-flex flex-wrap gap-3 justify-content-lg-end mb-2 small">
+            <a href="#paket-kiloan" class="text-decoration-none">Paket Kiloan</a>
+            <a href="#layanan-satuan" class="text-decoration-none">Layanan Satuan</a>
+            <a href="#kalkulator-wa" class="text-decoration-none">Kalkulator WA</a>
+            <a href="#area-jemput" class="text-decoration-none">Area Jemput</a>
+          </div>
+          <small class="text-body-secondary">
+            &copy; <span class="current-year"></span> KiloanKu Laundry. Semua hak dilindungi.
+          </small>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="btn btn-primary text-white btn-back-to-top rounded-circle shadow position-fixed bottom-0 end-0 m-4 align-items-center justify-content-center" style="display: none; width: 44px; height: 44px;" aria-label="Kembali ke atas">
+    ↑
+  </button>
+
+  <script src="./assets/libraries/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="./assets/libraries/aos/aos.js"></script>
+  <script src="./assets/js/scripts.js"></script>
+  <script src="./assets/js/laundry-calculator.js"></script>
+</body>
+</html>

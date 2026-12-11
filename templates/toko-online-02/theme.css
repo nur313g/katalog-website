@@ -1,0 +1,14 @@
+/* Template Toko Elektronik, Gadget & Aksesoris (TeknoMart) */
+:root {
+  --bg: #fff7ed;
+  --surface: #ffffff;
+  --text: #1c1917;
+  --muted: #57534e;
+  --border: #fed7aa;
+  --radius: 12px;
+}
+
+.site-header-bar {
+  background: linear-gradient(120deg, var(--primary), #9a3412);
+  color: #ffffff;
+}

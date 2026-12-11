@@ -1,0 +1,161 @@
+{
+  "brand": {
+    "name": "Katalog Website Siap Pakai",
+    "whatsapp": "6285325730777",
+    "defaultMessage": "Halo, saya tertarik dengan template {name} ({category}). Bisa info detailnya?"
+  },
+  "categories": [
+    "Semua",
+    "Laundry & Jasa",
+    "Kuliner & Kafe",
+    "Toko & Retail",
+    "Properti & Konstruksi",
+    "Jasa & Kreatif"
+  ],
+  "templates": [
+    {
+      "id": "laundry-01",
+      "name": "Laundry 01",
+      "category": "Laundry & Jasa",
+      "status": "ready",
+      "demoUrl": "./templates/laundry-01/index.html",
+      "previewConfig": null,
+      "notes": "Sudah diekstrak, tampil sesuai aslinya"
+    },
+    {
+      "id": "laundry-02",
+      "name": "Laundry 02",
+      "category": "Laundry & Jasa",
+      "status": "ready",
+      "demoUrl": "./templates/laundry-02/index.html",
+      "previewConfig": null,
+      "notes": "Sudah diekstrak, tampil sesuai aslinya"
+    },
+    {
+      "id": "laundry-03",
+      "name": "Laundry 03",
+      "category": "Laundry & Jasa",
+      "status": "ready",
+      "demoUrl": "./templates/laundry-03/index.html",
+      "previewConfig": null,
+      "notes": "Sudah diekstrak, tampil sesuai aslinya"
+    },
+    {
+      "id": "barbershop-01",
+      "name": "Barbershop 01",
+      "category": "Jasa & Kreatif",
+      "status": "ready",
+      "demoUrl": "./templates/barbershop-01/index.html",
+      "previewConfig": null,
+      "notes": "Sudah diekstrak, tampil sesuai aslinya"
+    },
+    {
+      "id": "bengkel-01",
+      "name": "Bengkel 01",
+      "category": "Jasa & Kreatif",
+      "status": "ready",
+      "demoUrl": "./templates/bengkel-01/index.html",
+      "previewConfig": null,
+      "notes": "Sudah diekstrak, tampil sesuai aslinya"
+    },
+    {
+      "id": "restoran-01",
+      "name": "Restoran 01",
+      "category": "Kuliner & Kafe",
+      "status": "ready",
+      "demoUrl": "./templates/restoran-01/index.html",
+      "previewConfig": null,
+      "notes": "Sudah diekstrak, tampil sesuai aslinya"
+    },
+    {
+      "id": "restoran-02",
+      "name": "Restoran 02",
+      "category": "Kuliner & Kafe",
+      "status": "ready",
+      "demoUrl": "./templates/restoran-02/index.html",
+      "previewConfig": null,
+      "notes": "Sudah diekstrak, tampil sesuai aslinya"
+    },
+    {
+      "id": "company-profile-01",
+      "name": "Company Profile 01",
+      "category": "Jasa & Kreatif",
+      "status": "ready",
+      "demoUrl": "./templates/company-profile-01/index.html",
+      "previewConfig": null,
+      "notes": "Sudah diekstrak, tampil sesuai aslinya"
+    },
+    {
+      "id": "portofolio-01",
+      "name": "Portofolio 01",
+      "category": "Jasa & Kreatif",
+      "status": "ready",
+      "demoUrl": "./templates/portofolio-01/index.html",
+      "previewConfig": null,
+      "notes": "Sudah diekstrak, tampil sesuai aslinya"
+    },
+    {
+      "id": "portofolio-02",
+      "name": "Portofolio 02",
+      "category": "Jasa & Kreatif",
+      "status": "ready",
+      "demoUrl": "./templates/portofolio-02/index.html",
+      "previewConfig": null,
+      "notes": "Sudah diekstrak, tampil sesuai aslinya"
+    },
+    {
+      "id": "portofolio-03",
+      "name": "Portofolio 03",
+      "category": "Jasa & Kreatif",
+      "status": "ready",
+      "demoUrl": "./templates/portofolio-03/index.html",
+      "previewConfig": null,
+      "notes": "Sudah diekstrak, tampil sesuai aslinya"
+    },
+    {
+      "id": "property-01",
+      "name": "Property 01",
+      "category": "Properti & Konstruksi",
+      "status": "ready",
+      "demoUrl": "./templates/property-01/index.html",
+      "previewConfig": null,
+      "notes": "Sudah diekstrak, tampil sesuai aslinya"
+    },
+    {
+      "id": "property-02",
+      "name": "Property 02",
+      "category": "Properti & Konstruksi",
+      "status": "ready",
+      "demoUrl": "./templates/property-02/index.html",
+      "previewConfig": null,
+      "notes": "Sudah diekstrak, tampil sesuai aslinya"
+    },
+    {
+      "id": "toko-online-01",
+      "name": "Toko Online 01",
+      "category": "Toko & Retail",
+      "status": "ready",
+      "demoUrl": "./templates/toko-online-01/index.html",
+      "previewConfig": null,
+      "notes": "Sudah diekstrak, tampil sesuai aslinya"
+    },
+    {
+      "id": "toko-online-02",
+      "name": "Toko Online 02",
+      "category": "Toko & Retail",
+      "status": "ready",
+      "demoUrl": "./templates/toko-online-02/index.html",
+      "previewConfig": null,
+      "notes": "Sudah diekstrak, tampil sesuai aslinya"
+    },
+    {
+      "id": "jasa-konstruksi-01",
+      "name": "Jasa Konstruksi 01",
+      "category": "Properti & Konstruksi",
+      "status": "ready",
+      "demoUrl": "./templates/jasa-konstruksi-01/index.html",
+      "previewConfig": null,
+      "notes": "Sudah diekstrak, tampil sesuai aslinya"
+    }
+  ]
+}

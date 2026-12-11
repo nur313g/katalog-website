@@ -1,0 +1,84 @@
+{
+  "site": {
+    "name": "SegarMart UMKM",
+    "tagline": "Toko Buah, Sayur & Sembako Segar • Kirim Langsung di Hari yang Sama",
+    "logoUrl": "./templates/toko-online/logo.svg",
+    "template": "toko-online",
+    "managementMode": "self",
+    "layoutMode": "full",
+    "primaryColor": "#65a30d",
+    "accentColor": "#f59e0b",
+    "whatsapp": "6281234567890"
+  },
+  "blocks": [
+    {
+      "id": "blk-banner-1",
+      "type": "banner",
+      "slot": "header",
+      "enabled": true,
+      "data": {
+        "badge": "PANEN HARIAN",
+        "text": "Gratis ongkir area kota minimal belanja Rp100.000 • Pesan langsung via WhatsApp.",
+        "ctaLabel": "Buka Halaman Full Template",
+        "ctaUrl": "./templates/toko-online/index.html"
+      }
+    },
+    {
+      "id": "blk-hero-1",
+      "type": "hero",
+      "slot": "main",
+      "enabled": true,
+      "data": {
+        "title": "Buah, Sayur & Bahan Dapur Segar Pilihan Petani Lokal",
+        "subtitle": "Dipetik segar setiap pagi, dikemas higienis, dan bisa bayar transfer, QRIS, maupun COD.",
+        "ctaLabel": "Lihat Katalog Segar",
+        "ctaUrl": "#katalog",
+        "imageUrl": "./templates/toko-online/img/hero-img-1.png"
+      }
+    },
+    {
+      "id": "blk-catalog-1",
+      "type": "catalog",
+      "slot": "main",
+      "enabled": true,
+      "data": {
+        "heading": "Produk Segar Unggulan",
+        "items": [
+          {
+            "title": "Anggur Merah Manis (500 gr)",
+            "price": "Rp28.000",
+            "description": "Buah segar manis renyah, cocok untuk konsumsi keluarga."
+          },
+          {
+            "title": "Jeruk Santang Madu (1 kg)",
+            "price": "Rp35.000",
+            "description": "Manis segar kaya vitamin C, dipetik dari kebun pilihan."
+          },
+          {
+            "title": "Tomat Merah & Sayur Segar",
+            "price": "Rp18.000/kg",
+            "description": "Sayuran dapur harian bersih dan segar setiap pagi."
+          },
+          {
+            "title": "Brokoli Hijau Hidroponik",
+            "price": "Rp24.000/pack",
+            "description": "Bebas residu pestisida berlebih, dikemas rapi."
+          }
+        ]
+      }
+    },
+    {
+      "id": "blk-social-1",
+      "type": "social",
+      "slot": "footer",
+      "enabled": true,
+      "data": {
+        "heading": "Order Cepat & Info Pengiriman",
+        "instagram": "",
+        "tiktok": "",
+        "facebook": "",
+        "whatsappText": "Halo SegarMart, saya ingin pesan buah dan sayur segar hari ini"
+      }
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "themes": [
+    {
+      "id": "sky-clean",
+      "name": "Sky Clean (Biru Cerah)",
+      "primaryColor": "#0284c7",
+      "accentColor": "#2563eb"
+    },
+    {
+      "id": "emerald-fresh",
+      "name": "Emerald Fresh (Hijau Segar)",
+      "primaryColor": "#059669",
+      "accentColor": "#10b981"
+    }
+  ],
+  "site": {
+    "name": "KiloanKu Laundry",
+    "tagline": "Laundry Kiloan & Antar-Jemput • 1 Mesin 1 Pelanggan, Bersih & Wangi",
+    "logoUrl": "./templates/laundry-kiloan-1/logo.svg",
+    "template": "laundry-kiloan-1",
+    "themeVariant": "sky-clean",
+    "managementMode": "self",
+    "layoutMode": "with-sidebar",
+    "primaryColor": "#0284c7",
+    "accentColor": "#2563eb",
+    "whatsapp": "6281234567890"
+  },
+  "blocks": [
+    {
+      "id": "blk-banner-1",
+      "type": "banner",
+      "slot": "header",
+      "enabled": true,
+      "data": {
+        "badge": "GRATIS ANTAR-JEMPUT",
+        "text": "Minimal order 3 kg gratis antar-jemput Zona 1 • Tersedia paket Reguler & Express.",
+        "ctaLabel": "Buka Halaman Full Template",
+        "ctaUrl": "./templates/laundry-kiloan-1/index.html"
+      }
+    },
+    {
+      "id": "blk-hero-1",
+      "type": "hero",
+      "slot": "main",
+      "enabled": true,
+      "data": {
+        "title": "Laundry Kiloan Bersih, Wangi & Siap Antar-Jemput",
+        "subtitle": "Melayani cuci kiloan reguler 2-3 hari, express 24 jam, super kilat 6 jam, serta cuci satuan bed cover dan sepatu dengan kalkulator estimasi ke WhatsApp.",
+        "ctaLabel": "Lihat Paket & Harga",
+        "ctaUrl": "#katalog",
+        "imageUrl": "./templates/laundry-kiloan-1/assets/img/bg/bg1.jpg"
+      }
+    },
+    {
+      "id": "blk-catalog-1",
+      "type": "catalog",
+      "slot": "main",
+      "enabled": true,
+      "data": {
+        "heading": "Paket Kiloan & Layanan Satuan",
+        "items": [
+          {
+            "title": "Reguler Cuci Kering Lipat (2-3 Hari)",
+            "price": "Rp6.000/kg",
+            "description": "Cuci bersih 1 mesin 1 pelanggan, pengeringan penuh, dan lipat rapi."
+          },
+          {
+            "title": "Reguler Komplit Cuci Setrika (2 Hari)",
+            "price": "Rp7.500/kg",
+            "description": "Paket terlaris: cuci higienis, setrika uap rapi, dan pewangi premium."
+          },
+          {
+            "title": "Express 1 Hari (24 Jam)",
+            "price": "Rp12.000/kg",
+            "description": "Selesai dalam 24 jam sejak penjemputan, lengkap cuci dan setrika uap."
+          },
+          {
+            "title": "Super Kilat Same Day (6 Jam)",
+            "price": "Rp18.000/kg",
+            "description": "Prioritas pengerjaan 6 jam untuk kebutuhan mendesak."
+          },
+          {
+            "title": "Cuci Satuan Bed Cover & Selimut",
+            "price": "Mulai Rp15.000",
+            "description": "Bed cover single/double/king, sprei set, dan selimut anti-tungau."
+          },
+          {
+            "title": "Cuci Sepatu Deep Clean",
+            "price": "Mulai Rp30.000",
+            "description": "Perawatan sneakers, kanvas, dan suede dengan sikat halus dan pengeringan aman."
+          }
+        ]
+      }
+    },
+    {
+      "id": "blk-social-1",
+      "type": "social",
+      "slot": "sidebar",
+      "enabled": true,
+      "data": {
+        "heading": "Antar-Jemput & Kalkulator WA",
+        "instagram": "",
+        "tiktok": "",
+        "facebook": "",
+        "whatsappText": "Halo KiloanKu Laundry, saya ingin jadwalkan jemput cucian kiloan"
+      }
+    }
+  ]
+}

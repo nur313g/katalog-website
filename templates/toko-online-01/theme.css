@@ -1,0 +1,14 @@
+/* Template Toko Buah, Sayur & Sembako Segar (SegarMart) */
+:root {
+  --bg: #f7fee7;
+  --surface: #ffffff;
+  --text: #1a2e05;
+  --muted: #4d7c0f;
+  --border: #d9f99d;
+  --radius: 14px;
+}
+
+.site-header-bar {
+  background: linear-gradient(120deg, var(--primary), #365314);
+  color: #ffffff;
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <defs>
+    <linearGradient id="kiloanGrad" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <rect width="80" height="80" rx="20" fill="url(#kiloanGrad)"/>
+  <rect x="20" y="18" width="40" height="44" rx="8" fill="#ffffff" fill-opacity="0.96"/>
+  <circle cx="40" cy="43" r="11" stroke="#0284c7" stroke-width="4"/>
+  <circle cx="40" cy="43" r="5" fill="#38bdf8"/>
+  <circle cx="29" cy="25" r="2.2" fill="#0284c7"/>
+  <circle cx="36" cy="25" r="2.2" fill="#38bdf8"/>
+</svg>
