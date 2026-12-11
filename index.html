@@ -4,8 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Katalog Website Siap Pakai — Jasa Pembuatan Website</title>
-  <meta name="description" content="Katalog website siap pakai untuk berbagai jenis usaha dengan tampilan sesuai desain template asli dan pemesanan cepat via WhatsApp.">
+  <title>Katalog Website Siap Pakai — Digital313</title>
+  <meta name="description" content="Katalog website siap pakai untuk berbagai jenis usaha. Mulai dari paket hemat kelola sendiri hingga layanan terima beres dan custom instansi.">
   <meta name="keywords" content="katalog website, jasa pembuatan website, template website usaha, laundry, kuliner, bengkel, company profile">
 
   <!-- Favicons -->
@@ -64,6 +64,74 @@
       color: #b45309;
       font-weight: 600;
     }
+    .pricing-card {
+      background: var(--surface-color);
+      border: 1px solid color-mix(in srgb, var(--default-color), transparent 85%);
+      border-radius: 10px;
+      padding: 32px 28px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pricing-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+    }
+    .pricing-card.featured {
+      border: 2px solid var(--accent-color);
+      position: relative;
+    }
+    .pricing-badge-best {
+      display: inline-block;
+      background-color: var(--accent-color);
+      color: var(--contrast-color);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+    .pricing-price {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--heading-color);
+      margin: 8px 0 4px;
+    }
+    .pricing-renewal {
+      font-size: 14px;
+      color: color-mix(in srgb, var(--default-color), transparent 30%);
+      margin-bottom: 18px;
+      font-weight: 500;
+    }
+    .btn-accent {
+      background-color: var(--accent-color);
+      color: var(--contrast-color);
+      border: 1px solid var(--accent-color);
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 50px;
+      transition: 0.3s;
+    }
+    .btn-accent:hover {
+      background-color: color-mix(in srgb, var(--accent-color), transparent 15%);
+      color: var(--contrast-color);
+    }
+    .btn-outline-accent {
+      background-color: transparent;
+      color: var(--accent-color);
+      border: 1px solid var(--accent-color);
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 50px;
+      transition: 0.3s;
+    }
+    .btn-outline-accent:hover {
+      background-color: var(--accent-color);
+      color: var(--contrast-color);
+    }
   </style>
 </head>
 
@@ -73,14 +141,15 @@
     <div class="container-fluid container-xl position-relative d-flex align-items-center">
 
       <a href="index.html" class="logo d-flex align-items-center me-auto">
-        <h1 class="sitename">Katalog Website</h1>
+        <h1 class="sitename">Digital313</h1>
       </a>
 
       <nav id="navmenu" class="navmenu">
         <ul>
           <li><a href="#hero" class="active">Beranda</a></li>
-          <li><a href="#about">Keunggulan</a></li>
           <li><a href="#portfolio">Katalog</a></li>
+          <li><a href="#pricing">Paket</a></li>
+          <li><a href="#layanan-pendukung">Layanan</a></li>
           <li><a href="#services">Alur Pesan</a></li>
           <li><a href="#contact">Kontak</a></li>
         </ul>
@@ -101,9 +170,9 @@
         <div class="row gy-4">
           <div class="col-lg-6 order-2 order-lg-1 d-flex flex-column justify-content-center" data-aos="fade-up">
             <h1>Website Siap Pakai Sesuai Tampilan Aslinya</h1>
-            <p>Pilih desain template yang cocok untuk usaha Anda—tampilan disajikan sesuai aslinya, rapi, dan siap disesuaikan dengan data bisnis Anda.</p>
+            <p>Pilih desain template yang cocok untuk usaha Anda—mulai dari paket hemat kelola sendiri hingga layanan terima beres dan custom instansi.</p>
             <div class="d-flex flex-wrap gap-3">
-              <a href="#portfolio" class="btn-get-started">Jelajahi Katalog</a>
+              <a href="#portfolio" class="btn-getstarted">Jelajahi Katalog</a>
               <a href="https://wa.me/6285325730777?text=Halo%2C%20saya%20ingin%20konsultasi%20pembuatan%20website%20dari%20katalog." target="_blank" rel="noopener" class="btn-watch-video d-flex align-items-center">
                 <i class="bi bi-whatsapp"></i><span>Chat WhatsApp</span>
               </a>
@@ -134,16 +203,16 @@
 
           <div class="col-lg-4 d-flex" data-aos="fade-up" data-aos-delay="200">
             <div class="service-item position-relative">
-              <div class="icon"><i class="bi bi-lightning-charge icon"></i></div>
-              <h4><a href="#services" class="stretched-link">Proses Lebih Praktis</a></h4>
-              <p>Mulai dari pilihan template siap pakai lalu sesuaikan nama usaha, layanan, harga, foto, dan kontak.</p>
+              <div class="icon"><i class="bi bi-tags icon"></i></div>
+              <h4><a href="#pricing" class="stretched-link">Pilihan Paket Fleksibel</a></h4>
+              <p>Tersedia opsi kelola sendiri yang hemat, terima beres siap pakai, hingga custom untuk perusahaan &amp; instansi.</p>
             </div>
           </div>
 
           <div class="col-lg-4 d-flex" data-aos="fade-up" data-aos-delay="300">
             <div class="service-item position-relative">
               <div class="icon"><i class="bi bi-whatsapp icon"></i></div>
-              <h4><a href="#contact" class="stretched-link">Pesan Langsung via WA</a></h4>
+              <h4><a href="#contact" class="stretched-link">Konsultasi Langsung via WA</a></h4>
               <p>Tanyakan template pilihan Anda atau konsultasikan kebutuhan website usaha langsung lewat WhatsApp.</p>
             </div>
           </div>
@@ -153,41 +222,6 @@
       </div>
 
     </section><!-- /Featured Services Section -->
-
-    <!-- About Section -->
-    <section id="about" class="about section">
-
-      <div class="container section-title" data-aos="fade-up">
-        <span>Keunggulan<br></span>
-        <h2>Kenapa Memilih Katalog Ini</h2>
-        <p>Dirancang agar Anda lebih mudah memilih tampilan website sesuai karakter usaha</p>
-      </div>
-
-      <div class="container">
-
-        <div class="row gy-4">
-          <div class="col-lg-6 position-relative align-self-start" data-aos="fade-up" data-aos-delay="100">
-            <img src="assets/img/about.png" class="img-fluid" alt="Tentang Katalog Website Siap Pakai">
-          </div>
-          <div class="col-lg-6 content" data-aos="fade-up" data-aos-delay="200">
-            <h3>Fokus pada kualitas tampilan asli template sebelum dikembangkan lebih lanjut.</h3>
-            <p class="fst-italic">
-              Setiap pilihan di katalog diarahkan agar Anda bisa melihat contoh tampilannya terlebih dahulu sebelum dipesan.
-            </p>
-            <ul>
-              <li><i class="bi bi-check2-all"></i> <span>Cocok untuk berbagai bidang usaha: laundry, jasa, kuliner, bengkel, barbershop, konstruksi, hingga profil usaha.</span></li>
-              <li><i class="bi bi-check2-all"></i> <span>Dapat langsung dicek contoh tampilannya pada template yang sudah siap.</span></li>
-              <li><i class="bi bi-check2-all"></i> <span>Memudahkan Anda menentukan konsep awal website tanpa mulai dari halaman kosong.</span></li>
-            </ul>
-            <p>
-              Silakan lihat daftar template di bawah ini, buka contoh tampilannya, lalu hubungi kami jika ada template yang cocok dengan usaha Anda.
-            </p>
-          </div>
-        </div>
-
-      </div>
-
-    </section><!-- /About Section -->
 
     <!-- Catalog / Portfolio Section -->
     <section id="portfolio" class="portfolio section">
@@ -214,6 +248,144 @@
 
     </section><!-- /Catalog / Portfolio Section -->
 
+    <!-- Pricing Section -->
+    <section id="pricing" class="section light-background">
+
+      <div class="container section-title" data-aos="fade-up">
+        <span>Paket Harga</span>
+        <h2>Pilih Paket Sesuai Kebutuhan Usaha Anda</h2>
+        <p>Mulai dari paket hemat kelola sendiri hingga layanan terima beres dan custom instansi.</p>
+      </div>
+
+      <div class="container">
+
+        <div class="row gy-4 align-items-stretch">
+
+          <!-- Paket 1: Paket Hemat -->
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="pricing-card">
+              <div>
+                <h3 class="h4 mb-1">Paket Hemat</h3>
+                <div class="pricing-price">Rp 750rb</div>
+                <div class="pricing-renewal">Perpanjangan Rp 350rb/tahun</div>
+                <p class="mb-4">
+                  Template kelola sendiri dengan panel visual tanpa coding, bebas ubah logo, warna, teks, katalog produk, dan susunan blok halaman.
+                </p>
+              </div>
+              <a href="https://wa.me/6285325730777?text=Halo%2C%20saya%20tertarik%20dengan%20Paket%20Hemat%20(Rp%20750rb).%20Bisa%20info%20detailnya%3F" target="_blank" rel="noopener" class="btn btn-outline-accent w-100 text-center">
+                <i class="bi bi-whatsapp me-1"></i> Pilih Paket Hemat
+              </a>
+            </div>
+          </div>
+
+          <!-- Paket 2: Terima Beres -->
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="pricing-card featured">
+              <div>
+                <span class="pricing-badge-best"><i class="bi bi-star-fill me-1"></i>Best Seller</span>
+                <h3 class="h4 mb-1">Terima Beres</h3>
+                <div class="pricing-price">Rp 1,6 Jt</div>
+                <div class="pricing-renewal">Best Seller • Perpanjangan Rp 600rb/tahun</div>
+                <p class="mb-4">
+                  Tim kami bantu pasang logo, input menu/produk awal, integrasi tombol order WhatsApp, SEO dasar, dan support update berkala.
+                </p>
+              </div>
+              <a href="https://wa.me/6285325730777?text=Halo%2C%20saya%20tertarik%20dengan%20Paket%20Terima%20Beres%20(Rp%201%2C6%20Jt).%20Bisa%20info%20detailnya%3F" target="_blank" rel="noopener" class="btn btn-accent w-100 text-center">
+                <i class="bi bi-whatsapp me-1"></i> Pilih Terima Beres
+              </a>
+            </div>
+          </div>
+
+          <!-- Paket 3: Bisnis & Custom -->
+          <div class="col-lg-4 col-md-12" data-aos="fade-up" data-aos-delay="300">
+            <div class="pricing-card">
+              <div>
+                <h3 class="h4 mb-1">Bisnis &amp; Custom</h3>
+                <div class="pricing-price">Rp 3 Jt</div>
+                <div class="pricing-renewal">Perpanjangan Rp 1,5 Jt/tahun</div>
+                <p class="mb-4">
+                  Desain &amp; layout custom untuk perusahaan, sekolah, atau toko dengan kebutuhan multi-halaman lengkap, tracking pixel, dan pendampingan prioritas.
+                </p>
+              </div>
+              <a href="https://wa.me/6285325730777?text=Halo%2C%20saya%20tertarik%20dengan%20Paket%20Bisnis%20%26%20Custom%20(Rp%203%20Jt).%20Bisa%20info%20detailnya%3F" target="_blank" rel="noopener" class="btn btn-outline-accent w-100 text-center">
+                <i class="bi bi-whatsapp me-1"></i> Pilih Bisnis &amp; Custom
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section><!-- /Pricing Section -->
+
+    <!-- Layanan Pendukung Section -->
+    <section id="layanan-pendukung" class="services section">
+
+      <div class="container section-title" data-aos="fade-up">
+        <span>Layanan Pendukung</span>
+        <h2>Solusi Pendukung Website Usaha</h2>
+        <p>Pilih layanan tambahan yang membantu website bisnis Anda tampil lebih profesional dan siap konversi.</p>
+      </div>
+
+      <div class="container">
+
+        <div class="row gy-4">
+
+          <div class="col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="service-item position-relative">
+              <div class="icon">
+                <i class="bi bi-palette"></i>
+              </div>
+              <a href="https://wa.me/6285325730777?text=Halo%2C%20saya%20ingin%20tanya%20layanan%20Kustomisasi%20Brand%20%26%20Logo." target="_blank" rel="noopener" class="stretched-link">
+                <h3>Kustomisasi Brand &amp; Logo</h3>
+              </a>
+              <p>Penyesuaian warna, logo, dan banner promo agar selaras dengan identitas usaha Anda.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="service-item position-relative">
+              <div class="icon">
+                <i class="bi bi-search"></i>
+              </div>
+              <a href="https://wa.me/6285325730777?text=Halo%2C%20saya%20ingin%20tanya%20layanan%20Optimasi%20SEO%20Dasar." target="_blank" rel="noopener" class="stretched-link">
+                <h3>Optimasi SEO Dasar</h3>
+              </a>
+              <p>Struktur judul, deskripsi, dan konten ramah Google agar usaha lebih mudah ditemukan.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="300">
+            <div class="service-item position-relative">
+              <div class="icon">
+                <i class="bi bi-graph-up-arrow"></i>
+              </div>
+              <a href="https://wa.me/6285325730777?text=Halo%2C%20saya%20ingin%20tanya%20layanan%20Setup%20Analytics%20%26%20Pixel." target="_blank" rel="noopener" class="stretched-link">
+                <h3>Setup Analytics &amp; Pixel</h3>
+              </a>
+              <p>Pemasangan Google Analytics (GA4) dan pelacakan konversi untuk mengukur performa iklan.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="400">
+            <div class="service-item position-relative">
+              <div class="icon">
+                <i class="bi bi-arrow-repeat"></i>
+              </div>
+              <a href="https://wa.me/6285325730777?text=Halo%2C%20saya%20ingin%20tanya%20layanan%20Maintenance%20%26%20Update." target="_blank" rel="noopener" class="stretched-link">
+                <h3>Maintenance &amp; Update</h3>
+              </a>
+              <p>Bantuan update menu, harga, promo, dan penambahan halaman baru kapan saja dibutuhkan.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section><!-- /Layanan Pendukung Section -->
+
     <!-- Services / Alur Pesan Section -->
     <section id="services" class="services section light-background">
 
@@ -230,8 +402,8 @@
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
             <div class="service-item position-relative">
               <div class="icon"><i class="bi bi-1-circle"></i></div>
-              <h3>1. Pilih Template</h3>
-              <p>Telusuri katalog sesuai kategori usaha Anda dan cek contoh tampilannya.</p>
+              <h3>1. Pilih Template &amp; Paket</h3>
+              <p>Telusuri katalog sesuai kategori usaha Anda, cek contoh tampilannya, lalu tentukan paket yang sesuai.</p>
             </div>
           </div>
 
@@ -239,7 +411,7 @@
             <div class="service-item position-relative">
               <div class="icon"><i class="bi bi-2-circle"></i></div>
               <h3>2. Hubungi via WhatsApp</h3>
-              <p>Klik tombol pesan pada template pilihan Anda untuk berdiskusi dan mengirimkan data usaha.</p>
+              <p>Klik tombol pesan pada template atau paket pilihan Anda untuk berdiskusi dan mengirimkan data usaha.</p>
             </div>
           </div>
 
@@ -263,7 +435,7 @@
       <div class="container section-title" data-aos="fade-up">
         <span>Kontak</span>
         <h2>Hubungi Kami</h2>
-        <p>Siap membantu memilih template dan menyiapkan website untuk usaha Anda</p>
+        <p>Siap membantu memilih template, paket layanan, dan menyiapkan website untuk usaha Anda</p>
       </div>
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -284,12 +456,12 @@
                 <i class="bi bi-globe flex-shrink-0"></i>
                 <div>
                   <h3>Layanan</h3>
-                  <p>Website Siap Pakai &amp; Penyesuaian Tampilan Usaha</p>
+                  <p>Website Siap Pakai, Paket Terima Beres &amp; Custom Usaha</p>
                 </div>
               </div>
 
               <div class="text-center pt-3">
-                <a href="https://wa.me/6285325730777?text=Halo%2C%20saya%20ingin%20tanya%20info%20katalog%20website%20siap%20pakai." target="_blank" rel="noopener" class="btn btn-primary px-4 py-2">
+                <a href="https://wa.me/6285325730777?text=Halo%2C%20saya%20ingin%20tanya%20info%20katalog%20website%20siap%20pakai." target="_blank" rel="noopener" class="btn btn-accent px-4 py-2">
                   <i class="bi bi-whatsapp me-1"></i> Chat WhatsApp Sekarang
                 </a>
               </div>
@@ -310,7 +482,7 @@
       <div class="row gy-4">
         <div class="col-lg-5 col-md-6 footer-about">
           <a href="index.html" class="d-flex align-items-center">
-            <span class="sitename">Katalog Website</span>
+            <span class="sitename">Digital313</span>
           </a>
           <div class="footer-contact pt-3">
             <p>Katalog Website Siap Pakai untuk berbagai kebutuhan usaha.</p>
@@ -322,28 +494,29 @@
           <h4>Navigasi</h4>
           <ul>
             <li><i class="bi bi-chevron-right"></i> <a href="#hero">Beranda</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="#about">Keunggulan</a></li>
             <li><i class="bi bi-chevron-right"></i> <a href="#portfolio">Katalog</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#pricing">Paket Harga</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#layanan-pendukung">Layanan Pendukung</a></li>
             <li><i class="bi bi-chevron-right"></i> <a href="#contact">Kontak</a></li>
           </ul>
         </div>
 
         <div class="col-lg-4 col-md-3 footer-links">
-          <h4>Kategori Usaha</h4>
+          <h4>Pilihan Paket</h4>
           <ul>
-            <li><i class="bi bi-chevron-right"></i> <a href="#portfolio">Laundry &amp; Jasa</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="#portfolio">Kuliner &amp; Kafe</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="#portfolio">Jasa &amp; Kreatif</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="#portfolio">Properti &amp; Konstruksi</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#pricing">Paket Hemat — Rp 750rb</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#pricing">Terima Beres — Rp 1,6 Jt</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#pricing">Bisnis &amp; Custom — Rp 3 Jt</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#layanan-pendukung">Layanan Pendukung</a></li>
           </ul>
         </div>
       </div>
     </div>
 
     <div class="container copyright text-center mt-4">
-      <p>© <span>Copyright</span> <strong class="px-1 sitename">Digital 313</strong> <span>All Rights Reserved</span></p>
+      <p>© <span>Copyright</span> <strong class="px-1 sitename">Digital313</strong> <span>All Rights Reserved</span></p>
       <div class="credits">
-        Developed by <a href="#hero">Digital313</a>
+        Dikembangkan oleh <a href="#hero">Digital313</a>
       </div>
     </div>
 
