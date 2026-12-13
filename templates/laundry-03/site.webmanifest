@@ -1,0 +1,26 @@
+{
+  "name": "Noor Laundry",
+  "short_name": "Noor Laundry",
+  "description": "Laundry kiloan, satuan, setrika, dan antar-jemput di Malang.",
+  "lang": "id",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f0fdff",
+  "theme_color": "#0e7490",
+  "icons": [
+    {
+      "src": "assets/img/logo/mark-noor.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/logo/favicon-noor.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

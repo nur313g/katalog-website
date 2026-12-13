@@ -1,12 +1,24 @@
 <!doctype html>
-<html class="no-js" lang="zxx">
+<html class="no-js" lang="id" data-theme="theme-01">
 <head>
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <title>Laundry | Teamplate</title>
-    <meta name="description" content="">
+    <title>Noor Laundry — Laundry Kiloan & Satuan Malang</title>
+    <meta name="description" content="Noor Laundry melayani cuci kiloan, cuci satuan, setrika, dan antar-jemput di Malang. Bersih, wangi, rapi, dan tepat waktu.">
+    <meta name="keywords" content="laundry malang, laundry kiloan, cuci satuan, antar jemput laundry, Noor Laundry">
+    <meta name="author" content="Digital313">
+    <meta name="theme-color" content="#0e7490">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Noor Laundry — Laundry Kiloan & Satuan Malang">
+    <meta property="og:description" content="Noor Laundry melayani cuci kiloan, cuci satuan, setrika, dan antar-jemput di Malang. Bersih, wangi, rapi, dan tepat waktu.">
+    <meta property="og:image" content="assets/img/hero/h1_hero.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Noor Laundry — Laundry Kiloan & Satuan Malang">
+    <meta name="twitter:description" content="Noor Laundry melayani cuci kiloan, cuci satuan, setrika, dan antar-jemput di Malang.">
+    <meta name="twitter:image" content="assets/img/hero/h1_hero.png">
     <link rel="manifest" href="site.webmanifest">
+    <link rel="icon" type="image/svg+xml" href="assets/img/logo/favicon-noor.svg">
     <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.ico">
 
     <!-- CSS here -->
@@ -24,6 +36,29 @@
     <link rel="stylesheet" href="assets/css/slick.css">
     <link rel="stylesheet" href="assets/css/nice-select.css">
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="theme.css">
+
+    <!-- Prevent a flash of the wrong theme before the stylesheets paint. -->
+    <script>
+        (function () {
+            try {
+                var key = "noor-laundry-theme";
+                var params = new URLSearchParams(window.location.search);
+                var value = params.get("theme") || params.get("tema");
+                var valid = /^theme-(0[1-9]|10)$/;
+                if (!valid.test(value || "")) {
+                    value = window.localStorage.getItem(key);
+                }
+                if (!valid.test(value || "")) {
+                    value = document.documentElement.getAttribute("data-theme") || "theme-01";
+                }
+                document.documentElement.setAttribute("data-theme", value);
+                document.documentElement.style.colorScheme = value === "theme-05" ? "dark" : "light";
+            } catch (error) {
+                /* The static theme-01 markup remains the safe fallback. */
+            }
+        }());
+    </script>
 </head>
 <body>
     <!-- ? Preloader Start -->
@@ -32,7 +67,7 @@
             <div class="preloader-inner position-relative">
                 <div class="preloader-circle"></div>
                 <div class="preloader-img pere-text">
-                    <img src="assets/img/logo/loder.png" alt="">
+                    <img src="assets/img/logo/mark-noor.svg" alt="Noor Laundry">
                 </div>
             </div>
         </div>
@@ -45,13 +80,27 @@
                 <!-- Logo -->
                 <div class="header-left">
                     <div class="logo">
-                        <a href="index.html"><img src="assets/img/logo/logo.png" alt=""></a>
+                        <a href="index.html" class="brand-logo" aria-label="Noor Laundry">
+                            <span class="brand-mark" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="2.5" width="18" height="19" rx="4"></rect>
+                                    <circle cx="12" cy="13" r="5"></circle>
+                                    <path d="M8 15c1.4-1.8 3.2-1.8 4.6 0 1.4 1.8 2.8 1.8 4.2 0"></path>
+                                    <circle cx="7.4" cy="6.5" r=".9" fill="currentColor" stroke="none"></circle>
+                                    <circle cx="10.4" cy="6.5" r=".9" fill="currentColor" stroke="none"></circle>
+                                </svg>
+                            </span>
+                            <span class="brand-text">
+                                <span class="brand-name" data-bind="brand.nama">Noor Laundry</span>
+                                <span class="brand-tagline" data-bind="brand.tagline">Laundry Kiloan &amp; Satuan</span>
+                            </span>
+                        </a>
                     </div>
                     <div class="menu-wrapper  d-flex align-items-center">
                         <!-- Main-menu -->
                         <div class="main-menu d-none d-lg-block">
-                            <nav> 
-                                <ul id="navigation">                                                                                          
+                            <nav>
+                                <ul id="navigation">
                                     <li class="active"><a href="index.html">Home</a></li>
                                     <li><a href="about.html">About</a></li>
                                     <li><a href="services.html">Services</a></li>
@@ -67,14 +116,52 @@
                             </nav>
                         </div>
                     </div>
-                </div> 
-                <div class="header-right d-none d-lg-block">
-                    <a href="#" class="header-btn1"><img src="assets/img/icon/call.png" alt=""> (08) 728 256 266</a>
-                    <a href="#" class="header-btn2">Make an Appointment</a>
+                </div>
+                <div class="header-right d-none d-lg-flex">
+                    <div class="theme-switcher">
+                        <label for="theme-select-desktop">Tema</label>
+                        <div class="theme-select-wrap">
+                            <select id="theme-select-desktop" class="theme-select" data-theme-select aria-label="Pilih tema tampilan">
+                                <option value="theme-01">01 · Aqua Fresh</option>
+                                <option value="theme-02">02 · Mint Linen</option>
+                                <option value="theme-03">03 · Sunrise Coral</option>
+                                <option value="theme-04">04 · Lavender Bloom</option>
+                                <option value="theme-05">05 · Midnight Wash</option>
+                                <option value="theme-06">06 · Rose Linen</option>
+                                <option value="theme-07">07 · Citrus Press</option>
+                                <option value="theme-08">08 · Teal Spa</option>
+                                <option value="theme-09">09 · Slate Studio</option>
+                                <option value="theme-10">10 · Berry Cream</option>
+                            </select>
+                        </div>
+                    </div>
+                    <a href="tel:+6285325730777" class="header-btn1" data-phone-link><img src="assets/img/icon/call.png" alt=""> <span data-bind="kontak.telepon">0853-2573-0777</span></a>
+                    <a href="https://wa.me/6285325730777" class="header-btn2" data-wa-link data-wa-text="Halo Noor Laundry, saya ingin memesan layanan laundry.">Pesan Sekarang</a>
                 </div>
                 <!-- Mobile Menu -->
                 <div class="col-12">
                     <div class="mobile_menu d-block d-lg-none"></div>
+                </div>
+            </div>
+            <div class="mobile-theme-bar d-lg-none">
+                <div class="container">
+                    <div class="theme-switcher">
+                        <label for="theme-select-mobile">Tema</label>
+                        <div class="theme-select-wrap">
+                            <select id="theme-select-mobile" class="theme-select" data-theme-select aria-label="Pilih tema tampilan">
+                                <option value="theme-01">01 · Aqua Fresh</option>
+                                <option value="theme-02">02 · Mint Linen</option>
+                                <option value="theme-03">03 · Sunrise Coral</option>
+                                <option value="theme-04">04 · Lavender Bloom</option>
+                                <option value="theme-05">05 · Midnight Wash</option>
+                                <option value="theme-06">06 · Rose Linen</option>
+                                <option value="theme-07">07 · Citrus Press</option>
+                                <option value="theme-08">08 · Teal Spa</option>
+                                <option value="theme-09">09 · Slate Studio</option>
+                                <option value="theme-10">10 · Berry Cream</option>
+                            </select>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -90,13 +177,13 @@
                         <div class="row">
                             <div class="col-xl-7 col-lg-9 col-md-10 col-sm-9">
                                 <div class="hero__caption">
-                                    <h1 data-animation="fadeInLeft" data-delay="0.2s">Quality laundry service in your city</h1>
-                                    <p data-animation="fadeInLeft" data-delay="0.4s">We take care about cleenness of your cloth</p>
-                                    <a href="#" class="btn hero-btn" data-animation="fadeInLeft" data-delay="0.7s">Explore Services</a>
+                                    <h1 data-animation="fadeInLeft" data-delay="0.2s" data-bind="hero.judul">Laundry bersih, wangi, dan rapi</h1>
+                                    <p data-animation="fadeInLeft" data-delay="0.4s" data-bind="hero.subjudul">Layanan cuci kiloan dan satuan dengan antar-jemput gratis area Malang.</p>
+                                    <a href="services.html" class="btn hero-btn" data-animation="fadeInLeft" data-delay="0.7s" data-bind="hero.cta_teks" data-bind-href="hero.cta_link">Lihat Layanan</a>
                                 </div>
                             </div>
                         </div>
-                    </div>          
+                    </div>
                 </div>
             </div>
         </section>
@@ -107,8 +194,8 @@
                 <div class="row justify-content-center">
                     <div class="col-xl-7 col-lg-8">
                         <div class="section-tittle text-center mb-55">
-                            <span class="element">Our Process</span>
-                            <h2>This is how we work</h2>
+                            <span class="element">Proses Kami</span>
+                            <h2>Cara kerja Noor Laundry</h2>
                         </div>
                     </div>
                 </div>
@@ -116,33 +203,33 @@
                     <div class="col-lg-4 col-md-6 col-sm-6">
                         <div class="single-cat text-center">
                             <div class="cat-icon">
-                                <img src="assets/img/icon/services-icon1.svg" alt="">
+                                <img src="assets/img/icon/services-icon1.svg" alt="Penjemputan cucian">
                             </div>
                             <div class="cat-cap">
-                                <h5><a href="services.html">We collect your clothes</a></h5>
-                                <p>The automated process starts as soon as your clothes go into the machine. The outcome is gleaming clothes!</p>
+                                <h5><a href="services.html">Kami jemput cucian</a></h5>
+                                <p>Pesan lewat WhatsApp, lalu kurir Noor Laundry menjemput cucian Anda di rumah.</p>
                             </div>
                         </div>
                     </div>
                     <div class="col-lg-4 col-md-6 col-sm-6">
                         <div class="single-cat text-center">
                             <div class="cat-icon">
-                                <img src="assets/img/icon/services-icon2.svg" alt="">
+                                <img src="assets/img/icon/services-icon2.svg" alt="Pencucian dan setrika">
                             </div>
                             <div class="cat-cap">
-                                <h5><a href="services.html">Wash your clothes</a></h5>
-                                <p>The automated process starts as soon as your clothes go into the machine. The outcome is gleaming clothes!</p>
+                                <h5><a href="services.html">Cuci &amp; setrika</a></h5>
+                                <p>Dicuci dengan deterjen lembut, dikeringkan, disetrika uap, dan diberi pewangi.</p>
                             </div>
                         </div>
                     </div>
                     <div class="col-lg-4 col-md-6 col-sm-6">
                         <div class="single-cat text-center">
                             <div class="cat-icon">
-                                <img src="assets/img/icon/services-icon3.svg" alt="">
+                                <img src="assets/img/icon/services-icon3.svg" alt="Pengantaran pakaian">
                             </div>
                             <div class="cat-cap">
-                                <h5><a href="services.html">Get delivery</a></h5>
-                                <p>The automated process starts as soon as your clothes go into the machine. The outcome is gleaming clothes!</p>
+                                <h5><a href="services.html">Antar kembali</a></h5>
+                                <p>Pakaian bersih, wangi, dan rapi diantar kembali ke rumah Anda sesuai jadwal.</p>
                             </div>
                         </div>
                     </div>
@@ -156,48 +243,48 @@
                 <div class="row justify-content-center">
                     <div class="col-xl-7 col-lg-8">
                         <div class="section-tittle text-center mb-55">
-                            <span class="element">Services</span>
-                            <h2>Services we offer</h2>
+                            <span class="element">Layanan</span>
+                            <h2>Layanan unggulan kami</h2>
                         </div>
                     </div>
                 </div>
                 <div class="row no-gutters">
                     <div class="col-lg-6 col-md-6">
                         <div class="single-offers">
-                            <img src="assets/img/gallery/offers1.png" alt="" class=" w-100">
+                            <img src="assets/img/gallery/offers1.png" alt="Cuci kiloan Noor Laundry" class="w-100">
                         </div>
                     </div>
                     <div class="col-lg-6 col-md-6">
-                        <div class="single-offers">
-                            <img src="assets/img/gallery/offers2.png" alt="" class=" w-100">
+                        <div class="single-offers has-caption">
+                            <img src="assets/img/gallery/offers2.png" alt="Cuci satuan Noor Laundry" class="w-100">
                             <div class="offers-caption text-center">
                                 <div class="cat-icon">
                                     <img src="assets/img/icon/offers-icon1.png" alt="">
                                 </div>
                                 <div class="cat-cap">
-                                    <h5><a href="services.html">Cloth laundry</a></h5>
-                                    <p>The automated process starts as soon as your clothes go into the machine. The outcome is gleaming clothes!!</p>
+                                    <h5><a href="services.html">Cuci kiloan</a></h5>
+                                    <p>Cuci kering lipat atau cuci setrika dengan harga per kilogram yang jelas.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-6">
+                        <div class="single-offers has-caption">
+                            <img src="assets/img/gallery/offers2.png" alt="Cuci setrika Noor Laundry" class="w-100">
+                            <div class="offers-caption text-center">
+                                <div class="cat-icon">
+                                    <img src="assets/img/icon/offers-icon1.png" alt="">
+                                </div>
+                                <div class="cat-cap">
+                                    <h5><a href="services.html">Cuci setrika</a></h5>
+                                    <p>Pakaian bersih dan rapi dengan setrika uap serta pewangi premium.</p>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="col-lg-6 col-md-6">
                         <div class="single-offers">
-                            <img src="assets/img/gallery/offers2.png" alt="" class=" w-100">
-                            <div class="offers-caption text-center">
-                                <div class="cat-icon">
-                                    <img src="assets/img/icon/offers-icon1.png" alt="">
-                                </div>
-                                <div class="cat-cap">
-                                    <h5><a href="services.html">Cloth ironing</a></h5>
-                                    <p>The automated process starts as soon as your clothes go into the machine. The outcome is gleaming clothes!!</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 col-md-6">
-                        <div class="single-offers">
-                            <img src="assets/img/gallery/offers4.png" alt="" class=" w-100">
+                            <img src="assets/img/gallery/offers4.png" alt="Antar jemput laundry Malang" class="w-100">
                         </div>
                     </div>
                 </div>
@@ -211,12 +298,12 @@
                     <div class="row align-items-center justify-content-between">
                         <div class="col-xl-8 col-lg-9 col-md-7">
                             <div class="wantToWork-caption wantToWork-caption2">
-                                <h2>Call us for a service</h2>
-                                <p>We deliver the goods to the most complicated places on earth</p>
+                                <h2>Butuh laundry hari ini?</h2>
+                                <p>Pesan antar-jemput lewat WhatsApp. Kami jemput, cuci, setrika, lalu antar kembali.</p>
                             </div>
                         </div>
                         <div class="col-xl-3 col-lg-3 col-md-5">
-                            <a href="#" class="btn wantToWork-btn"><img src="assets/img/icon/call2.png" alt=""> Learn More</a>
+                            <a href="https://wa.me/6285325730777" class="btn wantToWork-btn" data-wa-link data-wa-text="Halo Noor Laundry, saya ingin pesan antar-jemput cucian hari ini."><img src="assets/img/icon/call2.png" alt=""> Pesan Sekarang</a>
                         </div>
                     </div>
                 </div>
@@ -224,30 +311,27 @@
         </section>
         <!-- Want To work End -->
         <!-- Testimonials_start -->
-        <section class="testimonials-area testimonials-overly  position-relative">
+        <section class="testimonials-area testimonials-overly position-relative">
             <div class="container">
-                <div class="border-bottom section-padding40 ">
+                <div class="border-bottom section-padding40">
                     <div class="row">
-                        <div class="col-xl-12 ">
+                        <div class="col-xl-12">
                             <!-- testmonial-image -->
                             <div class="testmonial-nav text-center">
                                 <div class="testmonial-thumb">
-                                    <img src="assets/img/gallery/testimonila1.png" alt="">
+                                    <img src="assets/img/gallery/testimonila1.png" alt="Pelanggan Noor Laundry">
                                 </div>
                                 <div class="testmonial-thumb">
-                                    <img src="assets/img/gallery/testimonila2.png" alt="">
+                                    <img src="assets/img/gallery/testimonila2.png" alt="Pelanggan Noor Laundry">
                                 </div>
                                 <div class="testmonial-thumb">
-                                    <img src="assets/img/gallery/testimonila3.png" alt="">
-                                </div>
-                                <div class="testmonial-thumb">
-                                    <img src="assets/img/gallery/testimonila2.png" alt="">
+                                    <img src="assets/img/gallery/testimonila3.png" alt="Pelanggan Noor Laundry">
                                 </div>
                             </div>
                             <div class="testmonial-item-active text-center">
                                 <!-- testimonial-single-items -->
-                                <div class="testmonial-item ">
-                                    <p class="pera">The automated process starts as soon as your clothes go into the<br> machine. The outcome is gleaming clothes!</p>
+                                <div class="testmonial-item">
+                                    <p class="pera">Hasil cuciannya bersih dan wangi. Penjemputan tepat waktu, jadi tidak perlu keluar rumah.</p>
                                     <div class="rating">
                                         <i class="fas fa-star"></i>
                                         <i class="fas fa-star"></i>
@@ -255,11 +339,11 @@
                                         <i class="fas fa-star"></i>
                                         <i class="fas fa-star"></i>
                                     </div>
-                                    <p> - Rupaya</p>
+                                    <p> - Rina, Kebonsari</p>
                                 </div>
                                 <!-- testimonial-single-items -->
-                                <div class="testmonial-item ">
-                                    <p class="pera">The automated process starts as soon as your clothes go into the<br> machine. The outcome is gleaming clothes!</p>
+                                <div class="testmonial-item">
+                                    <p class="pera">Bed cover dan selimut kembali rapi seperti baru. Pelayanannya ramah dan komunikatif.</p>
                                     <div class="rating">
                                         <i class="fas fa-star"></i>
                                         <i class="fas fa-star"></i>
@@ -267,11 +351,11 @@
                                         <i class="fas fa-star"></i>
                                         <i class="fas fa-star"></i>
                                     </div>
-                                    <p> - Rupaya</p>
+                                    <p> - Aditya, Sukun</p>
                                 </div>
                                 <!-- testimonial-single-items -->
-                                <div class="testmonial-item ">
-                                    <p class="pera">The automated process starts as soon as your clothes go into the<br> machine. The outcome is gleaming clothes!</p>
+                                <div class="testmonial-item">
+                                    <p class="pera">Langganan tiap minggu untuk cuci setrika. Harganya jelas dan hasilnya konsisten.</p>
                                     <div class="rating">
                                         <i class="fas fa-star"></i>
                                         <i class="fas fa-star"></i>
@@ -279,7 +363,7 @@
                                         <i class="fas fa-star"></i>
                                         <i class="fas fa-star"></i>
                                     </div>
-                                    <p> - Rupaya</p>
+                                    <p> - Sari, Lowokwaru</p>
                                 </div>
                             </div>
                         </div>
@@ -295,7 +379,7 @@
                     <div class="col-xl-7 col-lg-8">
                         <div class="section-tittle text-center mb-55">
                             <span class="element">Fun Fact</span>
-                            <h2>Company achievement</h2>
+                            <h2>Noor Laundry dalam angka</h2>
                         </div>
                     </div>
                 </div>
@@ -303,8 +387,8 @@
                     <div class="col-lg-4 col-md-6 col-sm-6">
                         <div class="single-cat text-center">
                             <div class="cat-cap">
-                                <span>4000</span>
-                                <p>The automated process starts as soon as your clothes go into the machine.</p>
+                                <span>4000+</span>
+                                <p>Pelanggan puas di Malang dan sekitarnya.</p>
                             </div>
                         </div>
                     </div>
@@ -312,7 +396,7 @@
                         <div class="single-cat text-center">
                             <div class="cat-cap">
                                 <span>300+</span>
-                                <p>The automated process starts as soon as your clothes go into the machine.</p>
+                                <p>Kiloan dicuci setiap minggu dengan standar higienis.</p>
                             </div>
                         </div>
                     </div>
@@ -320,15 +404,15 @@
                         <div class="single-cat text-center">
                             <div class="cat-cap">
                                 <span>95%</span>
-                                <p>The automated process starts as soon as your clothes go into the machine.</p>
+                                <p>Pelanggan kembali lagi untuk layanan berikutnya.</p>
                             </div>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-lg-12">
-                            <div class="bottom-bt">
-                                <img src="assets/img/gallery/company-bg.png" alt="">
-                            </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="bottom-bt">
+                            <img src="assets/img/gallery/company-bg.png" alt="Tim Noor Laundry">
                         </div>
                     </div>
                 </div>
@@ -341,22 +425,20 @@
                 <div class="row align-items-center">
                     <div class="col-lg-6 col-md-12">
                         <!-- about-img -->
-                        <div class="about-img ">
-                            <img src="assets/img/gallery/about1.png" alt="">
+                        <div class="about-img">
+                            <img src="assets/img/gallery/about1.png" alt="Layanan Noor Laundry">
                         </div>
                     </div>
                     <div class="col-lg-4 col-md-12">
                         <div class="about-caption mb-50">
                             <!-- Section Tittle -->
                             <div class="section-tittle mb-25">
-                                <h2>About company</h2>
+                                <h2>Tentang Noor Laundry</h2>
                             </div>
-                            <p class="mb-20">
-                                The automated process starts as soon as your clothes go into the machine. The outcome is gleaming clothes!
-                            </p>
-                            <p class="mb-30">The automated process starts as soon as your clothes go into the machine. The outcome is gleaming clothes!</p>
+                            <p class="mb-20">Noor Laundry hadir untuk memudahkan urusan cucian warga Malang. Kami melayani cuci kiloan, cuci satuan, setrika, dan antar-jemput dengan proses yang rapi.</p>
+                            <p class="mb-30">Berlokasi di Jl. Kebonsari IV No.18A, Malang, kami menjaga kebersihan, kelembutan bahan, dan ketepatan waktu setiap pesanan.</p>
 
-                            <a href="about.html" class="btn">About Us</a>
+                            <a href="about.html" class="btn">Kenali Kami</a>
                         </div>
                     </div>
                 </div>
@@ -365,7 +447,7 @@
         <!-- About Area End -->
         <!--?  Map Area start  -->
         <div class="Map-area">
-            <img src="assets/img/gallery/Map.png" alt="" class="w-100">
+            <iframe title="Lokasi Noor Laundry, Jl. Kebonsari IV No.18A, Malang" src="https://www.google.com/maps?q=Jl.%20Kebonsari%20IV%20No.18A%2C%20Malang&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
         <!-- Map Area End -->
     </main>
@@ -374,121 +456,133 @@
         <div class="footer-area footer-padding">
             <div class="container">
                 <div class="row d-flex justify-content-between">
-                    <div class="col-xl-4 col-lg-4 col-md-4 col-sm-6">
-                     <div class="single-footer-caption mb-50">
-                       <div class="single-footer-caption mb-30">
-                        <!-- logo -->
-                        <div class="footer-logo mb-35">
-                            <a href="index.html"><img src="assets/img/logo/logo2_footer.png" alt=""></a>
-                        </div>
-                        <div class="footer-tittle">
-                            <div class="footer-pera">
-                                <p>Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare, eros dolor interdum nulla.</p>
+                    <div class="col-xl-4 col-lg-4 col-md-5 col-sm-12">
+                        <div class="single-footer-caption mb-50">
+                            <div class="footer-logo mb-35">
+                                <a href="index.html" class="brand-logo" aria-label="Noor Laundry">
+                                    <span class="brand-mark" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="3" y="2.5" width="18" height="19" rx="4"></rect>
+                                            <circle cx="12" cy="13" r="5"></circle>
+                                            <path d="M8 15c1.4-1.8 3.2-1.8 4.6 0 1.4 1.8 2.8 1.8 4.2 0"></path>
+                                            <circle cx="7.4" cy="6.5" r=".9" fill="currentColor" stroke="none"></circle>
+                                            <circle cx="10.4" cy="6.5" r=".9" fill="currentColor" stroke="none"></circle>
+                                        </svg>
+                                    </span>
+                                    <span class="brand-text">
+                                        <span class="brand-name" data-bind="brand.nama">Noor Laundry</span>
+                                        <span class="brand-tagline" data-bind="brand.tagline">Laundry Kiloan &amp; Satuan</span>
+                                    </span>
+                                </a>
+                            </div>
+                            <div class="footer-tittle">
+                                <div class="footer-pera">
+                                    <p data-bind="brand.deskripsi">Noor Laundry melayani cuci kiloan, cuci satuan, setrika, dan antar-jemput untuk warga Malang. Bersih, wangi, rapi, dan tepat waktu.</p>
+                                </div>
+                            </div>
+                            <!-- social -->
+                            <div class="footer-social">
+                                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                                <a href="https://wa.me/6285325730777" data-wa-link aria-label="WhatsApp Noor Laundry"><i class="fab fa-whatsapp"></i></a>
                             </div>
                         </div>
-                        <!-- social -->
-                        <div class="footer-social">
-                            <a href="#"><i class="fab fa-twitter"></i></a>
-                            <a href="https://bit.ly/sai4ull"><i class="fab fa-facebook-f"></i></a>
-                            <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                    <div class="col-xl-3 col-lg-4 col-md-4 col-sm-6">
+                        <div class="single-footer-caption mb-50">
+                            <div class="footer-tittle">
+                                <h4>Layanan</h4>
+                                <ul>
+                                    <li><a href="services.html">- Cuci Kiloan</a></li>
+                                    <li><a href="services.html">- Cuci Satuan</a></li>
+                                    <li><a href="services.html">- Setrika Saja</a></li>
+                                    <li><a href="services.html">- Dry Clean</a></li>
+                                    <li><a href="contact.html">- Antar Jemput</a></li>
+                                </ul>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </div>
-            <div class="col-xl-3 col-lg-4 col-md-4 col-sm-6">
-                <div class="single-footer-caption mb-50">
-                    <div class="footer-tittle">
-                        <h4>Services </h4>
-                        <ul>
-                            <li><a href="#">- Dry Cleaning</a></li>
-                            <li><a href="#">- Dry Clean</a></li>
-                            <li><a href="#">- Ironing Services</a></li>
-                            <li><a href="#">- Laundry Service London</a></li>
-                            <li><a href="#">- Laundry App</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xl-3 col-lg-4 col-md-4 col-sm-6">
-                <div class="single-footer-caption mb-50">
-                    <div class="footer-tittle">
-                        <h4>Get in touch</h4>
-                        <ul>
-                            <li class="number"><a href="#">(90) 898 789-8957</a></li>
-                            <li><a href="#">laundry@567.com</a></li>
-                            <li><a href="#">789/A, Green road NYC-9089</a></li>
-                        </ul>
+                    <div class="col-xl-4 col-lg-4 col-md-4 col-sm-6">
+                        <div class="single-footer-caption mb-50">
+                            <div class="footer-tittle">
+                                <h4>Hubungi Kami</h4>
+                                <ul>
+                                    <li class="number"><a href="tel:+6285325730777" data-phone-link><span data-bind="kontak.telepon">0853-2573-0777</span></a></li>
+                                    <li><a href="mailto:halo@noorlaundry.id" data-email-link><span data-bind="kontak.email">halo@noorlaundry.id</span></a></li>
+                                    <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Jl.+Kebonsari+IV+No.18A,+Malang" target="_blank" rel="noopener" data-address-link><span data-bind="kontak.alamat">Jl. Kebonsari IV No.18A, Malang</span></a></li>
+                                </ul>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
+        <!-- footer-bottom area -->
+        <div class="footer-bottom-area section-bg2" data-background="assets/img/gallery/footer-bg.png">
+            <div class="container">
+                <div class="footer-border">
+                    <div class="row d-flex align-items-center">
+                        <div class="col-xl-12">
+                            <div class="footer-copy-right text-center">
+                                <p>Copyright &copy; <span data-year>2026</span> <span data-bind="brand.nama">Noor Laundry</span>. All rights reserved | Designed &amp; distributed by <a href="https://wa.me/6285325730777" target="_blank" rel="noopener" data-bind="footer.kredit" data-bind-href="footer.kredit_url">Digital313</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer End-->
+    </footer>
+    <!-- Scroll Up -->
+    <div id="back-top">
+        <a title="Go to Top" href="#"> <i class="fas fa-level-up-alt"></i></a>
     </div>
-</div>
-<!-- footer-bottom area -->
-<div class="footer-bottom-area section-bg2" data-background="assets/img/gallery/footer-bg.png">
-    <div class="container">
-        <div class="footer-border">
-           <div class="row d-flex align-items-center">
-               <div class="col-xl-12 ">
-                   <div class="footer-copy-right text-center">
-                       <p><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-                          Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made with <i class="fa fa-heart" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank">Colorlib</a>
-                          <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. --></p>
-                      </div>
-                  </div>
-              </div>
-          </div>
-      </div>
-  </div>
-  <!-- Footer End-->
-</footer>
-<!-- Scroll Up -->
-<div id="back-top" >
-    <a title="Go to Top" href="#"> <i class="fas fa-level-up-alt"></i></a>
-</div>
 
-<!-- JS here -->
+    <!-- JS here -->
 
-<script src="./assets/js/vendor/modernizr-3.5.0.min.js"></script>
-<!-- Jquery, Popper, Bootstrap -->
-<script src="./assets/js/vendor/jquery-1.12.4.min.js"></script>
-<script src="./assets/js/popper.min.js"></script>
-<script src="./assets/js/bootstrap.min.js"></script>
-<!-- Jquery Mobile Menu -->
-<script src="./assets/js/jquery.slicknav.min.js"></script>
+    <script src="./assets/js/vendor/modernizr-3.5.0.min.js"></script>
+    <!-- Jquery, Popper, Bootstrap -->
+    <script src="./assets/js/vendor/jquery-1.12.4.min.js"></script>
+    <script src="./assets/js/popper.min.js"></script>
+    <script src="./assets/js/bootstrap.min.js"></script>
+    <!-- Jquery Mobile Menu -->
+    <script src="./assets/js/jquery.slicknav.min.js"></script>
 
-<!-- Jquery Slick , Owl-Carousel Plugins -->
-<script src="./assets/js/owl.carousel.min.js"></script>
-<script src="./assets/js/slick.min.js"></script>
-<!-- One Page, Animated-HeadLin -->
-<script src="./assets/js/wow.min.js"></script>
-<script src="./assets/js/animated.headline.js"></script>
-<script src="./assets/js/jquery.magnific-popup.js"></script>
+    <!-- Jquery Slick , Owl-Carousel Plugins -->
+    <script src="./assets/js/owl.carousel.min.js"></script>
+    <script src="./assets/js/slick.min.js"></script>
+    <!-- One Page, Animated-HeadLin -->
+    <script src="./assets/js/wow.min.js"></script>
+    <script src="./assets/js/animated.headline.js"></script>
+    <script src="./assets/js/jquery.magnific-popup.js"></script>
 
-<!-- Date Picker -->
-<script src="./assets/js/gijgo.min.js"></script>
-<!-- Nice-select, sticky -->
-<script src="./assets/js/jquery.nice-select.min.js"></script>
-<script src="./assets/js/jquery.sticky.js"></script>
-<!-- Progress -->
-<script src="./assets/js/jquery.barfiller.js"></script>
+    <!-- Date Picker -->
+    <script src="./assets/js/gijgo.min.js"></script>
+    <!-- Nice-select, sticky -->
+    <script src="./assets/js/jquery.nice-select.min.js"></script>
+    <script src="./assets/js/jquery.sticky.js"></script>
+    <!-- Progress -->
+    <script src="./assets/js/jquery.barfiller.js"></script>
 
-<!-- counter , waypoint,Hover Direction -->
-<script src="./assets/js/jquery.counterup.min.js"></script>
-<script src="./assets/js/waypoints.min.js"></script>
-<script src="./assets/js/jquery.countdown.min.js"></script>
-<script src="./assets/js/hover-direction-snake.min.js"></script>
+    <!-- counter , waypoint,Hover Direction -->
+    <script src="./assets/js/jquery.counterup.min.js"></script>
+    <script src="./assets/js/waypoints.min.js"></script>
+    <script src="./assets/js/jquery.countdown.min.js"></script>
+    <script src="./assets/js/hover-direction-snake.min.js"></script>
 
-<!-- contact js -->
-<script src="./assets/js/contact.js"></script>
-<script src="./assets/js/jquery.form.js"></script>
-<script src="./assets/js/jquery.validate.min.js"></script>
-<script src="./assets/js/mail-script.js"></script>
-<script src="./assets/js/jquery.ajaxchimp.min.js"></script>
+    <!-- contact js -->
+    <script src="./assets/js/contact.js"></script>
+    <script src="./assets/js/jquery.form.js"></script>
+    <script src="./assets/js/jquery.validate.min.js"></script>
+    <script src="./assets/js/mail-script.js"></script>
+    <script src="./assets/js/jquery.ajaxchimp.min.js"></script>
 
-<!-- Jquery Plugins, main Jquery -->	
-<script src="./assets/js/plugins.js"></script>
-<script src="./assets/js/main.js"></script>
+    <!-- Jquery Plugins, main Jquery -->
+    <script src="./assets/js/plugins.js"></script>
+    <script src="./assets/js/main.js"></script>
 
+    <!-- Noor Laundry theme + client data -->
+    <script src="./assets/js/theme-switcher.js"></script>
+    <script src="./assets/js/client-loader.js"></script>
 </body>
 </html>

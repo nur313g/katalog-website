@@ -1,0 +1,42 @@
+/* theme-10 — Berry Cream
+   Noor Laundry · laundry-03 · Digital313 */
+html[data-theme="theme-10"],
+body.theme-10 {
+  color-scheme: light;
+  --theme-primary: #9d174d;
+  --theme-primary-dark: #831843;
+  --theme-primary-rgb: 157,23,77;
+  --theme-accent: #f59e0b;
+  --theme-accent-rgb: 245,158,11;
+  --theme-on-primary: #ffffff;
+  --theme-bg: #fdf2f8;
+  --theme-surface: #ffffff;
+  --theme-surface-alt: #fce7f3;
+  --theme-ink: #4a1230;
+  --theme-ink-rgb: 74,18,48;
+  --theme-heading: #500724;
+  --theme-heading-rgb: 80,7,36;
+  --theme-muted: #82506a;
+  --theme-border: rgba(157,23,77,.18);
+  --theme-footer-bg: #500724;
+  --theme-footer-ink: #fdf2f8;
+  --theme-footer-muted: #d5a8bc;
+  --theme-hero-start: rgba(80,7,36,.88);
+  --theme-hero-end: rgba(157,23,77,.48);
+  --theme-radius: 20px;
+  --theme-radius-sm: 12px;
+  --theme-btn-radius: 999px;
+  --theme-kicker-radius: 999px;
+  --theme-card-radius: 20px;
+  --theme-card-bg: #fffaf4;
+  --theme-card-border: rgba(157,23,77,.18);
+  --theme-card-shadow: 0 18px 40px rgba(80,7,36,.10);
+  --theme-card-inset: inset 0 4px 0 var(--theme-accent);
+  --theme-topbar-size: 4px;
+  --theme-topbar-color: var(--theme-accent);
+  --theme-shadow: 0 20px 44px rgba(80,7,36,.14);
+  --theme-star: #f59e0b;
+  --theme-soft: rgba(157,23,77, .10);
+  --theme-soft-strong: rgba(157,23,77, .18);
+  --theme-accent-soft: rgba(245,158,11, .16);
+}

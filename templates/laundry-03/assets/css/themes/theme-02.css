@@ -1,0 +1,42 @@
+/* theme-02 — Mint Linen
+   Noor Laundry · laundry-03 · Digital313 */
+html[data-theme="theme-02"],
+body.theme-02 {
+  color-scheme: light;
+  --theme-primary: #047857;
+  --theme-primary-dark: #065f46;
+  --theme-primary-rgb: 4,120,87;
+  --theme-accent: #34d399;
+  --theme-accent-rgb: 52,211,153;
+  --theme-on-primary: #ffffff;
+  --theme-bg: #f2fdf7;
+  --theme-surface: #ffffff;
+  --theme-surface-alt: #dcfce7;
+  --theme-ink: #173a2d;
+  --theme-ink-rgb: 23,58,45;
+  --theme-heading: #052e22;
+  --theme-heading-rgb: 5,46,34;
+  --theme-muted: #56746a;
+  --theme-border: rgba(4,120,87,.16);
+  --theme-footer-bg: #052e22;
+  --theme-footer-ink: #ecfdf5;
+  --theme-footer-muted: #a7c9bb;
+  --theme-hero-start: rgba(5,46,34,.88);
+  --theme-hero-end: rgba(4,120,87,.48);
+  --theme-radius: 24px;
+  --theme-radius-sm: 12px;
+  --theme-btn-radius: 999px;
+  --theme-kicker-radius: 999px;
+  --theme-card-radius: 24px;
+  --theme-card-bg: #f0fdf4;
+  --theme-card-border: rgba(4,120,87,.16);
+  --theme-card-shadow: 0 18px 38px rgba(5,46,34,.08);
+  --theme-card-inset: none;
+  --theme-topbar-size: 4px;
+  --theme-topbar-color: var(--theme-accent);
+  --theme-shadow: 0 20px 46px rgba(5,46,34,.12);
+  --theme-star: #f59e0b;
+  --theme-soft: rgba(4,120,87, .10);
+  --theme-soft-strong: rgba(4,120,87, .18);
+  --theme-accent-soft: rgba(52,211,153, .16);
+}

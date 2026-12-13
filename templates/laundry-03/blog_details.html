@@ -1,13 +1,16 @@
 <!doctype html>
-<html class="no-js" lang="zxx">
+<html class="no-js" lang="id" data-theme="theme-01">
 <head>
   <meta charset="utf-8">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
-  <title>Laundryl | Teamplate</title>
-  <meta name="description" content="">
+  <title>Noor Laundry | Artikel</title>
+  <meta name="description" content="Noor Laundry melayani cuci kiloan, cuci satuan, setrika, dan antar-jemput di Malang. Bersih, wangi, rapi, dan tepat waktu.">
+    <meta name="theme-color" content="#0e7490">
+    <meta name="author" content="Digital313">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo/favicon-noor.svg">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.ico">
 
   <!-- CSS here -->
   <link rel="stylesheet" href="assets/css/bootstrap.min.css">
@@ -24,6 +27,28 @@
   <link rel="stylesheet" href="assets/css/slick.css">
   <link rel="stylesheet" href="assets/css/nice-select.css">
   <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="theme.css">
+    <!-- Prevent a flash of the wrong theme before the stylesheets paint. -->
+    <script>
+        (function () {
+            try {
+                var key = "noor-laundry-theme";
+                var params = new URLSearchParams(window.location.search);
+                var value = params.get("theme") || params.get("tema");
+                var valid = /^theme-(0[1-9]|10)$/;
+                if (!valid.test(value || "")) {
+                    value = window.localStorage.getItem(key);
+                }
+                if (!valid.test(value || "")) {
+                    value = document.documentElement.getAttribute("data-theme") || "theme-01";
+                }
+                document.documentElement.setAttribute("data-theme", value);
+                document.documentElement.style.colorScheme = value === "theme-05" ? "dark" : "light";
+            } catch (error) {
+                /* The static theme-01 markup remains the safe fallback. */
+            }
+        }());
+    </script>
 </head>
 <body>
   <!-- ? Preloader Start -->
@@ -32,7 +57,7 @@
       <div class="preloader-inner position-relative">
         <div class="preloader-circle"></div>
         <div class="preloader-img pere-text">
-          <img src="assets/img/logo/loder.png" alt="">
+          <img src="assets/img/logo/mark-noor.svg" alt="Noor Laundry">
         </div>
       </div>
     </div>
@@ -45,7 +70,21 @@
         <!-- Logo -->
         <div class="header-left">
           <div class="logo">
-            <a href="index.html"><img src="assets/img/logo/logo.png" alt=""></a>
+            <a href="index.html" class="brand-logo" aria-label="Noor Laundry">
+                            <span class="brand-mark" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="2.5" width="18" height="19" rx="4"></rect>
+                                    <circle cx="12" cy="13" r="5"></circle>
+                                    <path d="M8 15c1.4-1.8 3.2-1.8 4.6 0 1.4 1.8 2.8 1.8 4.2 0"></path>
+                                    <circle cx="7.4" cy="6.5" r=".9" fill="currentColor" stroke="none"></circle>
+                                    <circle cx="10.4" cy="6.5" r=".9" fill="currentColor" stroke="none"></circle>
+                                </svg>
+                            </span>
+                            <span class="brand-text">
+                                <span class="brand-name" data-bind="brand.nama">Noor Laundry</span>
+                                <span class="brand-tagline" data-bind="brand.tagline">Laundry Kiloan &amp; Satuan</span>
+                            </span>
+                        </a>
           </div>
           <div class="menu-wrapper  d-flex align-items-center">
             <!-- Main-menu -->
@@ -68,15 +107,53 @@
             </div>
           </div>
         </div> 
-        <div class="header-right d-none d-lg-block">
-          <a href="#" class="header-btn1"><img src="assets/img/icon/call.png" alt=""> (08) 728 256 266</a>
-          <a href="#" class="header-btn2">Make an Appointment</a>
-        </div>
-        <!-- Mobile Menu -->
+        <div class="header-right d-none d-lg-flex">
+                    <div class="theme-switcher">
+                        <label for="theme-select-desktop">Tema</label>
+                        <div class="theme-select-wrap">
+                            <select id="theme-select-desktop" class="theme-select" data-theme-select aria-label="Pilih tema tampilan">
+                                <option value="theme-01">01 · Aqua Fresh</option>
+                                <option value="theme-02">02 · Mint Linen</option>
+                                <option value="theme-03">03 · Sunrise Coral</option>
+                                <option value="theme-04">04 · Lavender Bloom</option>
+                                <option value="theme-05">05 · Midnight Wash</option>
+                                <option value="theme-06">06 · Rose Linen</option>
+                                <option value="theme-07">07 · Citrus Press</option>
+                                <option value="theme-08">08 · Teal Spa</option>
+                                <option value="theme-09">09 · Slate Studio</option>
+                                <option value="theme-10">10 · Berry Cream</option>
+                            </select>
+                        </div>
+                    </div>
+                    <a href="tel:+6285325730777" class="header-btn1" data-phone-link><img src="assets/img/icon/call.png" alt=""> <span data-bind="kontak.telepon">0853-2573-0777</span></a>
+                    <a href="https://wa.me/6285325730777" class="header-btn2" data-wa-link data-wa-text="Halo Noor Laundry, saya ingin memesan layanan laundry.">Pesan Sekarang</a>
+                </div>
+                <!-- Mobile Menu -->
         <div class="col-12">
           <div class="mobile_menu d-block d-lg-none"></div>
         </div>
       </div>
+            <div class="mobile-theme-bar d-lg-none">
+                <div class="container">
+                    <div class="theme-switcher">
+                        <label for="theme-select-mobile">Tema</label>
+                        <div class="theme-select-wrap">
+                            <select id="theme-select-mobile" class="theme-select" data-theme-select aria-label="Pilih tema tampilan">
+                                <option value="theme-01">01 &middot; Aqua Fresh</option>
+                                <option value="theme-02">02 &middot; Mint Linen</option>
+                                <option value="theme-03">03 &middot; Sunrise Coral</option>
+                                <option value="theme-04">04 &middot; Lavender Bloom</option>
+                                <option value="theme-05">05 &middot; Midnight Wash</option>
+                                <option value="theme-06">06 &middot; Rose Linen</option>
+                                <option value="theme-07">07 &middot; Citrus Press</option>
+                                <option value="theme-08">08 &middot; Teal Spa</option>
+                                <option value="theme-09">09 &middot; Slate Studio</option>
+                                <option value="theme-10">10 &middot; Berry Cream</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
     </div>
     <!-- Header End -->
   </header>
@@ -514,45 +591,45 @@ class="col-lg-6 col-md-6 col-12 nav-right flex-row d-flex justify-content-end al
            <div class="single-footer-caption mb-30">
             <!-- logo -->
             <div class="footer-logo mb-35">
-              <a href="index.html"><img src="assets/img/logo/logo2_footer.png" alt=""></a>
+              <a href="index.html"><img src="assets/img/logo/logo-noor-light.svg" alt="Noor Laundry"></a>
             </div>
             <div class="footer-tittle">
               <div class="footer-pera">
-                <p>Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare, eros dolor interdum nulla.</p>
+                <p data-bind="brand.deskripsi">Noor Laundry melayani cuci kiloan, cuci satuan, setrika, dan antar-jemput untuk warga Malang. Bersih, wangi, rapi, dan tepat waktu.</p>
               </div>
             </div>
             <!-- social -->
             <div class="footer-social">
-              <a href="#"><i class="fab fa-twitter"></i></a>
-              <a href="https://bit.ly/sai4ull"><i class="fab fa-facebook-f"></i></a>
-              <a href="#"><i class="fab fa-pinterest-p"></i></a>
-            </div>
+                            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://wa.me/6285325730777" data-wa-link aria-label="WhatsApp Noor Laundry"><i class="fab fa-whatsapp"></i></a>
+                        </div>
           </div>
         </div>
       </div>
       <div class="col-xl-3 col-lg-4 col-md-4 col-sm-6">
         <div class="single-footer-caption mb-50">
           <div class="footer-tittle">
-            <h4>Services </h4>
-            <ul>
-              <li><a href="#">- Dry Cleaning</a></li>
-              <li><a href="#">- Dry Clean</a></li>
-              <li><a href="#">- Ironing Services</a></li>
-              <li><a href="#">- Laundry Service London</a></li>
-              <li><a href="#">- Laundry App</a></li>
-            </ul>
+            <h4>Layanan</h4>
+                        <ul>
+                            <li><a href="services.html">- Cuci Kiloan</a></li>
+                            <li><a href="services.html">- Cuci Satuan</a></li>
+                            <li><a href="services.html">- Setrika Saja</a></li>
+                            <li><a href="services.html">- Dry Clean</a></li>
+                            <li><a href="contact.html">- Antar Jemput</a></li>
+                        </ul>
           </div>
         </div>
       </div>
       <div class="col-xl-3 col-lg-4 col-md-4 col-sm-6">
         <div class="single-footer-caption mb-50">
           <div class="footer-tittle">
-            <h4>Get in touch</h4>
-            <ul>
-              <li class="number"><a href="#">(90) 898 789-8957</a></li>
-              <li><a href="#">laundry@567.com</a></li>
-              <li><a href="#">789/A, Green road NYC-9089</a></li>
-            </ul>
+            <h4>Hubungi Kami</h4>
+                        <ul>
+                            <li class="number"><a href="tel:+6285325730777" data-phone-link><span data-bind="kontak.telepon">0853-2573-0777</span></a></li>
+                            <li><a href="mailto:halo@noorlaundry.id" data-email-link><span data-bind="kontak.email">halo@noorlaundry.id</span></a></li>
+                            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Jl.+Kebonsari+IV+No.18A,+Malang" target="_blank" rel="noopener" data-address-link><span data-bind="kontak.alamat">Jl. Kebonsari IV No.18A, Malang</span></a></li>
+                        </ul>
           </div>
         </div>
       </div>
@@ -566,9 +643,7 @@ class="col-lg-6 col-md-6 col-12 nav-right flex-row d-flex justify-content-end al
      <div class="row d-flex align-items-center">
        <div class="col-xl-12 ">
          <div class="footer-copy-right text-center">
-           <p><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-            Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made with <i class="fa fa-heart" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank">Colorlib</a>
-            <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. --></p>
+           <p>Copyright &copy; <span data-year>2026</span> <span data-bind="brand.nama">Noor Laundry</span>. All rights reserved | Designed &amp; distributed by <a href="https://wa.me/6285325730777" target="_blank" rel="noopener" data-bind="footer.kredit" data-bind-href="footer.kredit_url">Digital313</a></p>
           </div>
         </div>
       </div>
@@ -623,5 +698,8 @@ class="col-lg-6 col-md-6 col-12 nav-right flex-row d-flex justify-content-end al
 <script src="./assets/js/plugins.js"></script>
 <script src="./assets/js/main.js"></script>
 
+    <!-- Noor Laundry theme + client data -->
+    <script src="./assets/js/theme-switcher.js"></script>
+    <script src="./assets/js/client-loader.js"></script>
 </body>
 </html>

@@ -1,0 +1,42 @@
+/* theme-09 — Slate Studio
+   Noor Laundry · laundry-03 · Digital313 */
+html[data-theme="theme-09"],
+body.theme-09 {
+  color-scheme: light;
+  --theme-primary: #1e293b;
+  --theme-primary-dark: #0f172a;
+  --theme-primary-rgb: 30,41,59;
+  --theme-accent: #38bdf8;
+  --theme-accent-rgb: 56,189,248;
+  --theme-on-primary: #ffffff;
+  --theme-bg: #f8fafc;
+  --theme-surface: #ffffff;
+  --theme-surface-alt: #e2e8f0;
+  --theme-ink: #1e293b;
+  --theme-ink-rgb: 30,41,59;
+  --theme-heading: #0f172a;
+  --theme-heading-rgb: 15,23,42;
+  --theme-muted: #64748b;
+  --theme-border: rgba(15,23,42,.12);
+  --theme-footer-bg: #0f172a;
+  --theme-footer-ink: #f8fafc;
+  --theme-footer-muted: #9aa8bb;
+  --theme-hero-start: rgba(15,23,42,.90);
+  --theme-hero-end: rgba(30,41,59,.48);
+  --theme-radius: 6px;
+  --theme-radius-sm: 4px;
+  --theme-btn-radius: 4px;
+  --theme-kicker-radius: 3px;
+  --theme-card-radius: 6px;
+  --theme-card-bg: #ffffff;
+  --theme-card-border: rgba(15,23,42,.12);
+  --theme-card-shadow: 0 10px 24px rgba(15,23,42,.08);
+  --theme-card-inset: inset 0 3px 0 var(--theme-accent);
+  --theme-topbar-size: 3px;
+  --theme-topbar-color: var(--theme-accent);
+  --theme-shadow: 0 14px 30px rgba(15,23,42,.12);
+  --theme-star: #38bdf8;
+  --theme-soft: rgba(30,41,59, .10);
+  --theme-soft-strong: rgba(30,41,59, .18);
+  --theme-accent-soft: rgba(56,189,248, .16);
+}

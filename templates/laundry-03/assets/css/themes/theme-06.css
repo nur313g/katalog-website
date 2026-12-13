@@ -1,0 +1,42 @@
+/* theme-06 — Rose Linen
+   Noor Laundry · laundry-03 · Digital313 */
+html[data-theme="theme-06"],
+body.theme-06 {
+  color-scheme: light;
+  --theme-primary: #be123c;
+  --theme-primary-dark: #9f1239;
+  --theme-primary-rgb: 190,18,60;
+  --theme-accent: #fb7185;
+  --theme-accent-rgb: 251,113,133;
+  --theme-on-primary: #ffffff;
+  --theme-bg: #fff5f7;
+  --theme-surface: #ffffff;
+  --theme-surface-alt: #ffe4e6;
+  --theme-ink: #4b1624;
+  --theme-ink-rgb: 75,22,36;
+  --theme-heading: #4c0519;
+  --theme-heading-rgb: 76,5,25;
+  --theme-muted: #7f4a58;
+  --theme-border: rgba(190,18,60,.16);
+  --theme-footer-bg: #4c0519;
+  --theme-footer-ink: #fff1f2;
+  --theme-footer-muted: #d8aab4;
+  --theme-hero-start: rgba(76,5,25,.88);
+  --theme-hero-end: rgba(190,18,60,.48);
+  --theme-radius: 22px;
+  --theme-radius-sm: 12px;
+  --theme-btn-radius: 999px;
+  --theme-kicker-radius: 999px;
+  --theme-card-radius: 22px;
+  --theme-card-bg: #fff7f9;
+  --theme-card-border: rgba(190,18,60,.16);
+  --theme-card-shadow: 0 16px 38px rgba(76,5,25,.08);
+  --theme-card-inset: none;
+  --theme-topbar-size: 4px;
+  --theme-topbar-color: var(--theme-accent);
+  --theme-shadow: 0 18px 42px rgba(76,5,25,.12);
+  --theme-star: #f59e0b;
+  --theme-soft: rgba(190,18,60, .10);
+  --theme-soft-strong: rgba(190,18,60, .18);
+  --theme-accent-soft: rgba(251,113,133, .16);
+}

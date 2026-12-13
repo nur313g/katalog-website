@@ -1,0 +1,84 @@
+{
+  "themes": [
+    { "id": "theme-01", "name": "Aqua Fresh (Biru Toska)", "primaryColor": "#0e7490", "accentColor": "#06b6d4", "backgroundColor": "#f0fdff" },
+    { "id": "theme-02", "name": "Mint Linen (Hijau Mint)", "primaryColor": "#047857", "accentColor": "#34d399", "backgroundColor": "#f2fdf7" },
+    { "id": "theme-03", "name": "Sunrise Coral (Oranye Hangat)", "primaryColor": "#c2410c", "accentColor": "#fb923c", "backgroundColor": "#fff8f1" },
+    { "id": "theme-04", "name": "Lavender Bloom (Ungu Lembut)", "primaryColor": "#6d28d9", "accentColor": "#c084fc", "backgroundColor": "#faf6ff" },
+    { "id": "theme-05", "name": "Midnight Wash (Gelap Premium)", "primaryColor": "#38bdf8", "accentColor": "#fbbf24", "backgroundColor": "#0b1220" },
+    { "id": "theme-06", "name": "Rose Linen (Merah Muda)", "primaryColor": "#be123c", "accentColor": "#fb7185", "backgroundColor": "#fff5f7" },
+    { "id": "theme-07", "name": "Citrus Press (Kuning Lime)", "primaryColor": "#a16207", "accentColor": "#84cc16", "backgroundColor": "#fefce8" },
+    { "id": "theme-08", "name": "Teal Spa (Toska Tenang)", "primaryColor": "#0f766e", "accentColor": "#2dd4bf", "backgroundColor": "#f0fdfa" },
+    { "id": "theme-09", "name": "Slate Studio (Abu Profesional)", "primaryColor": "#1e293b", "accentColor": "#38bdf8", "backgroundColor": "#f8fafc" },
+    { "id": "theme-10", "name": "Berry Cream (Berry Lembut)", "primaryColor": "#9d174d", "accentColor": "#f59e0b", "backgroundColor": "#fdf2f8" }
+  ],
+  "site": {
+    "name": "Noor Laundry",
+    "tagline": "Laundry Kiloan, Satuan & Antar-Jemput • Bersih, Wangi, Rapi",
+    "logoUrl": "./templates/laundry-03/assets/img/logo/logo-noor.svg",
+    "template": "laundry-03",
+    "themeVariant": "theme-01",
+    "managementMode": "self",
+    "layoutMode": "with-sidebar",
+    "primaryColor": "#0e7490",
+    "accentColor": "#06b6d4",
+    "whatsapp": "6285325730777",
+    "whatsappDisplay": "085325730777",
+    "address": "Jl. Kebonsari IV No.18A, Malang",
+    "credit": "Digital313"
+  },
+  "blocks": [
+    {
+      "id": "blk-banner-1",
+      "type": "banner",
+      "slot": "header",
+      "enabled": true,
+      "data": {
+        "badge": "ANTAR-JEMPUT MALANG",
+        "text": "Gratis antar-jemput area Malang dengan minimal order 3 kg • Layanan cuci kiloan, satuan, dan setrika.",
+        "ctaLabel": "Buka Halaman Full Template",
+        "ctaUrl": "./templates/laundry-03/index.html"
+      }
+    },
+    {
+      "id": "blk-hero-1",
+      "type": "hero",
+      "slot": "main",
+      "enabled": true,
+      "data": {
+        "title": "Laundry Bersih, Wangi & Rapi",
+        "subtitle": "Layanan cuci kiloan dan satuan dengan antar-jemput gratis area Malang. Pesan praktis lewat WhatsApp.",
+        "ctaLabel": "Lihat Layanan",
+        "ctaUrl": "./templates/laundry-03/services.html",
+        "imageUrl": "./templates/laundry-03/assets/img/hero/h1_hero.png"
+      }
+    },
+    {
+      "id": "blk-catalog-1",
+      "type": "catalog",
+      "slot": "main",
+      "enabled": true,
+      "data": {
+        "heading": "Layanan Noor Laundry",
+        "items": [
+          { "title": "Cuci Kiloan", "price": "Mulai Rp7.000/kg", "description": "Cuci kering lipat atau cuci setrika dengan harga per kilogram." },
+          { "title": "Cuci Satuan", "price": "Mulai Rp15.000", "description": "Bed cover, selimut, sprei, jaket, dan pakaian khusus." },
+          { "title": "Setrika Saja", "price": "Mulai Rp5.000/kg", "description": "Pakaian rapi dengan setrika uap dan pewangi premium." },
+          { "title": "Antar Jemput", "price": "Gratis*", "description": "Gratis antar-jemput untuk area Malang dengan minimal order." }
+        ]
+      }
+    },
+    {
+      "id": "blk-social-1",
+      "type": "social",
+      "slot": "sidebar",
+      "enabled": true,
+      "data": {
+        "heading": "Pesan via WhatsApp",
+        "instagram": "",
+        "tiktok": "",
+        "facebook": "",
+        "whatsappText": "Halo Noor Laundry, saya ingin memesan layanan laundry."
+      }
+    }
+  ]
+}

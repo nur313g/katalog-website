@@ -1,0 +1,42 @@
+/* theme-04 — Lavender Bloom
+   Noor Laundry · laundry-03 · Digital313 */
+html[data-theme="theme-04"],
+body.theme-04 {
+  color-scheme: light;
+  --theme-primary: #6d28d9;
+  --theme-primary-dark: #5b21b6;
+  --theme-primary-rgb: 109,40,217;
+  --theme-accent: #c084fc;
+  --theme-accent-rgb: 192,132,252;
+  --theme-on-primary: #ffffff;
+  --theme-bg: #faf6ff;
+  --theme-surface: #ffffff;
+  --theme-surface-alt: #ede9fe;
+  --theme-ink: #34215a;
+  --theme-ink-rgb: 52,33,90;
+  --theme-heading: #2e1065;
+  --theme-heading-rgb: 46,16,101;
+  --theme-muted: #6c5b88;
+  --theme-border: rgba(109,40,217,.18);
+  --theme-footer-bg: #2e1065;
+  --theme-footer-ink: #faf5ff;
+  --theme-footer-muted: #c4b5d8;
+  --theme-hero-start: rgba(46,16,101,.88);
+  --theme-hero-end: rgba(109,40,217,.50);
+  --theme-radius: 26px;
+  --theme-radius-sm: 14px;
+  --theme-btn-radius: 999px;
+  --theme-kicker-radius: 999px;
+  --theme-card-radius: 26px;
+  --theme-card-bg: linear-gradient(180deg,#ffffff 0%,#f7f0ff 100%);
+  --theme-card-border: rgba(109,40,217,.16);
+  --theme-card-shadow: 0 20px 44px rgba(46,16,101,.10);
+  --theme-card-inset: none;
+  --theme-topbar-size: 4px;
+  --theme-topbar-color: var(--theme-accent);
+  --theme-shadow: 0 22px 48px rgba(46,16,101,.14);
+  --theme-star: #fbbf24;
+  --theme-soft: rgba(109,40,217, .10);
+  --theme-soft-strong: rgba(109,40,217, .18);
+  --theme-accent-soft: rgba(192,132,252, .16);
+}

@@ -1,0 +1,92 @@
+{
+  "versi": "1.0.0",
+  "template": "laundry-03",
+  "brand": {
+    "nama": "Noor Laundry",
+    "tagline": "Laundry Kiloan & Satuan",
+    "deskripsi": "Noor Laundry melayani cuci kiloan, cuci satuan, setrika, dan antar-jemput untuk warga Malang. Bersih, wangi, rapi, dan tepat waktu.",
+    "logo": "assets/img/logo/logo-noor.svg",
+    "logo_footer": "assets/img/logo/logo-noor-light.svg",
+    "maskot": "assets/img/logo/mark-noor.svg"
+  },
+  "kontak": {
+    "telepon": "0853-2573-0777",
+    "telepon_link": "+6285325730777",
+    "whatsapp": "085325730777",
+    "wa_number": "6285325730777",
+    "wa_url": "https://wa.me/6285325730777",
+    "wa_pesan": "Halo Noor Laundry, saya ingin memesan layanan laundry.",
+    "email": "halo@noorlaundry.id",
+    "alamat": "Jl. Kebonsari IV No.18A, Malang",
+    "maps_url": "https://www.google.com/maps/search/?api=1&query=Jl.+Kebonsari+IV+No.18A,+Malang",
+    "jam_operasional": [
+      { "hari": "Senin - Sabtu", "jam": "07.00 - 21.00" },
+      { "hari": "Minggu", "jam": "08.00 - 18.00" }
+    ]
+  },
+  "seo": {
+    "title": "Noor Laundry — Laundry Kiloan & Satuan Malang",
+    "description": "Noor Laundry melayani cuci kiloan, cuci satuan, setrika, dan antar-jemput di Malang. Bersih, wangi, rapi, dan tepat waktu.",
+    "keywords": ["laundry malang", "laundry kiloan", "cuci satuan", "antar jemput laundry", "Noor Laundry"],
+    "theme_color": "#0e7490",
+    "og_image": "assets/img/hero/h1_hero.png"
+  },
+  "hero": {
+    "judul": "Laundry bersih, wangi, dan rapi",
+    "subjudul": "Layanan cuci kiloan dan satuan dengan antar-jemput gratis area Malang.",
+    "cta_teks": "Lihat Layanan",
+    "cta_link": "services.html",
+    "background": "assets/img/hero/h1_hero.png"
+  },
+  "tema": "theme-01",
+  "tema_tersedia": [
+    { "id": "theme-01", "nama": "Aqua Fresh", "deskripsi": "Biru toska segar dengan sudut lembut.", "primaryColor": "#0e7490", "accentColor": "#06b6d4", "backgroundColor": "#f0fdff" },
+    { "id": "theme-02", "nama": "Mint Linen", "deskripsi": "Hijau mint tenang dan kartu bertekstur lembut.", "primaryColor": "#047857", "accentColor": "#34d399", "backgroundColor": "#f2fdf7" },
+    { "id": "theme-03", "nama": "Sunrise Coral", "deskripsi": "Oranye hangat dengan aksen garis tegas.", "primaryColor": "#c2410c", "accentColor": "#fb923c", "backgroundColor": "#fff8f1" },
+    { "id": "theme-04", "nama": "Lavender Bloom", "deskripsi": "Ungu lembut dengan gradasi kartu mewah.", "primaryColor": "#6d28d9", "accentColor": "#c084fc", "backgroundColor": "#faf6ff" },
+    { "id": "theme-05", "nama": "Midnight Wash", "deskripsi": "Tema gelap premium dengan aksen biru langit.", "primaryColor": "#38bdf8", "accentColor": "#fbbf24", "backgroundColor": "#0b1220" },
+    { "id": "theme-06", "nama": "Rose Linen", "deskripsi": "Merah muda lembut dengan sentuhan hangat.", "primaryColor": "#be123c", "accentColor": "#fb7185", "backgroundColor": "#fff5f7" },
+    { "id": "theme-07", "nama": "Citrus Press", "deskripsi": "Kuning citrus dan lime dengan sudut ringkas.", "primaryColor": "#a16207", "accentColor": "#84cc16", "backgroundColor": "#fefce8" },
+    { "id": "theme-08", "nama": "Teal Spa", "deskripsi": "Toska spa yang menenangkan dengan sudut membulat.", "primaryColor": "#0f766e", "accentColor": "#2dd4bf", "backgroundColor": "#f0fdfa" },
+    { "id": "theme-09", "nama": "Slate Studio", "deskripsi": "Abu slate profesional, bersih, dan minimal.", "primaryColor": "#1e293b", "accentColor": "#38bdf8", "backgroundColor": "#f8fafc" },
+    { "id": "theme-10", "nama": "Berry Cream", "deskripsi": "Berry pekat dengan aksen krim keemasan.", "primaryColor": "#9d174d", "accentColor": "#f59e0b", "backgroundColor": "#fdf2f8" }
+  ],
+  "layanan": [
+    { "nama": "Cuci Kiloan", "deskripsi": "Cuci kering lipat atau cuci setrika dengan harga per kilogram.", "harga": "Mulai Rp7.000/kg", "ikon": "assets/img/icon/services-icon2.svg" },
+    { "nama": "Cuci Satuan", "deskripsi": "Bed cover, selimut, sprei, jaket, dan pakaian khusus.", "harga": "Mulai Rp15.000", "ikon": "assets/img/icon/services-icon1.svg" },
+    { "nama": "Setrika Saja", "deskripsi": "Pakaian rapi dengan setrika uap dan pewangi premium.", "harga": "Mulai Rp5.000/kg", "ikon": "assets/img/icon/services-icon3.svg" },
+    { "nama": "Antar Jemput", "deskripsi": "Gratis antar-jemput untuk area Malang dengan minimal order.", "harga": "Gratis*", "ikon": "assets/img/icon/services-icon1.svg" }
+  ],
+  "proses": [
+    { "judul": "Kami jemput cucian", "deskripsi": "Pesan lewat WhatsApp, lalu kurir Noor Laundry menjemput cucian Anda." },
+    { "judul": "Cuci & setrika", "deskripsi": "Dicuci dengan deterjen lembut, dikeringkan, disetrika uap, dan diberi pewangi." },
+    { "judul": "Antar kembali", "deskripsi": "Pakaian bersih, wangi, dan rapi diantar kembali ke rumah Anda." }
+  ],
+  "statistik": [
+    { "nilai": "4000+", "label": "Pelanggan puas di Malang" },
+    { "nilai": "300+", "label": "Kiloan dicuci setiap minggu" },
+    { "nilai": "95%", "label": "Pelanggan kembali lagi" }
+  ],
+  "testimoni": [
+    { "isi": "Hasil cuciannya bersih dan wangi. Penjemputan tepat waktu, jadi tidak perlu keluar rumah.", "nama": "Rina", "peran": "Pelanggan Kebonsari" },
+    { "isi": "Bed cover dan selimut kembali rapi seperti baru. Pelayanannya ramah dan komunikatif.", "nama": "Aditya", "peran": "Pelanggan Sukun" },
+    { "isi": "Langganan tiap minggu untuk cuci setrika. Harganya jelas dan hasilnya konsisten.", "nama": "Sari", "peran": "Pelanggan Lowokwaru" }
+  ],
+  "footer": {
+    "deskripsi": "Noor Laundry siap membantu urusan cucian Anda di Malang. Cuci kiloan, cuci satuan, setrika, dan antar-jemput dalam satu layanan.",
+    "kredit": "Digital313",
+    "kredit_url": "https://wa.me/6285325730777",
+    "layanan": [
+      { "nama": "Cuci Kiloan", "url": "services.html" },
+      { "nama": "Cuci Satuan", "url": "services.html" },
+      { "nama": "Setrika Saja", "url": "services.html" },
+      { "nama": "Dry Clean", "url": "services.html" },
+      { "nama": "Antar Jemput", "url": "contact.html" }
+    ]
+  },
+  "sosial": [
+    { "nama": "Instagram", "url": "#", "ikon": "fab fa-instagram" },
+    { "nama": "Facebook", "url": "#", "ikon": "fab fa-facebook-f" },
+    { "nama": "WhatsApp", "url": "https://wa.me/6285325730777", "ikon": "fab fa-whatsapp" }
+  ]
+}

@@ -1,0 +1,42 @@
+/* theme-07 — Citrus Press
+   Noor Laundry · laundry-03 · Digital313 */
+html[data-theme="theme-07"],
+body.theme-07 {
+  color-scheme: light;
+  --theme-primary: #a16207;
+  --theme-primary-dark: #854d0e;
+  --theme-primary-rgb: 161,98,7;
+  --theme-accent: #84cc16;
+  --theme-accent-rgb: 132,204,22;
+  --theme-on-primary: #ffffff;
+  --theme-bg: #fefce8;
+  --theme-surface: #ffffff;
+  --theme-surface-alt: #f7fee7;
+  --theme-ink: #3b3305;
+  --theme-ink-rgb: 59,51,5;
+  --theme-heading: #1a2e05;
+  --theme-heading-rgb: 26,46,5;
+  --theme-muted: #6d6636;
+  --theme-border: rgba(161,98,7,.18);
+  --theme-footer-bg: #1a2e05;
+  --theme-footer-ink: #fefce8;
+  --theme-footer-muted: #c9c8a0;
+  --theme-hero-start: rgba(26,46,5,.90);
+  --theme-hero-end: rgba(161,98,7,.50);
+  --theme-radius: 8px;
+  --theme-radius-sm: 6px;
+  --theme-btn-radius: 8px;
+  --theme-kicker-radius: 6px;
+  --theme-card-radius: 8px;
+  --theme-card-bg: #fffef2;
+  --theme-card-border: rgba(161,98,7,.18);
+  --theme-card-shadow: 0 12px 28px rgba(26,46,5,.10);
+  --theme-card-inset: inset 0 4px 0 var(--theme-accent);
+  --theme-topbar-size: 4px;
+  --theme-topbar-color: var(--theme-accent);
+  --theme-shadow: 0 16px 34px rgba(26,46,5,.14);
+  --theme-star: #f59e0b;
+  --theme-soft: rgba(161,98,7, .10);
+  --theme-soft-strong: rgba(161,98,7, .18);
+  --theme-accent-soft: rgba(132,204,22, .16);
+}
