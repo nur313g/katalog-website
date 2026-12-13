@@ -9,7 +9,7 @@
     <meta name="author" content="Digital313">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="manifest" href="site.webmanifest">
-    <link rel="icon" type="image/svg+xml" href="assets/img/logo/favicon-noor.svg">
+    <link rel="icon" type="image/svg+xml" href="assets/img/logo/favicon-noor.svg" data-img-slot="favicon">
     <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.ico">
 
     <!-- CSS here -->
@@ -28,6 +28,7 @@
     <link rel="stylesheet" href="assets/css/nice-select.css">
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="assets/css/client-preview.css">
     <!-- Prevent a flash of the wrong theme before the stylesheets paint. -->
     <script>
         (function () {
@@ -57,7 +58,7 @@
             <div class="preloader-inner position-relative">
                 <div class="preloader-circle"></div>
                 <div class="preloader-img pere-text">
-                    <img src="assets/img/logo/mark-noor.svg" alt="Noor Laundry">
+                    <img src="assets/img/logo/mark-noor.svg" alt="Noor Laundry" data-img-slot="logo-mark">
                 </div>
             </div>
         </div>
@@ -71,7 +72,7 @@
                 <div class="header-left">
                     <div class="logo">
                         <a href="index.html" class="brand-logo" aria-label="Noor Laundry">
-                            <span class="brand-mark" aria-hidden="true">
+                            <span class="brand-mark" aria-hidden="true" data-img-slot="logo-mark" data-img-type="logo">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="3" y="2.5" width="18" height="19" rx="4"></rect>
                                     <circle cx="12" cy="13" r="5"></circle>
@@ -112,21 +113,21 @@
                         <label for="theme-select-desktop">Tema</label>
                         <div class="theme-select-wrap">
                             <select id="theme-select-desktop" class="theme-select" data-theme-select aria-label="Pilih tema tampilan">
-                                <option value="theme-01">01 · Aqua Fresh</option>
-                                <option value="theme-02">02 · Mint Linen</option>
-                                <option value="theme-03">03 · Sunrise Coral</option>
-                                <option value="theme-04">04 · Lavender Bloom</option>
-                                <option value="theme-05">05 · Midnight Wash</option>
-                                <option value="theme-06">06 · Rose Linen</option>
-                                <option value="theme-07">07 · Citrus Press</option>
-                                <option value="theme-08">08 · Teal Spa</option>
-                                <option value="theme-09">09 · Slate Studio</option>
-                                <option value="theme-10">10 · Berry Cream</option>
+                                <option value="theme-01">01 Â· Aqua Fresh</option>
+                                <option value="theme-02">02 Â· Mint Linen</option>
+                                <option value="theme-03">03 Â· Sunrise Coral</option>
+                                <option value="theme-04">04 Â· Lavender Bloom</option>
+                                <option value="theme-05">05 Â· Midnight Wash</option>
+                                <option value="theme-06">06 Â· Rose Linen</option>
+                                <option value="theme-07">07 Â· Citrus Press</option>
+                                <option value="theme-08">08 Â· Teal Spa</option>
+                                <option value="theme-09">09 Â· Slate Studio</option>
+                                <option value="theme-10">10 Â· Berry Cream</option>
                             </select>
                         </div>
                     </div>
-                    <a href="tel:+6285325730777" class="header-btn1" data-phone-link><img src="assets/img/icon/call.png" alt=""> <span data-bind="kontak.telepon">0853-2573-0777</span></a>
-                    <a href="https://wa.me/6285325730777" class="header-btn2" data-wa-link data-wa-text="Halo Noor Laundry, saya ingin memesan layanan laundry.">Pesan Sekarang</a>
+                    <a href="tel:+6285325730777" class="header-btn1" data-phone-link><img src="assets/img/icon/call.png" alt="" data-img-slot="icon-call"> <span data-bind="kontak.telepon">0853-2573-0777</span></a>
+                    <a href="https://wa.me/6285325730777" class="header-btn2" data-wa-link data-wa-text-bind="kontak.wa_pesan">Pesan Sekarang</a>
                 </div>
                 <!-- Mobile Menu -->
                 <div class="col-12">
@@ -139,16 +140,16 @@
                         <label for="theme-select-mobile">Tema</label>
                         <div class="theme-select-wrap">
                             <select id="theme-select-mobile" class="theme-select" data-theme-select aria-label="Pilih tema tampilan">
-                                <option value="theme-01">01 · Aqua Fresh</option>
-                                <option value="theme-02">02 · Mint Linen</option>
-                                <option value="theme-03">03 · Sunrise Coral</option>
-                                <option value="theme-04">04 · Lavender Bloom</option>
-                                <option value="theme-05">05 · Midnight Wash</option>
-                                <option value="theme-06">06 · Rose Linen</option>
-                                <option value="theme-07">07 · Citrus Press</option>
-                                <option value="theme-08">08 · Teal Spa</option>
-                                <option value="theme-09">09 · Slate Studio</option>
-                                <option value="theme-10">10 · Berry Cream</option>
+                                <option value="theme-01">01 Â· Aqua Fresh</option>
+                                <option value="theme-02">02 Â· Mint Linen</option>
+                                <option value="theme-03">03 Â· Sunrise Coral</option>
+                                <option value="theme-04">04 Â· Lavender Bloom</option>
+                                <option value="theme-05">05 Â· Midnight Wash</option>
+                                <option value="theme-06">06 Â· Rose Linen</option>
+                                <option value="theme-07">07 Â· Citrus Press</option>
+                                <option value="theme-08">08 Â· Teal Spa</option>
+                                <option value="theme-09">09 Â· Slate Studio</option>
+                                <option value="theme-10">10 Â· Berry Cream</option>
                             </select>
                         </div>
                     </div>
@@ -159,7 +160,7 @@
     </header>
     <main>
         <!--? Hero Start -->
-        <div class="slider-area2 section-bg2 hero-overly" data-background="assets/img/hero/hero2.png">
+        <div class="slider-area2 section-bg2 hero-overly" data-background="assets/img/hero/hero2.png" data-img-slot="hero-page">
             <div class="slider-height2 d-flex align-items-center">
                 <div class="container">
                     <div class="row">
@@ -219,22 +220,22 @@
                         <div class="media contact-info">
                             <span class="contact-info__icon"><i class="ti-home"></i></span>
                             <div class="media-body">
-                                <h3>Buttonwood, California.</h3>
-                                <p>Rosemead, CA 91770</p>
+                                <h3><a href="https://www.google.com/maps/search/?api=1&amp;query=Jl.+Kebonsari+IV+No.18A,+Malang" target="_blank" rel="noopener" data-address-link><span data-bind="kontak.alamat">Jl. Kebonsari IV No.18A, Malang</span></a></h3>
+                                <p>Malang, Jawa Timur</p>
                             </div>
                         </div>
                         <div class="media contact-info">
                             <span class="contact-info__icon"><i class="ti-tablet"></i></span>
                             <div class="media-body">
-                                <h3>+1 253 565 2365</h3>
-                                <p>Mon to Fri 9am to 6pm</p>
+                                <h3><a href="tel:+6285325730777" data-phone-link><span data-bind="kontak.telepon">0853-2573-0777</span></a></h3>
+                                <p>Senin - Sabtu 07.00 - 21.00</p>
                             </div>
                         </div>
                         <div class="media contact-info">
                             <span class="contact-info__icon"><i class="ti-email"></i></span>
                             <div class="media-body">
-                                <h3>+62 853-2573-0777</h3>
-                                <p>Send us your query anytime!</p>
+                                <h3><a href="mailto:halo@noorlaundry.id" data-email-link><span data-bind="kontak.email">halo@noorlaundry.id</span></a></h3>
+                                <p>Kirim pertanyaan kapan saja</p>
                             </div>
                         </div>
                     </div>
@@ -253,7 +254,7 @@
                        <div class="single-footer-caption mb-30">
                         <!-- logo -->
                         <div class="footer-logo mb-35">
-                            <a href="index.html"><img src="assets/img/logo/logo-noor-light.svg" alt="Noor Laundry"></a>
+                            <a href="index.html"><img src="assets/img/logo/logo-noor-light.svg" alt="Noor Laundry" data-img-slot="logo-footer"></a>
                         </div>
                         <div class="footer-tittle">
                             <div class="footer-pera">
@@ -299,7 +300,7 @@
     </div>
 </div>
 <!-- footer-bottom area -->
-<div class="footer-bottom-area section-bg2" data-background="assets/img/gallery/footer-bg.png">
+<div class="footer-bottom-area section-bg2" data-background="assets/img/gallery/footer-bg.png" data-img-slot="footer-bg">
     <div class="container">
         <div class="footer-border">
            <div class="row d-flex align-items-center">
@@ -362,5 +363,6 @@
     <!-- Noor Laundry theme + client data -->
     <script src="./assets/js/theme-switcher.js"></script>
     <script src="./assets/js/client-loader.js"></script>
+    <script src="./assets/js/client-preview.js"></script>
 </body>
 </html>

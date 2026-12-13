@@ -1,0 +1,2023 @@
+/* ==========================================================================
+   Noor Laundry — laundry-03 interactive client preview panel
+   - Floating drawer that never alters the normal public layout until opened.
+   - Form data -> window.applyClientData + CLIENT_PREVIEW_UPDATE + localStorage.
+   - Guided image/logo slots with upload, URL/path and per-slot reset.
+   - Theme picker theme-01 .. theme-10, JSON export and WhatsApp summary.
+   - Static "Noor Laundry" markup stays the safe fallback.
+   Digital313 — https://wa.me/6285325730777
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "noor-laundry-client-preview-v1";
+  var THEME_KEY = "noor-laundry-theme";
+  var MAX_IMAGE_BYTES = 3 * 1024 * 1024;
+  var DEFAULT_THEME = "theme-01";
+  var CREDIT_WA = "https://wa.me/6285325730777";
+
+  var THEMES = [
+    { id: "theme-01", name: "Aqua Fresh", primary: "#0e7490", accent: "#06b6d4" },
+    { id: "theme-02", name: "Mint Linen", primary: "#047857", accent: "#34d399" },
+    { id: "theme-03", name: "Sunrise Coral", primary: "#c2410c", accent: "#fb923c" },
+    { id: "theme-04", name: "Lavender Bloom", primary: "#6d28d9", accent: "#c084fc" },
+    { id: "theme-05", name: "Midnight Wash", primary: "#38bdf8", accent: "#fbbf24" },
+    { id: "theme-06", name: "Rose Linen", primary: "#be123c", accent: "#fb7185" },
+    { id: "theme-07", name: "Citrus Press", primary: "#a16207", accent: "#84cc16" },
+    { id: "theme-08", name: "Teal Spa", primary: "#0f766e", accent: "#2dd4bf" },
+    { id: "theme-09", name: "Slate Studio", primary: "#1e293b", accent: "#38bdf8" },
+    { id: "theme-10", name: "Berry Cream", primary: "#9d174d", accent: "#f59e0b" }
+  ];
+
+  var GROUPS = [
+    { id: "brand", label: "Logo & Identitas" },
+    { id: "utama", label: "Hero, About & CTA" },
+    { id: "layanan", label: "Layanan & Peta" },
+    { id: "konten", label: "Konten & Blog" }
+  ];
+
+  var SLOTS = [
+    {
+      id: "logo-mark", group: "brand", label: "Logo utama (header & footer)",
+      page: "Semua halaman", size: "512 × 512 px", ratio: "1:1", orientation: "Persegi (square)",
+      subject: "Ikon sederhana mesin cuci, gelembung busa, atau monogram. Gunakan SVG/PNG latar transparan agar tajam di tema terang maupun gelap.",
+      defaultSrc: "assets/img/logo/mark-noor.svg"
+    },
+    {
+      id: "logo-footer", group: "brand", label: "Logo footer versi terang",
+      page: "About, Services, Contact, Blog, Blog detail, Elemen", size: "600 × 200 px", ratio: "3:1", orientation: "Mendatar (landscape)",
+      subject: "Wordmark putih atau versi terang untuk latar footer gelap. Sisakan ruang kosong di kiri-kanan agar tidak terpotong.",
+      defaultSrc: "assets/img/logo/logo-noor-light.svg"
+    },
+    {
+      id: "favicon", group: "brand", label: "Favicon browser",
+      page: "Semua halaman", size: "512 × 512 px (tampil 16–32 px)", ratio: "1:1", orientation: "Persegi (square)",
+      subject: "Monogram “N” atau ikon gelembung/busa dengan kontras tinggi. Uji tetap terbaca saat diperkecil menjadi 16 px.",
+      defaultSrc: "assets/img/logo/favicon-noor.svg"
+    },
+    {
+      id: "hero-home", group: "utama", label: "Foto hero beranda",
+      page: "Beranda", size: "1920 × 1080 px", ratio: "16:9", orientation: "Mendatar (landscape)",
+      subject: "Interior laundry terang, mesin cuci berjajar, atau handuk terlipat rapi. Biarkan sisi kiri lebih lapang untuk judul hero.",
+      defaultSrc: "assets/img/hero/h1_hero.png"
+    },
+    {
+      id: "hero-page", group: "utama", label: "Banner halaman dalam",
+      page: "About, Services, Contact, Blog, Blog detail, Elemen", size: "1920 × 820 px", ratio: "21:9", orientation: "Wide landscape",
+      subject: "Detail tekstur linen bersih atau rak handuk. Pilih area kiri yang lebih gelap agar judul halaman tetap terbaca.",
+      defaultSrc: "assets/img/hero/hero2.png"
+    },
+    {
+      id: "about-photo", group: "utama", label: "Foto section Tentang Kami",
+      page: "Beranda & About", size: "1200 × 1500 px", ratio: "4:5", orientation: "Tegak (portrait)",
+      subject: "Staf sedang melipat pakaian atau merapikan rak handuk. Cahaya alami, latar bersih, dan ekspresi ramah.",
+      defaultSrc: "assets/img/gallery/about1.png"
+    },
+    {
+      id: "company-team", group: "utama", label: "Foto tim / perusahaan",
+      page: "Beranda & About", size: "1600 × 900 px", ratio: "16:9", orientation: "Mendatar (landscape)",
+      subject: "Tim laundry berfoto bersama di depan mesin dengan seragam rapi. Pastikan wajah tidak terpotong saat crop.",
+      defaultSrc: "assets/img/gallery/company-bg.png"
+    },
+    {
+      id: "cta-bg", group: "utama", label: "Latar ajakan pesan (CTA)",
+      page: "Beranda, About, Services", size: "1600 × 900 px", ratio: "16:9", orientation: "Mendatar (landscape)",
+      subject: "Handuk putih terlipat atau rak laundry dengan tone gelap. Hindari detail ramai karena ada overlay dan teks putih.",
+      defaultSrc: "assets/img/gallery/section_bg01.png"
+    },
+    {
+      id: "footer-bg", group: "utama", label: "Latar footer",
+      page: "Semua halaman", size: "1600 × 600 px", ratio: "8:3", orientation: "Wide landscape",
+      subject: "Pola kain linen lembut, gelembung sabun, atau tekstur gelap. Kontras rendah agar teks footer tetap nyaman dibaca.",
+      defaultSrc: "assets/img/gallery/footer-bg.png"
+    },
+    {
+      id: "testimonial-1", group: "utama", label: "Foto pelanggan 1",
+      page: "Beranda, About, Services", size: "400 × 400 px", ratio: "1:1", orientation: "Persegi (square)",
+      subject: "Potret bahu ke atas, senyum natural, latar netral. Gunakan subjek dan lokasi pelanggan yang berbeda untuk tiap slot.",
+      defaultSrc: "assets/img/gallery/testimonila1.png"
+    },
+    {
+      id: "testimonial-2", group: "utama", label: "Foto pelanggan 2",
+      page: "Beranda, About, Services", size: "400 × 400 px", ratio: "1:1", orientation: "Persegi (square)",
+      subject: "Potret pelanggan dengan pencahayaan serupa slot 1 agar konsisten. Fokus pada wajah, bukan latar.",
+      defaultSrc: "assets/img/gallery/testimonila2.png"
+    },
+    {
+      id: "testimonial-3", group: "utama", label: "Foto pelanggan 3",
+      page: "Beranda, About, Services", size: "400 × 400 px", ratio: "1:1", orientation: "Persegi (square)",
+      subject: "Potret pelanggan ketiga, variasi usia/gender. Pastikan lingkaran crop tidak memotong dagu atau dahi.",
+      defaultSrc: "assets/img/gallery/testimonila3.png"
+    },
+    {
+      id: "process-1", group: "layanan", label: "Ikon proses — jemput cucian",
+      page: "Beranda, About, Services", size: "96 × 96 px", ratio: "1:1", orientation: "Persegi (square)",
+      subject: "Line icon kurir, tas laundry, atau motor dengan keranjang. Stroke 2 px dan satu warna agar konsisten.",
+      defaultSrc: "assets/img/icon/services-icon1.svg"
+    },
+    {
+      id: "process-2", group: "layanan", label: "Ikon proses — cuci & setrika",
+      page: "Beranda, About, Services", size: "96 × 96 px", ratio: "1:1", orientation: "Persegi (square)",
+      subject: "Ikon mesin cuci dengan uap atau setrika uap. Gaya dan ketebalan garis harus sama dengan ikon proses lainnya.",
+      defaultSrc: "assets/img/icon/services-icon2.svg"
+    },
+    {
+      id: "process-3", group: "layanan", label: "Ikon proses — antar kembali",
+      page: "Beranda, About, Services", size: "96 × 96 px", ratio: "1:1", orientation: "Persegi (square)",
+      subject: "Ikon paket pakaian terlipat atau tangan menyerahkan cucian. Gunakan warna brand untuk aksen utama.",
+      defaultSrc: "assets/img/icon/services-icon3.svg"
+    },
+    {
+      id: "offer-kiloan", group: "layanan", label: "Gambar layanan — cuci kiloan",
+      page: "Beranda, Services", size: "1000 × 1000 px", ratio: "1:1", orientation: "Persegi (square)",
+      subject: "Timbangan digital dengan keranjang pakaian dan label harga. Dominan warna brand agar menyatu dengan kartu.",
+      defaultSrc: "assets/img/gallery/offers1.png"
+    },
+    {
+      id: "offer-satuan", group: "layanan", label: "Gambar layanan — cuci satuan",
+      page: "Beranda, Services", size: "1200 × 900 px", ratio: "4:3", orientation: "Mendatar (landscape)",
+      subject: "Bed cover atau selimut terlipat di atas kasur. Ambil close-up tekstur kain yang bersih dan lembut.",
+      defaultSrc: "assets/img/gallery/offers2.png"
+    },
+    {
+      id: "offer-setrika", group: "layanan", label: "Gambar layanan — cuci setrika",
+      page: "Beranda, Services", size: "1200 × 900 px", ratio: "4:3", orientation: "Mendatar (landscape)",
+      subject: "Setrika uap menyetrika kemeja dengan uap lembut. Latar terang dan fokus pada kerapian pakaian.",
+      defaultSrc: "assets/img/gallery/offers2.png"
+    },
+    {
+      id: "offer-pickup", group: "layanan", label: "Gambar layanan — antar jemput",
+      page: "Beranda, Services", size: "1200 × 900 px", ratio: "4:3", orientation: "Mendatar (landscape)",
+      subject: "Kurir menyerahkan paket laundry di depan pintu rumah klien. Tunjukkan keramahan dan paket yang rapi.",
+      defaultSrc: "assets/img/gallery/offers4.png"
+    },
+    {
+      id: "offer-badge", group: "layanan", label: "Ikon badge kartu layanan",
+      page: "Beranda, Services", size: "64 × 64 px", ratio: "1:1", orientation: "Persegi (square)",
+      subject: "Ikon kecil konsisten (keranjang, ember, atau mesin cuci). Gunakan versi ringkas dari ikon proses.",
+      defaultSrc: "assets/img/icon/offers-icon1.png"
+    },
+    {
+      id: "icon-call", group: "layanan", label: "Ikon telepon header",
+      page: "Semua halaman", size: "64 × 64 px", ratio: "1:1", orientation: "Persegi (square)",
+      subject: "Ikon telepon/gagang sederhana satu warna gelap agar kontras di header terang. Gunakan PNG transparan atau SVG.",
+      defaultSrc: "assets/img/icon/call.png"
+    },
+    {
+      id: "icon-call-cta", group: "layanan", label: "Ikon telepon tombol CTA",
+      page: "Beranda, About, Services", size: "64 × 64 px", ratio: "1:1", orientation: "Persegi (square)",
+      subject: "Versi terang dari ikon telepon untuk tombol CTA berlatar gelap. Samakan bentuknya dengan ikon header.",
+      defaultSrc: "assets/img/icon/call2.png"
+    },
+    {
+      id: "map-illustration", group: "layanan", label: "Ilustrasi peta area layanan",
+      page: "About, Services", size: "1600 × 900 px", ratio: "16:9", orientation: "Mendatar (landscape)",
+      subject: "Peta statis area Kebonsari dengan pin lokasi. Beri garis jalan yang jelas dan label area layanan.",
+      defaultSrc: "assets/img/gallery/Map.png"
+    },
+    {
+      id: "blog-cover-1", group: "konten", label: "Gambar artikel blog 1",
+      page: "Blog", size: "1200 × 675 px", ratio: "16:9", orientation: "Mendatar (landscape)",
+      subject: "Ilustrasi tips laundry (memilah pakaian atau merawat linen). Gaya foto terang dan bersih.",
+      defaultSrc: "assets/img/blog/single_blog_1.png"
+    },
+    {
+      id: "blog-cover-2", group: "konten", label: "Gambar artikel blog 2",
+      page: "Blog", size: "1200 × 675 px", ratio: "16:9", orientation: "Mendatar (landscape)",
+      subject: "Topik menghilangkan noda membandel. Tunjukkan detail noda/kain dan bahan pembersih.",
+      defaultSrc: "assets/img/blog/single_blog_2.png"
+    },
+    {
+      id: "blog-cover-3", group: "konten", label: "Gambar artikel blog 3",
+      page: "Blog", size: "1200 × 675 px", ratio: "16:9", orientation: "Mendatar (landscape)",
+      subject: "Topik menyimpan pakaian musim hujan atau wangi tahan lama. Gunakan handuk dan pewangi sebagai properti.",
+      defaultSrc: "assets/img/blog/single_blog_3.png"
+    },
+    {
+      id: "blog-cover-4", group: "konten", label: "Gambar artikel blog 4",
+      page: "Blog", size: "1200 × 675 px", ratio: "16:9", orientation: "Mendatar (landscape)",
+      subject: "Topik perawatan bed cover dan selimut. Ambil foto tekstur kain dari sudut dekat.",
+      defaultSrc: "assets/img/blog/single_blog_4.png"
+    },
+    {
+      id: "blog-cover-5", group: "konten", label: "Gambar artikel blog 5",
+      page: "Blog", size: "1200 × 675 px", ratio: "16:9", orientation: "Mendatar (landscape)",
+      subject: "Topik kebiasaan laundry hemat atau jadwal mencuci. Tambahkan properti keranjang dan timer.",
+      defaultSrc: "assets/img/blog/single_blog_5.png"
+    },
+    {
+      id: "blog-detail-cover", group: "konten", label: "Gambar utama artikel",
+      page: "Blog detail", size: "1200 × 675 px", ratio: "16:9", orientation: "Mendatar (landscape)",
+      subject: "Hero artikel dengan satu fokus utama. Hindari teks kecil di dalam gambar agar tetap jelas di mobile.",
+      defaultSrc: "assets/img/blog/single_blog_1.png"
+    },
+    {
+      id: "blog-author", group: "konten", label: "Foto penulis artikel",
+      page: "Blog detail", size: "300 × 300 px", ratio: "1:1", orientation: "Persegi (square)",
+      subject: "Potret penulis menghadap kamera, latar polos. Gunakan foto yang sama dengan profil media sosial.",
+      defaultSrc: "assets/img/blog/author.png"
+    },
+    {
+      id: "blog-comment-1", group: "konten", label: "Avatar komentar 1",
+      page: "Blog detail", size: "200 × 200 px", ratio: "1:1", orientation: "Persegi (square)",
+      subject: "Avatar pembaca komentar pertama. Wajah jelas di tengah karena ditampilkan dalam lingkaran kecil.",
+      defaultSrc: "assets/img/blog/comment_1.png"
+    },
+    {
+      id: "blog-comment-2", group: "konten", label: "Avatar komentar 2",
+      page: "Blog detail", size: "200 × 200 px", ratio: "1:1", orientation: "Persegi (square)",
+      subject: "Avatar pembaca komentar kedua dengan gaya foto serupa komentar 1 agar konsisten.",
+      defaultSrc: "assets/img/blog/comment_2.png"
+    },
+    {
+      id: "blog-comment-3", group: "konten", label: "Avatar komentar 3",
+      page: "Blog detail", size: "200 × 200 px", ratio: "1:1", orientation: "Persegi (square)",
+      subject: "Avatar pembaca komentar ketiga. Pastikan kontras cukup saat ditampilkan kecil.",
+      defaultSrc: "assets/img/blog/comment_3.png"
+    },
+    {
+      id: "post-preview", group: "konten", label: "Gambar artikel berikutnya",
+      page: "Blog detail", size: "800 × 450 px", ratio: "16:9", orientation: "Mendatar (landscape)",
+      subject: "Ilustrasi artikel rekomendasi. Gunakan warna dan gaya yang selaras dengan cover blog.",
+      defaultSrc: "assets/img/post/preview.png"
+    },
+    {
+      id: "post-next", group: "konten", label: "Thumbnail navigasi artikel",
+      page: "Blog detail", size: "640 × 360 px", ratio: "16:9", orientation: "Mendatar (landscape)",
+      subject: "Thumbnail artikel sebelumnya/berikutnya. Fokus pada satu objek utama agar terbaca di kartu kecil.",
+      defaultSrc: "assets/img/post/next.png"
+    },
+    {
+      id: "post-thumb-1", group: "konten", label: "Thumbnail postingan 1",
+      page: "Blog, Blog detail", size: "200 × 200 px", ratio: "1:1", orientation: "Persegi (square)",
+      subject: "Thumbnail sidebar; subjek harus tetap terbaca setelah crop kecil. Hindari teks di dalam gambar.",
+      defaultSrc: "assets/img/post/post_1.png"
+    },
+    {
+      id: "post-thumb-2", group: "konten", label: "Thumbnail postingan 2",
+      page: "Blog, Blog detail", size: "200 × 200 px", ratio: "1:1", orientation: "Persegi (square)",
+      subject: "Gunakan satu objek dominan (handuk, mesin, atau keranjang) agar jelas di ukuran kecil.",
+      defaultSrc: "assets/img/post/post_2.png"
+    },
+    {
+      id: "post-thumb-3", group: "konten", label: "Thumbnail postingan 3",
+      page: "Blog, Blog detail", size: "200 × 200 px", ratio: "1:1", orientation: "Persegi (square)",
+      subject: "Komposisi center agar tidak terpotong. Tone warna seragam dengan thumbnail lain.",
+      defaultSrc: "assets/img/post/post_3.png"
+    },
+    {
+      id: "post-thumb-4", group: "konten", label: "Thumbnail postingan 4",
+      page: "Blog, Blog detail", size: "200 × 200 px", ratio: "1:1", orientation: "Persegi (square)",
+      subject: "Detail tekstur kain atau alat laundry. Pastikan objek tidak terlalu kecil.",
+      defaultSrc: "assets/img/post/post_4.png"
+    },
+    {
+      id: "post-thumb-5", group: "konten", label: "Thumbnail postingan 5",
+      page: "Blog, Blog detail", size: "200 × 200 px", ratio: "1:1", orientation: "Persegi (square)",
+      subject: "Thumbnail feed Instagram; pilih foto yang menarik bahkan tanpa keterangan.",
+      defaultSrc: "assets/img/post/post_5.png"
+    },
+    {
+      id: "post-thumb-6", group: "konten", label: "Thumbnail postingan 6",
+      page: "Blog, Blog detail", size: "200 × 200 px", ratio: "1:1", orientation: "Persegi (square)",
+      subject: "Variasi warna/objek agar grid feed tidak monoton. Jaga tingkat kecerahan serupa.",
+      defaultSrc: "assets/img/post/post_6.png"
+    },
+    {
+      id: "post-thumb-7", group: "konten", label: "Thumbnail postingan 7",
+      page: "Blog, Blog detail", size: "200 × 200 px", ratio: "1:1", orientation: "Persegi (square)",
+      subject: "Satu fokus visual, tanpa teks kecil. Cocok untuk foto before/after laundry.",
+      defaultSrc: "assets/img/post/post_7.png"
+    },
+    {
+      id: "post-thumb-8", group: "konten", label: "Thumbnail postingan 8",
+      page: "Blog, Blog detail", size: "200 × 200 px", ratio: "1:1", orientation: "Persegi (square)",
+      subject: "Objek di tengah dengan latar polos. Hindari elemen penting di sudut gambar.",
+      defaultSrc: "assets/img/post/post_8.png"
+    },
+    {
+      id: "post-thumb-9", group: "konten", label: "Thumbnail postingan 9",
+      page: "Blog, Blog detail", size: "200 × 200 px", ratio: "1:1", orientation: "Persegi (square)",
+      subject: "Foto detail produk/layanan. Kontras cukup agar tetap jelas di layar 390 px.",
+      defaultSrc: "assets/img/post/post_9.png"
+    },
+    {
+      id: "post-thumb-10", group: "konten", label: "Thumbnail postingan 10",
+      page: "Blog, Blog detail", size: "200 × 200 px", ratio: "1:1", orientation: "Persegi (square)",
+      subject: "Thumbnail penutup grid; gunakan foto tim atau suasana toko untuk memperkuat brand.",
+      defaultSrc: "assets/img/post/post_10.png"
+    }
+  ];
+
+  /*
+   * Token {{path}} sengaja dipakai pada teks yang diturunkan dari identitas.
+   * Selama klien belum mengetik teks sendiri, perubahan nama usaha/alamat akan
+   * mengalir otomatis ke judul & paragraf. Begitu diedit manual, nilainya
+   * menjadi teks biasa dan tidak lagi ditimpa.
+   */
+  var DEFAULTS = {
+    brand: {
+      nama: "Noor Laundry",
+      tagline: "Laundry Kiloan & Satuan",
+      deskripsi: "{{brand.nama}} melayani cuci kiloan, cuci satuan, setrika, dan antar-jemput untuk warga Malang. Bersih, wangi, rapi, dan tepat waktu."
+    },
+    kontak: {
+      telepon: "0853-2573-0777",
+      whatsapp: "0853-2573-0777",
+      wa_pesan: "Halo {{brand.nama}}, saya ingin memesan layanan laundry.",
+      wa_pesan_pickup: "Halo {{brand.nama}}, saya ingin pesan antar-jemput cucian hari ini.",
+      alamat: "Jl. Kebonsari IV No.18A, Malang",
+      maps_url: "https://www.google.com/maps/search/?api=1&query=Jl.+Kebonsari+IV+No.18A,+Malang",
+      email: "halo@noorlaundry.id"
+    },
+    seo: {
+      title: "{{brand.nama}} — {{brand.tagline}} Malang",
+      description: "{{brand.nama}} melayani cuci kiloan, cuci satuan, setrika, dan antar-jemput di Malang. Bersih, wangi, rapi, dan tepat waktu."
+    },
+    sections: {
+      process: {
+        kicker: "Proses Kami",
+        title: "Cara kerja {{brand.nama}}",
+        steps: [
+          { judul: "Kami jemput cucian", deskripsi: "Pesan lewat WhatsApp, lalu kurir {{brand.nama}} menjemput cucian Anda di rumah." },
+          { judul: "Cuci & setrika", deskripsi: "Dicuci dengan deterjen lembut, dikeringkan, disetrika uap, dan diberi pewangi." },
+          { judul: "Antar kembali", deskripsi: "Pakaian bersih, wangi, dan rapi diantar kembali ke rumah Anda sesuai jadwal." }
+        ]
+      },
+      about: {
+        title: "Tentang {{brand.nama}}",
+        paragraph1: "{{brand.nama}} hadir untuk memudahkan urusan cucian warga Malang. Kami melayani cuci kiloan, cuci satuan, setrika, dan antar-jemput dengan proses yang rapi.",
+        paragraph2: "Berlokasi di {{kontak.alamat}}, kami menjaga kebersihan, kelembutan bahan, dan ketepatan waktu setiap pesanan.",
+        cta_text: "Kenali Kami",
+        cta_link: "about.html"
+      },
+      stats: {
+        kicker: "Fun Fact",
+        title: "{{brand.nama}} dalam angka",
+        items: [
+          { nilai: "4000+", label: "Pelanggan puas di Malang dan sekitarnya." },
+          { nilai: "300+", label: "Kiloan dicuci setiap minggu dengan standar higienis." },
+          { nilai: "95%", label: "Pelanggan kembali lagi untuk layanan berikutnya." }
+        ]
+      },
+      cta: {
+        title: "Butuh laundry hari ini?",
+        description: "Pesan antar-jemput lewat WhatsApp. Kami jemput, cuci, setrika, lalu antar kembali.",
+        button: "Pesan Sekarang"
+      }
+    },
+    layanan: [
+      { nama: "Cuci Kiloan", harga: "Mulai Rp7.000/kg", deskripsi: "Cuci kering lipat atau cuci setrika dengan harga per kilogram." },
+      { nama: "Cuci Satuan", harga: "Mulai Rp15.000", deskripsi: "Bed cover, selimut, sprei, jaket, dan pakaian khusus." },
+      { nama: "Setrika Saja", harga: "Mulai Rp5.000/kg", deskripsi: "Pakaian rapi dengan setrika uap dan pewangi premium." },
+      { nama: "Antar Jemput", harga: "Gratis*", deskripsi: "Gratis antar-jemput untuk area Malang dengan minimal order." }
+    ]
+  };
+
+  /*
+   * Metadata ringan untuk pengembangan layout modular ala Blogger/widget.
+   * Belum dipakai untuk drag-and-drop, tetapi sudah menjadi kontrak data yang
+   * stabil untuk editor tahap berikutnya.
+   */
+  var WIDGET_SCHEMA = [
+    { id: "brand", label: "Identitas usaha", data: "brand", repeatable: false },
+    { id: "contact", label: "Kontak & WhatsApp", data: "kontak", repeatable: false },
+    { id: "hero", label: "Hero beranda", data: "hero", repeatable: false },
+    { id: "process", label: "Cara kerja", data: "sections.process", repeatable: true },
+    { id: "services", label: "Layanan & tarif", data: "layanan", repeatable: true },
+    { id: "about", label: "Tentang / profil", data: "sections.about", repeatable: false },
+    { id: "stats", label: "Statistik", data: "sections.stats", repeatable: true },
+    { id: "cta", label: "Ajakan WhatsApp", data: "sections.cta", repeatable: false },
+    { id: "map", label: "Peta & alamat", data: "kontak", repeatable: false },
+    { id: "footer", label: "Footer & kredit", data: "brand.deskripsi", repeatable: false }
+  ];
+
+  var ADVANCED_SECTIONS = [
+    {
+      id: "process",
+      label: "Cara Kerja",
+      hint: "Judul, label kecil, dan langkah-langkah proses.",
+      open: true,
+      fields: [
+        { path: "sections.process.kicker", label: "Label kecil (kicker)" },
+        { path: "sections.process.title", label: "Judul seksi" }
+      ],
+      steps: true
+    },
+    {
+      id: "about",
+      label: "Tentang / Profil Usaha",
+      hint: "Judul, dua paragraf profil, CTA, dan deskripsi footer.",
+      open: true,
+      fields: [
+        { path: "sections.about.title", label: "Judul seksi" },
+        { path: "sections.about.paragraph1", label: "Paragraf 1", type: "textarea" },
+        { path: "sections.about.paragraph2", label: "Paragraf 2", type: "textarea" },
+        { path: "brand.deskripsi", label: "Deskripsi singkat (footer)", type: "textarea" },
+        { path: "sections.about.cta_text", label: "Teks tombol" },
+        { path: "sections.about.cta_link", label: "Tautan tombol" }
+      ]
+    },
+    {
+      id: "stats",
+      label: "Statistik",
+      hint: "Tiga angka pencapaian yang tampil di beranda.",
+      fields: [
+        { path: "sections.stats.kicker", label: "Label kecil (kicker)" },
+        { path: "sections.stats.title", label: "Judul seksi" },
+        { path: "sections.stats.items.0.nilai", label: "Angka 1" },
+        { path: "sections.stats.items.0.label", label: "Caption 1" },
+        { path: "sections.stats.items.1.nilai", label: "Angka 2" },
+        { path: "sections.stats.items.1.label", label: "Caption 2" },
+        { path: "sections.stats.items.2.nilai", label: "Angka 3" },
+        { path: "sections.stats.items.2.label", label: "Caption 3" }
+      ]
+    },
+    {
+      id: "cta",
+      label: "Ajakan WhatsApp",
+      hint: "Blok ajakan sebelum testimoni.",
+      fields: [
+        { path: "sections.cta.title", label: "Judul ajakan" },
+        { path: "sections.cta.description", label: "Deskripsi", type: "textarea" },
+        { path: "sections.cta.button", label: "Teks tombol" }
+      ]
+    }
+  ];
+
+  var state = loadState();
+  var originals = new WeakMap();
+  var applyTimer = null;
+  var toastTimer = null;
+  var lastMapKey = "";
+  var lastFocus = null;
+  var root = null;
+  var els = {};
+
+  /* ----------------------------------------------------------------------
+     Generic helpers
+     ---------------------------------------------------------------------- */
+  function isObject(value) {
+    return value !== null && typeof value === "object" && !Array.isArray(value);
+  }
+
+  function clone(value) {
+    return JSON.parse(JSON.stringify(value));
+  }
+
+  function deepMerge(target, source) {
+    if (!isObject(source)) {
+      return target;
+    }
+    Object.keys(source).forEach(function (key) {
+      var value = source[key];
+      if (isObject(value)) {
+        if (!isObject(target[key])) {
+          target[key] = {};
+        }
+        deepMerge(target[key], value);
+      } else if (value !== undefined) {
+        target[key] = value;
+      }
+    });
+    return target;
+  }
+
+  function getPath(data, path) {
+    return String(path || "").split(".").reduce(function (value, part) {
+      if (value === null || value === undefined) {
+        return undefined;
+      }
+      return value[part];
+    }, data);
+  }
+
+  function setPath(data, path, value) {
+    var parts = String(path || "").split(".");
+    var cursor = data;
+    for (var index = 0; index < parts.length - 1; index += 1) {
+      var key = parts[index];
+      var next = parts[index + 1];
+      if (!Array.isArray(cursor[key]) && !isObject(cursor[key])) {
+        cursor[key] = /^\d+$/.test(next) ? [] : {};
+      }
+      cursor = cursor[key];
+    }
+    cursor[parts[parts.length - 1]] = value;
+  }
+
+  function resolveTokens(value) {
+    var text = String(value === null || value === undefined ? "" : value);
+    var guard = 0;
+    while (text.indexOf("{{") !== -1 && guard < 4) {
+      guard += 1;
+      text = text.replace(/\{\{\s*([\w.]+)\s*\}\}/g, function (match, path) {
+        var resolved = getPath(state.data, path);
+        if (resolved === null || resolved === undefined || isObject(resolved) || Array.isArray(resolved)) {
+          return "";
+        }
+        return String(resolved);
+      });
+    }
+    return text;
+  }
+
+  function resolveDeep(value) {
+    if (Array.isArray(value)) {
+      return value.map(resolveDeep);
+    }
+    if (isObject(value)) {
+      var result = {};
+      Object.keys(value).forEach(function (key) {
+        result[key] = resolveDeep(value[key]);
+      });
+      return result;
+    }
+    return typeof value === "string" ? resolveTokens(value) : value;
+  }
+
+  function displayValue(path) {
+    var value = getPath(state.data, path);
+    return typeof value === "string" ? resolveTokens(value) : value;
+  }
+
+  function escapeHtml(value) {
+    return String(value === null || value === undefined ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function escapeAttr(value) {
+    return escapeHtml(value);
+  }
+
+  function digitsOnly(value) {
+    return String(value || "").replace(/\D/g, "");
+  }
+
+  function intlPhone(value) {
+    var digits = digitsOnly(value);
+    if (!digits) {
+      return "";
+    }
+    if (digits.indexOf("62") === 0) {
+      return digits;
+    }
+    if (digits.charAt(0) === "0") {
+      return "62" + digits.slice(1);
+    }
+    return "62" + digits;
+  }
+
+  function currentTheme() {
+    var theme = null;
+    try {
+      if (typeof window.getLaundryTheme === "function") {
+        theme = window.getLaundryTheme();
+      }
+    } catch (error) {
+      theme = null;
+    }
+    if (!theme) {
+      theme = document.documentElement.getAttribute("data-theme");
+    }
+    return /^theme-(0[1-9]|10)$/.test(theme || "") ? theme : DEFAULT_THEME;
+  }
+
+  function themeName(id) {
+    for (var index = 0; index < THEMES.length; index += 1) {
+      if (THEMES[index].id === id) {
+        return THEMES[index].name;
+      }
+    }
+    return id;
+  }
+
+  function qs(selector, scope) {
+    return (scope || document).querySelector(selector);
+  }
+
+  function qsa(selector, scope) {
+    return Array.prototype.slice.call((scope || document).querySelectorAll(selector));
+  }
+
+  /* ----------------------------------------------------------------------
+     Persistence
+     ---------------------------------------------------------------------- */
+  function createState() {
+    return { data: clone(DEFAULTS), images: {} };
+  }
+
+  function loadState() {
+    var fresh = createState();
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        return fresh;
+      }
+      var parsed = JSON.parse(raw);
+      if (!isObject(parsed)) {
+        return fresh;
+      }
+      var incoming = isObject(parsed.data) ? parsed.data : parsed;
+      deepMerge(fresh.data, incoming);
+      if (isObject(parsed.images)) {
+        Object.keys(parsed.images).forEach(function (key) {
+          if (typeof parsed.images[key] === "string" && parsed.images[key]) {
+            fresh.images[key] = parsed.images[key];
+          }
+        });
+      }
+    } catch (error) {
+      return fresh;
+    }
+    return sanitizeState(fresh);
+  }
+
+  function textOr(value, fallback) {
+    return typeof value === "string" && value.trim() ? value : fallback;
+  }
+
+  function sanitizeState(target) {
+    var data = target.data;
+    if (!isObject(data.brand)) {
+      data.brand = clone(DEFAULTS.brand);
+    }
+    if (!isObject(data.kontak)) {
+      data.kontak = clone(DEFAULTS.kontak);
+    }
+    if (!isObject(data.seo)) {
+      data.seo = clone(DEFAULTS.seo);
+    }
+    if (!isObject(data.sections)) {
+      data.sections = clone(DEFAULTS.sections);
+    }
+
+    data.brand.nama = textOr(data.brand.nama, DEFAULTS.brand.nama);
+    data.brand.tagline = textOr(data.brand.tagline, DEFAULTS.brand.tagline);
+    data.brand.deskripsi = textOr(data.brand.deskripsi, DEFAULTS.brand.deskripsi);
+    data.kontak.telepon = textOr(data.kontak.telepon, DEFAULTS.kontak.telepon);
+    data.kontak.whatsapp = textOr(data.kontak.whatsapp, data.kontak.telepon || DEFAULTS.kontak.whatsapp);
+    data.kontak.wa_pesan = textOr(data.kontak.wa_pesan, DEFAULTS.kontak.wa_pesan);
+    data.kontak.wa_pesan_pickup = textOr(data.kontak.wa_pesan_pickup, DEFAULTS.kontak.wa_pesan_pickup);
+    data.kontak.alamat = textOr(data.kontak.alamat, DEFAULTS.kontak.alamat);
+    data.kontak.maps_url = textOr(data.kontak.maps_url, DEFAULTS.kontak.maps_url);
+    data.kontak.email = textOr(data.kontak.email, DEFAULTS.kontak.email);
+    data.seo.title = textOr(data.seo.title, DEFAULTS.seo.title);
+    data.seo.description = textOr(data.seo.description, DEFAULTS.seo.description);
+
+    ["process", "about", "stats", "cta"].forEach(function (sectionId) {
+      if (!isObject(data.sections[sectionId])) {
+        data.sections[sectionId] = clone(DEFAULTS.sections[sectionId]);
+      }
+    });
+
+    var process = data.sections.process;
+    process.kicker = textOr(process.kicker, DEFAULTS.sections.process.kicker);
+    process.title = textOr(process.title, DEFAULTS.sections.process.title);
+    var processSteps = Array.isArray(process.steps) ? process.steps : [];
+    process.steps = processSteps.filter(function (item) {
+      return isObject(item);
+    }).map(function (item) {
+      return {
+        judul: textOr(item.judul, "Langkah laundry"),
+        deskripsi: String(item.deskripsi || "")
+      };
+    });
+    if (!process.steps.length) {
+      process.steps = clone(DEFAULTS.sections.process.steps);
+    }
+
+    var about = data.sections.about;
+    about.title = textOr(about.title, DEFAULTS.sections.about.title);
+    about.paragraph1 = textOr(about.paragraph1, DEFAULTS.sections.about.paragraph1);
+    about.paragraph2 = textOr(about.paragraph2, DEFAULTS.sections.about.paragraph2);
+    about.cta_text = textOr(about.cta_text, DEFAULTS.sections.about.cta_text);
+    about.cta_link = textOr(about.cta_link, DEFAULTS.sections.about.cta_link);
+
+    var stats = data.sections.stats;
+    stats.kicker = textOr(stats.kicker, DEFAULTS.sections.stats.kicker);
+    stats.title = textOr(stats.title, DEFAULTS.sections.stats.title);
+    var statItems = Array.isArray(stats.items) ? stats.items : [];
+    stats.items = statItems.filter(function (item) {
+      return isObject(item);
+    }).map(function (item) {
+      return {
+        nilai: textOr(item.nilai, "0"),
+        label: String(item.label || "")
+      };
+    });
+    while (stats.items.length < DEFAULTS.sections.stats.items.length) {
+      stats.items.push(clone(DEFAULTS.sections.stats.items[stats.items.length]));
+    }
+
+    var cta = data.sections.cta;
+    cta.title = textOr(cta.title, DEFAULTS.sections.cta.title);
+    cta.description = textOr(cta.description, DEFAULTS.sections.cta.description);
+    cta.button = textOr(cta.button, DEFAULTS.sections.cta.button);
+
+    var services = Array.isArray(data.layanan) ? data.layanan : [];
+    data.layanan = services.filter(function (item) {
+      return isObject(item);
+    }).map(function (item) {
+      return {
+        nama: String(item.nama || "Layanan"),
+        harga: String(item.harga || ""),
+        deskripsi: String(item.deskripsi || "")
+      };
+    });
+    return target;
+  }
+
+  function saveState() {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        version: 2,
+        updatedAt: new Date().toISOString(),
+        data: state.data,
+        images: state.images,
+        widgets: WIDGET_SCHEMA
+      }));
+      return true;
+    } catch (error) {
+      showToast("Penyimpanan browser penuh. Gunakan URL/path atau gambar di bawah 3 MB.");
+      return false;
+    }
+  }
+
+  /* ----------------------------------------------------------------------
+     Data binding
+     ---------------------------------------------------------------------- */
+  function buildPayload() {
+    var data = resolveDeep(state.data);
+    var waNumber = intlPhone(data.kontak.whatsapp || data.kontak.telepon);
+    var brandName = data.brand.nama || DEFAULTS.brand.nama;
+    return {
+      brand: {
+        nama: brandName,
+        tagline: data.brand.tagline,
+        deskripsi: data.brand.deskripsi
+      },
+      kontak: {
+        telepon: data.kontak.telepon || data.kontak.whatsapp,
+        whatsapp: data.kontak.whatsapp,
+        wa_number: waNumber,
+        wa_url: waNumber ? "https://wa.me/" + waNumber : "",
+        telepon_link: waNumber ? "+" + waNumber : "",
+        alamat: data.kontak.alamat,
+        maps_url: data.kontak.maps_url,
+        email: data.kontak.email,
+        wa_pesan: data.kontak.wa_pesan || ("Halo " + brandName + ", saya ingin memesan layanan laundry."),
+        wa_pesan_pickup: data.kontak.wa_pesan_pickup || ""
+      },
+      seo: data.seo,
+      sections: data.sections,
+      proses: data.sections.process.steps,
+      statistik: data.sections.stats.items,
+      footer: {
+        deskripsi: data.brand.deskripsi,
+        kredit: "Digital313",
+        kredit_url: CREDIT_WA
+      },
+      layanan: data.layanan.map(function (item) {
+        return {
+          nama: item.nama,
+          harga: item.harga,
+          deskripsi: item.deskripsi || ""
+        };
+      })
+    };
+  }
+
+  function applyPreview() {
+    var payload = buildPayload();
+
+    if (typeof window.applyClientData === "function") {
+      try {
+        window.applyClientData(payload, { source: "client-preview" });
+      } catch (error) {
+        /* The static markup remains usable when the loader is unavailable. */
+      }
+    }
+
+    try {
+      window.postMessage({ type: "CLIENT_PREVIEW_UPDATE", data: payload }, "*");
+    } catch (error) {
+      /* postMessage is optional; applyClientData already ran above. */
+    }
+
+    applyProcessRepeaters(payload.sections.process.steps);
+    updateMapEmbeds();
+    refreshAdvancedValues();
+  }
+
+  function scheduleApply() {
+    if (applyTimer) {
+      window.clearTimeout(applyTimer);
+    }
+    applyTimer = window.setTimeout(function () {
+      applyTimer = null;
+      applyPreview();
+      saveState();
+      updateExports();
+    }, 220);
+  }
+
+  /* ----------------------------------------------------------------------
+     Section repeaters (Cara Kerja)
+     Existing markup is reused; extra cards are cloned and surplus cards are
+     hidden. This keeps the static HTML safe when JavaScript is disabled.
+     ---------------------------------------------------------------------- */
+  function applyProcessRepeaters(steps) {
+    var safeSteps = Array.isArray(steps) && steps.length ? steps : DEFAULTS.sections.process.steps;
+    qsa("[data-cp-process-list]").forEach(function (list) {
+      var items = qsa("[data-cp-process-item]", list);
+      if (!items.length) {
+        return;
+      }
+      var template = items[0];
+      safeSteps.forEach(function (step, index) {
+        var item = items[index];
+        if (!item) {
+          item = template.cloneNode(true);
+          item.removeAttribute("data-bind");
+          list.appendChild(item);
+          items.push(item);
+        }
+        item.hidden = false;
+        item.setAttribute("data-cp-process-index", String(index));
+        var title = qs("[data-cp-process-title]", item);
+        var description = qs("[data-cp-process-desc]", item);
+        if (title) {
+          title.textContent = step.judul;
+        }
+        if (description) {
+          description.textContent = step.deskripsi;
+        }
+      });
+      for (var index = safeSteps.length; index < items.length; index += 1) {
+        items[index].hidden = true;
+      }
+    });
+  }
+
+  function refreshAdvancedValues() {
+    qsa("[data-cp-advanced] [data-cp-field]").forEach(function (field) {
+      if (document.activeElement === field) {
+        return;
+      }
+      var path = field.getAttribute("data-cp-field");
+      var value = displayValue(path);
+      if (value === undefined || value === null) {
+        return;
+      }
+      if (field.value !== String(value)) {
+        field.value = String(value);
+      }
+    });
+  }
+
+  /* ----------------------------------------------------------------------
+     Google Maps embed
+     ---------------------------------------------------------------------- */
+  function extractMapQuery(value) {
+    var url = String(value || "").trim();
+    if (!url) {
+      return "";
+    }
+    try {
+      var parsed = new URL(url, window.location.href);
+      var q = parsed.searchParams.get("q") || parsed.searchParams.get("query");
+      if (q) {
+        return q;
+      }
+      var place = parsed.pathname.match(/\/place\/([^/]+)/);
+      if (place) {
+        return decodeURIComponent(place[1].replace(/\+/g, " "));
+      }
+      var coords = url.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/);
+      if (coords) {
+        return coords[1] + "," + coords[2];
+      }
+    } catch (error) {
+      return /^https?:/i.test(url) ? "" : url;
+    }
+    return /^https?:/i.test(url) ? "" : url;
+  }
+
+  function updateMapEmbeds() {
+    var iframes = qsa('iframe[src*="google.com/maps"], .Map-area iframe, .map-embed iframe');
+    var status = qs("[data-cp-embed-status]");
+    if (!iframes.length) {
+      if (status) {
+        status.textContent = "Halaman ini tidak memuat embed peta. Tautan alamat di footer tetap diperbarui.";
+      }
+      return;
+    }
+
+    var data = resolveDeep(state.data);
+    var customMaps = data.kontak.maps_url && data.kontak.maps_url !== DEFAULTS.kontak.maps_url;
+    var query = (customMaps ? extractMapQuery(data.kontak.maps_url) : "") || data.kontak.alamat;
+    if (!query) {
+      return;
+    }
+    var mapTitle = "Lokasi " + data.brand.nama + ", " + data.kontak.alamat;
+    var key = query + "|" + data.kontak.alamat + "|" + mapTitle;
+    if (status) {
+      status.textContent = "Embed peta terdeteksi dan diperbarui otomatis dari alamat/tautan Maps.";
+    }
+    if (key === lastMapKey) {
+      return;
+    }
+    lastMapKey = key;
+    var src = "https://www.google.com/maps?q=" + encodeURIComponent(query) + "&output=embed";
+    iframes.forEach(function (frame) {
+      frame.setAttribute("src", src);
+      var currentTitle = frame.getAttribute("title") || "";
+      if (!currentTitle || /^Lokasi\b/i.test(currentTitle) || frame.hasAttribute("data-map-title-auto")) {
+        frame.setAttribute("title", mapTitle);
+      }
+    });
+  }
+
+  /* ----------------------------------------------------------------------
+     Image slots
+     ---------------------------------------------------------------------- */
+  function currentImage(slot) {
+    return state.images[slot.id] || slot.defaultSrc;
+  }
+
+  function captureOriginal(element) {
+    if (originals.has(element)) {
+      return originals.get(element);
+    }
+
+    var record = { kind: "none", value: "" };
+    if (element.tagName === "LINK") {
+      record = { kind: "link", value: element.getAttribute("href") || "" };
+    } else if (element.tagName === "IMG") {
+      record = { kind: "img", value: element.getAttribute("src") || "" };
+    } else if (element.getAttribute("data-img-type") === "logo") {
+      record = { kind: "logo", value: element.innerHTML };
+    } else if (element.hasAttribute("data-background")) {
+      record = { kind: "bg", value: element.getAttribute("data-background") || "" };
+    }
+
+    originals.set(element, record);
+    return record;
+  }
+
+  function restoreOriginal(element, record) {
+    if (record.kind === "img") {
+      if (record.value) {
+        element.setAttribute("src", record.value);
+      }
+    } else if (record.kind === "link") {
+      if (record.value) {
+        element.setAttribute("href", record.value);
+      }
+    } else if (record.kind === "logo") {
+      element.innerHTML = record.value;
+    } else if (record.kind === "bg" && record.value) {
+      element.style.backgroundImage = 'url("' + record.value.replace(/"/g, "%22") + '")';
+      element.style.backgroundSize = "";
+      element.style.backgroundPosition = "";
+      element.style.backgroundRepeat = "";
+    } else {
+      element.style.backgroundImage = "";
+      element.style.backgroundSize = "";
+      element.style.backgroundPosition = "";
+      element.style.backgroundRepeat = "";
+    }
+  }
+
+  function applySlot(slotId) {
+    var nodes = qsa('[data-img-slot="' + slotId + '"]');
+    var url = state.images[slotId];
+    nodes.forEach(function (element) {
+      var record = captureOriginal(element);
+      if (!url) {
+        restoreOriginal(element, record);
+        return;
+      }
+
+      if (record.kind === "img") {
+        element.setAttribute("src", url);
+      } else if (record.kind === "link") {
+        element.setAttribute("href", url);
+      } else if (record.kind === "logo") {
+        element.innerHTML = "";
+        var img = document.createElement("img");
+        img.className = "cp-logo-img";
+        img.src = url;
+        img.alt = "";
+        element.appendChild(img);
+      } else {
+        element.style.backgroundImage = 'url("' + url.replace(/"/g, "%22") + '")';
+        element.style.backgroundSize = "cover";
+        element.style.backgroundPosition = "center center";
+        element.style.backgroundRepeat = "no-repeat";
+      }
+    });
+  }
+
+  function applyImages() {
+    SLOTS.forEach(function (slot) {
+      applySlot(slot.id);
+    });
+  }
+
+  function isSafeImageUrl(value) {
+    var url = String(value || "").trim();
+    if (!url) {
+      return false;
+    }
+    if (/^(javascript|vbscript|data:text\/html)/i.test(url)) {
+      return false;
+    }
+    if (/^data:/i.test(url) && !/^data:image\//i.test(url)) {
+      return false;
+    }
+    return true;
+  }
+
+  function setSlotImage(slotId, url) {
+    if (!isSafeImageUrl(url)) {
+      showToast("URL gambar tidak diizinkan. Gunakan file gambar atau URL http(s)/path lokal.");
+      return;
+    }
+    state.images[slotId] = String(url).trim();
+    var saved = saveState();
+    applySlot(slotId);
+    refreshSlotCard(slotId);
+    updateSlotCounts();
+    updateExports();
+    showToast(saved ? "Gambar slot berhasil diperbarui." : "Gambar tampil, tetapi belum tersimpan permanen.");
+  }
+
+  function resetSlot(slotId) {
+    delete state.images[slotId];
+    saveState();
+    applySlot(slotId);
+    refreshSlotCard(slotId);
+    updateSlotCounts();
+    updateExports();
+    showToast("Slot dikembalikan ke gambar default.");
+  }
+
+  function handleFileInput(slotId, file) {
+    if (!file) {
+      return;
+    }
+    if (!/^image\//i.test(file.type || "")) {
+      showToast("File harus berupa gambar (JPG, PNG, WebP, atau SVG).");
+      return;
+    }
+    if (file.size > MAX_IMAGE_BYTES) {
+      showToast("Ukuran gambar maksimal 3 MB agar aman disimpan di browser.");
+      return;
+    }
+
+    var reader = new FileReader();
+    reader.onload = function () {
+      setSlotImage(slotId, String(reader.result || ""));
+    };
+    reader.onerror = function () {
+      showToast("Gagal membaca file gambar. Coba file lain.");
+    };
+    reader.readAsDataURL(file);
+  }
+
+  /* ----------------------------------------------------------------------
+     Panel markup
+     ---------------------------------------------------------------------- */
+  function fieldHtml(label, path, value, hint) {
+    var shown = typeof value === "string" ? resolveTokens(value) : value;
+    return '<label class="cp-field"><span>' + escapeHtml(label) + '</span>' +
+      '<input class="cp-input" type="text" data-cp-field="' + escapeAttr(path) + '" value="' + escapeAttr(shown) + '">' +
+      (hint ? '<span class="cp-hint">' + escapeHtml(hint) + '</span>' : "") +
+      '</label>';
+  }
+
+  function textareaFieldHtml(label, path, value, hint) {
+    var shown = typeof value === "string" ? resolveTokens(value) : value;
+    return '<label class="cp-field"><span>' + escapeHtml(label) + '</span>' +
+      '<textarea class="cp-input cp-textarea" rows="3" data-cp-field="' + escapeAttr(path) + '">' + escapeHtml(shown) + '</textarea>' +
+      (hint ? '<span class="cp-hint">' + escapeHtml(hint) + '</span>' : "") +
+      '</label>';
+  }
+
+  function buildPanelHtml() {
+    return '' +
+      '<div id="cp-root">' +
+      '  <div class="cp-backdrop" data-cp-close aria-hidden="true"></div>' +
+      '  <aside class="cp-drawer" id="cp-drawer" role="dialog" aria-modal="true" aria-labelledby="cp-title" aria-hidden="true">' +
+      '    <div class="cp-drawer-head">' +
+      '      <span class="cp-eyebrow">Panel Uji Coba · Digital313</span>' +
+      '      <h2 id="cp-title">Sesuaikan Website Klien</h2>' +
+      '      <p>Ubah data, gambar, dan tema secara langsung. Perubahan tersimpan di browser ini.</p>' +
+      '      <button type="button" class="cp-close" data-cp-close aria-label="Tutup panel uji coba">' +
+      '        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>' +
+      '      </button>' +
+      '    </div>' +
+      '    <div class="cp-tabs" role="tablist" aria-label="Bagian panel uji coba">' +
+      '      <button type="button" class="cp-tab" id="cp-tab-data" role="tab" aria-selected="true" aria-controls="cp-pane-data" data-cp-tab="data">Data Klien</button>' +
+      '      <button type="button" class="cp-tab" id="cp-tab-gambar" role="tab" aria-selected="false" aria-controls="cp-pane-gambar" data-cp-tab="gambar">Gambar &amp; Logo</button>' +
+      '      <button type="button" class="cp-tab" id="cp-tab-tema" role="tab" aria-selected="false" aria-controls="cp-pane-tema" data-cp-tab="tema">Tema &amp; Ekspor</button>' +
+      '    </div>' +
+      '    <div class="cp-body">' +
+      '      <section class="cp-pane" id="cp-pane-data" role="tabpanel" aria-labelledby="cp-tab-data">' +
+      '        <p class="cp-intro">Data ini menggantikan identitas statis <strong>Noor Laundry</strong> tanpa menghapus fallback HTML. Semua field terhubung ke <code>window.applyClientData</code> dan event <code>CLIENT_PREVIEW_UPDATE</code>.</p>' +
+      '        <p class="cp-note">Format nomor WhatsApp bebas, misalnya <b>085325730777</b> atau <b>+62 853-2573-0777</b>. Tautan otomatis dinormalisasi ke <b>62…</b>.</p>' +
+               fieldHtml("Nama usaha", "brand.nama", state.data.brand.nama, "") +
+               fieldHtml("Tagline", "brand.tagline", state.data.brand.tagline, "Tampil di bawah logo header dan footer.") +
+      '        <div class="cp-grid-2">' +
+                 fieldHtml("Nomor HP / WhatsApp", "kontak.whatsapp", state.data.kontak.whatsapp, "") +
+                 fieldHtml("Email (opsional)", "kontak.email", state.data.kontak.email, "") +
+      '        </div>' +
+               fieldHtml("Alamat", "kontak.alamat", state.data.kontak.alamat, "Alamat ini juga dipakai sebagai tautan Google Maps di footer.") +
+               fieldHtml("Tautan Google Maps", "kontak.maps_url", state.data.kontak.maps_url, "Tempel tautan share/search Maps. Embed peta diperbarui bila halaman memilikinya.") +
+      '        <span class="cp-hint" data-cp-embed-status>Memeriksa embed peta…</span>' +
+      '        <div class="cp-services-head">' +
+      '          <span class="cp-label">Daftar layanan &amp; tarif</span>' +
+      '          <span class="cp-service-tools">' +
+      '            <button type="button" class="cp-btn cp-btn-ghost" data-cp-reset-section="layanan">Reset</button>' +
+      '            <button type="button" class="cp-btn" data-cp-add-service>+ Tambah</button>' +
+      '          </span>' +
+      '        </div>' +
+      '        <div data-cp-services></div>' +
+      '        <p class="cp-hint">Nama layanan, tarif, dan deskripsi tersimpan ke JSON serta ringkasan WhatsApp. Gunakan tombol hapus untuk mengurangi baris.</p>' +
+      '        <details class="cp-advanced" data-cp-advanced>' +
+      '          <summary>' +
+      '            <span class="cp-advanced-title"><span class="cp-advanced-badge">Advanced</span><strong>Edit konten seksi</strong></span>' +
+      '            <span class="cp-advanced-sub">Cara Kerja, Tentang, statistik, dan ajakan WhatsApp. Tertutup secara default agar panel tetap ringkas.</span>' +
+      '          </summary>' +
+      '          <div class="cp-advanced-body">' +
+      '            <p class="cp-intro">Gunakan token <code>{{brand.nama}}</code> atau <code>{{kontak.alamat}}</code> agar teks ikut berubah otomatis. Jika Anda mengetik teks biasa, isian tersebut dianggap khusus dan tidak akan ditimpa.</p>' +
+      '            <div data-cp-sections-editor></div>' +
+      '            <div class="cp-btn-row">' +
+      '              <button type="button" class="cp-btn cp-btn-ghost cp-btn-danger" data-cp-reset-all>Reset semua data</button>' +
+      '            </div>' +
+      '          </div>' +
+      '        </details>' +
+      '        <p class="cp-note"><b>Fallback aman:</b> jika JavaScript panel dimatikan atau localStorage gagal, website tetap menampilkan identitas default Noor Laundry beserta tautan WhatsApp 085325730777.</p>' +
+      '      </section>' +
+      '      <section class="cp-pane" id="cp-pane-gambar" role="tabpanel" aria-labelledby="cp-tab-gambar" hidden>' +
+      '        <p class="cp-intro">Panduan lengkap setiap slot gambar dan logo pada template. Klik salah satu slot untuk mengunggah file lokal, memakai URL/path, atau mengembalikannya ke default.</p>' +
+      '        <div class="cp-slot-toolbar">' +
+      '          <input class="cp-input" type="search" placeholder="Cari slot, mis. hero, logo, blog…" data-cp-slot-search aria-label="Cari slot gambar">' +
+      '          <span class="cp-slot-count" data-cp-slot-count>0 slot</span>' +
+      '        </div>' +
+      '        <div data-cp-slot-groups></div>' +
+      '      </section>' +
+      '      <section class="cp-pane" id="cp-pane-tema" role="tabpanel" aria-labelledby="cp-tab-tema" hidden>' +
+      '        <h3 class="cp-section-title">Pilih tema (theme-01 – theme-10)</h3>' +
+      '        <p class="cp-intro">Uji data dan gambar yang sama di seluruh palet. Pilihan tema langsung diterapkan dan diingat browser.</p>' +
+      '        <div class="cp-theme-grid" data-cp-theme-grid></div>' +
+      '        <h3 class="cp-section-title">Export / Copy JSON</h3>' +
+      '        <p class="cp-intro">Konfigurasi siap dikirim ke Digital313. Data gambar yang diunggah ikut tersimpan sebagai data URL.</p>' +
+      '        <textarea class="cp-json" data-cp-json readonly aria-label="JSON konfigurasi"></textarea>' +
+      '        <div class="cp-btn-row">' +
+      '          <button type="button" class="cp-btn cp-btn-primary" data-cp-copy-json>Salin JSON</button>' +
+      '          <button type="button" class="cp-btn" data-cp-download-json>Unduh .json</button>' +
+      '        </div>' +
+      '        <h3 class="cp-section-title">Ringkasan untuk WhatsApp</h3>' +
+      '        <textarea class="cp-json" data-cp-wa readonly aria-label="Ringkasan WhatsApp"></textarea>' +
+      '        <div class="cp-btn-row">' +
+      '          <button type="button" class="cp-btn cp-btn-primary" data-cp-copy-wa>Salin Ringkasan WA</button>' +
+      '          <a class="cp-btn" data-cp-wa-link href="' + CREDIT_WA + '" target="_blank" rel="noopener">Kirim ke Digital313</a>' +
+      '        </div>' +
+      '        <div class="cp-meta-row">' +
+      '          <span>Template <b>laundry-03</b> · kredit <b>Digital313</b><br>WhatsApp 085325730777 · Noor Laundry</span>' +
+      '          <button type="button" class="cp-btn cp-btn-ghost cp-btn-danger" data-cp-reset-all>Reset semua</button>' +
+      '        </div>' +
+      '      </section>' +
+      '    </div>' +
+      '  </aside>' +
+      '  <button type="button" class="cp-fab" id="cp-fab" aria-expanded="false" aria-controls="cp-drawer" aria-label="Buka panel uji coba calon klien">' +
+      '    <span class="cp-fab-pulse" aria-hidden="true"></span>' +
+      '    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '      <path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path>' +
+      '      <circle cx="16" cy="7" r="2.4"></circle>' +
+      '      <circle cx="8" cy="17" r="2.4"></circle>' +
+      '    </svg>' +
+      '    <span>Uji Coba</span>' +
+      '  </button>' +
+      '  <div class="cp-toast" role="status" aria-live="polite"></div>' +
+      '</div>';
+  }
+
+  function stepEditorHtml(steps) {
+    var rows = steps.map(function (step, index) {
+      return '<div class="cp-step-card" data-cp-step-card="' + index + '">' +
+        '<div class="cp-step-head">' +
+        '  <span>Langkah ' + (index + 1) + '</span>' +
+        '  <button type="button" class="cp-step-remove" data-cp-remove-step="' + index + '" aria-label="Hapus langkah ' + (index + 1) + '">Hapus</button>' +
+        '</div>' +
+        fieldHtml("Judul langkah", "sections.process.steps." + index + ".judul", step.judul, "") +
+        textareaFieldHtml("Deskripsi", "sections.process.steps." + index + ".deskripsi", step.deskripsi, "") +
+        '</div>';
+    }).join("");
+
+    return '<div class="cp-steps-editor" data-cp-steps-editor>' + rows + '</div>' +
+      '<button type="button" class="cp-btn cp-step-add" data-cp-add-step>+ Tambah langkah</button>';
+  }
+
+  function renderSectionsEditor() {
+    var wrap = qs("[data-cp-sections-editor]");
+    if (!wrap) {
+      return;
+    }
+
+    var openState = {};
+    qsa("[data-cp-adv-section]", wrap).forEach(function (section) {
+      openState[section.getAttribute("data-cp-adv-section")] = section.open;
+    });
+
+    wrap.innerHTML = ADVANCED_SECTIONS.map(function (section) {
+      var isOpen = openState[section.id];
+      if (isOpen === undefined) {
+        isOpen = !!section.open;
+      }
+      var fields = section.fields.map(function (field) {
+        if (field.type === "textarea") {
+          return textareaFieldHtml(field.label, field.path, getPath(state.data, field.path), "Token otomatis didukung.");
+        }
+        return fieldHtml(field.label, field.path, getPath(state.data, field.path), "");
+      }).join("");
+
+      if (section.steps) {
+        fields += stepEditorHtml(state.data.sections.process.steps);
+      }
+
+      return '<details class="cp-adv-section" data-cp-adv-section="' + section.id + '"' + (isOpen ? " open" : "") + '>' +
+        '<summary>' +
+        '  <span><strong>' + escapeHtml(section.label) + '</strong><small>' + escapeHtml(section.hint) + '</small></span>' +
+        '  <span class="cp-adv-chevron" aria-hidden="true"></span>' +
+        '</summary>' +
+        '<div class="cp-adv-section-body">' +
+        '  <div class="cp-adv-section-tools">' +
+        '    <span class="cp-hint">Reset hanya bagian ini.</span>' +
+        '    <button type="button" class="cp-btn cp-btn-ghost cp-btn-danger" data-cp-reset-section="' + section.id + '">Reset bagian</button>' +
+        '  </div>' +
+        fields +
+        '</div>' +
+        '</details>';
+    }).join("");
+  }
+
+  function renderServicesEditor() {
+    var wrap = qs("[data-cp-services]");
+    if (!wrap) {
+      return;
+    }
+    var html = "";
+
+    if (!state.data.layanan.length) {
+      html = '<p class="cp-hint">Belum ada layanan. Klik <b>+ Tambah</b> untuk menambahkan.</p>';
+    } else {
+      state.data.layanan.forEach(function (item, index) {
+        html += '<div class="cp-service-row" data-cp-service-row="' + index + '">' +
+          '<input class="cp-input" type="text" data-cp-service-index="' + index + '" data-cp-service-field="nama" value="' + escapeAttr(item.nama) + '" placeholder="Nama layanan" aria-label="Nama layanan ' + (index + 1) + '">' +
+          '<input class="cp-input cp-service-price" type="text" data-cp-service-index="' + index + '" data-cp-service-field="harga" value="' + escapeAttr(item.harga) + '" placeholder="Tarif, mis. Rp7.000/kg" aria-label="Tarif layanan ' + (index + 1) + '">' +
+          '<button type="button" class="cp-service-remove" data-cp-remove-service="' + index + '" aria-label="Hapus layanan ' + (index + 1) + '">×</button>' +
+          '<input class="cp-input cp-service-desc" type="text" data-cp-service-index="' + index + '" data-cp-service-field="deskripsi" value="' + escapeAttr(item.deskripsi) + '" placeholder="Deskripsi singkat" aria-label="Deskripsi layanan ' + (index + 1) + '">' +
+          '</div>';
+      });
+    }
+
+    wrap.innerHTML = html;
+  }
+
+  function slotCardHtml(slot) {
+    var custom = !!state.images[slot.id];
+    var thumb = currentImage(slot);
+    var urlValue = custom && !/^data:/i.test(thumb) ? thumb : "";
+    var status = custom
+      ? "<b>Diganti</b> · tersimpan di browser ini"
+      : "Masih memakai gambar default template";
+
+    return '<details class="cp-slot' + (custom ? " is-custom" : "") + '" data-cp-slot="' + slot.id + '">' +
+      '<summary>' +
+      '<span class="cp-slot-thumb"><img src="' + escapeAttr(thumb) + '" alt="" loading="lazy" data-cp-slot-thumb></span>' +
+      '<span class="cp-slot-meta">' +
+      '<strong>' + escapeHtml(slot.label) + '</strong>' +
+      '<span class="cp-slot-spec">' + escapeHtml(slot.size) + ' · ' + escapeHtml(slot.ratio) + ' · ' + escapeHtml(slot.orientation) + '</span>' +
+      '<span class="cp-slot-page">' + escapeHtml(slot.page) + '</span>' +
+      '</span>' +
+      '<span class="cp-slot-flag" aria-hidden="true"></span>' +
+      '</summary>' +
+      '<div class="cp-slot-body">' +
+      '<p class="cp-slot-subject"><b>Rekomendasi:</b> ' + escapeHtml(slot.size) + ', rasio ' + escapeHtml(slot.ratio) + ', ' + escapeHtml(slot.orientation) + '.<br>' +
+      '<b>Saran isi:</b> ' + escapeHtml(slot.subject) + '</p>' +
+      '<div class="cp-slot-file"><input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" data-cp-slot-file="' + slot.id + '" aria-label="Unggah gambar untuk ' + escapeAttr(slot.label) + '"></div>' +
+      '<div class="cp-slot-url">' +
+      '<input class="cp-input" type="text" data-cp-slot-url="' + slot.id + '" value="' + escapeAttr(urlValue) + '" placeholder="https://… atau assets/img/…" aria-label="URL atau path gambar ' + escapeAttr(slot.label) + '">' +
+      '<button type="button" class="cp-btn" data-cp-slot-apply="' + slot.id + '">Pakai</button>' +
+      '</div>' +
+      '<div class="cp-slot-actions">' +
+      '<span class="cp-slot-status" data-cp-slot-status>' + status + '</span>' +
+      '<button type="button" class="cp-btn cp-btn-ghost cp-btn-danger" data-cp-slot-reset="' + slot.id + '">Reset slot</button>' +
+      '</div>' +
+      '</div>' +
+      '</details>';
+  }
+
+  function renderSlotGroups() {
+    var wrap = qs("[data-cp-slot-groups]");
+    if (!wrap) {
+      return;
+    }
+    var html = "";
+    GROUPS.forEach(function (group) {
+      var slots = SLOTS.filter(function (slot) {
+        return slot.group === group.id;
+      });
+      html += '<details class="cp-group" open data-cp-group="' + group.id + '">' +
+        '<summary>' + escapeHtml(group.label) + ' · ' + slots.length + ' slot</summary>' +
+        '<div class="cp-group-body">';
+      slots.forEach(function (slot) {
+        html += slotCardHtml(slot);
+      });
+      html += '</div></details>';
+    });
+    wrap.innerHTML = html;
+    updateSlotCounts();
+  }
+
+  function refreshSlotCard(slotId) {
+    var card = qs('[data-cp-slot="' + slotId + '"]');
+    if (!card) {
+      return;
+    }
+    var slot = null;
+    for (var index = 0; index < SLOTS.length; index += 1) {
+      if (SLOTS[index].id === slotId) {
+        slot = SLOTS[index];
+        break;
+      }
+    }
+    if (!slot) {
+      return;
+    }
+
+    var custom = !!state.images[slotId];
+    var thumb = currentImage(slot);
+    card.classList.toggle("is-custom", custom);
+
+    var thumbImg = qs("[data-cp-slot-thumb]", card);
+    if (thumbImg) {
+      thumbImg.setAttribute("src", thumb);
+    }
+    var urlInput = qs("[data-cp-slot-url]", card);
+    if (urlInput) {
+      urlInput.value = custom && !/^data:/i.test(thumb) ? thumb : "";
+    }
+    var fileInput = qs("[data-cp-slot-file]", card);
+    if (fileInput) {
+      fileInput.value = "";
+    }
+    var statusEl = qs("[data-cp-slot-status]", card);
+    if (statusEl) {
+      statusEl.innerHTML = custom
+        ? "<b>Diganti</b> · tersimpan di browser ini"
+        : "Masih memakai gambar default template";
+    }
+  }
+
+  function updateSlotCounts() {
+    var custom = SLOTS.filter(function (slot) {
+      return !!state.images[slot.id];
+    }).length;
+    var onPage = SLOTS.filter(function (slot) {
+      return qs('[data-img-slot="' + slot.id + '"]') !== null;
+    }).length;
+    var counter = qs("[data-cp-slot-count]");
+    if (counter) {
+      counter.textContent = onPage + " di halaman · " + custom + "/" + SLOTS.length + " diganti";
+    }
+  }
+
+  function filterSlots(term) {
+    var query = String(term || "").toLowerCase().trim();
+    var visibleTotal = 0;
+
+    qsa("[data-cp-group]").forEach(function (group) {
+      var visible = 0;
+      qsa("[data-cp-slot]", group).forEach(function (card) {
+        var haystack = card.textContent.toLowerCase();
+        var match = !query || haystack.indexOf(query) !== -1;
+        card.hidden = !match;
+        if (match) {
+          visible += 1;
+        }
+      });
+      group.hidden = visible === 0;
+      if (query && visible > 0) {
+        group.open = true;
+      }
+      visibleTotal += visible;
+    });
+
+    if (!query) {
+      updateSlotCounts();
+      return;
+    }
+
+    var counter = qs("[data-cp-slot-count]");
+    if (counter) {
+      counter.textContent = visibleTotal + " hasil · " + SLOTS.filter(function (slot) {
+        return !!state.images[slot.id];
+      }).length + " diganti";
+    }
+  }
+
+  /* ----------------------------------------------------------------------
+     Theme picker
+     ---------------------------------------------------------------------- */
+  function renderThemes() {
+    var grid = qs("[data-cp-theme-grid]");
+    if (!grid) {
+      return;
+    }
+    var active = currentTheme();
+    grid.innerHTML = THEMES.map(function (theme) {
+      return '<button type="button" class="cp-theme" data-cp-theme="' + theme.id + '" aria-pressed="' + (theme.id === active ? "true" : "false") + '">' +
+        '<span class="cp-theme-swatch" style="--swatch:' + escapeAttr(theme.primary) + ';--swatch-accent:' + escapeAttr(theme.accent) + '"></span>' +
+        '<span class="cp-theme-name"><b>' + escapeHtml(theme.name) + '</b><span>' + escapeHtml(theme.id) + '</span></span>' +
+        '</button>';
+    }).join("");
+  }
+
+  function syncThemeButtons() {
+    var active = currentTheme();
+    qsa("[data-cp-theme]").forEach(function (button) {
+      button.setAttribute("aria-pressed", button.getAttribute("data-cp-theme") === active ? "true" : "false");
+    });
+  }
+
+  function selectTheme(themeId) {
+    if (!/^theme-(0[1-9]|10)$/.test(themeId || "")) {
+      return;
+    }
+    if (typeof window.setLaundryTheme === "function") {
+      window.setLaundryTheme(themeId, { persist: true, source: "client-preview-panel" });
+    } else {
+      document.documentElement.setAttribute("data-theme", themeId);
+      document.documentElement.style.colorScheme = themeId === "theme-05" ? "dark" : "light";
+      try {
+        window.localStorage.setItem(THEME_KEY, themeId);
+      } catch (error) {
+        /* Theme still applies for the current page view. */
+      }
+    }
+    syncThemeButtons();
+    updateExports();
+    showToast("Tema " + themeId + " · " + themeName(themeId) + " diterapkan.");
+  }
+
+  /* ----------------------------------------------------------------------
+     Export + WhatsApp summary
+     ---------------------------------------------------------------------- */
+  function buildConfig() {
+    var payload = buildPayload();
+    var replaced = Object.keys(state.images).filter(function (key) {
+      return !!state.images[key];
+    });
+    return {
+      template: "laundry-03",
+      versi_data: 2,
+      dibuat: new Date().toISOString(),
+      kredit: "Digital313",
+      kontak_digital313: CREDIT_WA,
+      tema: currentTheme(),
+      brand: payload.brand,
+      kontak: payload.kontak,
+      seo: payload.seo,
+      sections: payload.sections,
+      proses: payload.proses,
+      statistik: payload.statistik,
+      layanan: payload.layanan,
+      layout: {
+        mode: "blogger-widget-ready",
+        urutan: WIDGET_SCHEMA.map(function (widget) {
+          return widget.id;
+        }),
+        widgets: clone(WIDGET_SCHEMA)
+      },
+      gambar: {
+        total_slot: SLOTS.length,
+        diganti: replaced.length,
+        slot: clone(state.images)
+      }
+    };
+  }
+
+  function buildWhatsAppSummary(config) {
+    var lines = [];
+    var process = config.sections.process;
+    var about = config.sections.about;
+    lines.push("*Uji Coba Website — " + config.brand.nama + "*");
+    lines.push("Template: laundry-03 (10 tema siap pakai)");
+    lines.push("Tagline: " + config.brand.tagline);
+    lines.push("WhatsApp: " + (config.kontak.whatsapp || "-"));
+    lines.push("Alamat: " + config.kontak.alamat);
+    lines.push("Maps: " + config.kontak.maps_url);
+    lines.push("Tema aktif: " + config.tema + " · " + themeName(config.tema));
+    lines.push("");
+    lines.push("*Layanan & tarif:*");
+    config.layanan.forEach(function (item, index) {
+      lines.push((index + 1) + ". " + item.nama + " — " + (item.harga || "tarif menyusul"));
+    });
+    lines.push("");
+    lines.push("*" + process.title + ":*");
+    process.steps.forEach(function (step, index) {
+      lines.push((index + 1) + ". " + step.judul + " — " + (step.deskripsi || ""));
+    });
+    lines.push("");
+    lines.push("*" + about.title + ":*");
+    lines.push(about.paragraph1);
+    lines.push(about.paragraph2);
+    lines.push("");
+    lines.push("Gambar diganti: " + config.gambar.diganti + " dari " + config.gambar.total_slot + " slot.");
+    lines.push("");
+    lines.push("Ringkasan dibuat dari panel uji coba Digital313.");
+    lines.push("WhatsApp Digital313: 085325730777");
+    return lines.join("\n");
+  }
+
+  function updateExports() {
+    var config = buildConfig();
+    var jsonEl = qs("[data-cp-json]");
+    if (jsonEl) {
+      jsonEl.value = JSON.stringify(config, null, 2);
+    }
+    var waEl = qs("[data-cp-wa]");
+    var summary = buildWhatsAppSummary(config);
+    if (waEl) {
+      waEl.value = summary;
+    }
+    var waLink = qs("[data-cp-wa-link]");
+    if (waLink) {
+      waLink.setAttribute("href", CREDIT_WA + "?text=" + encodeURIComponent(summary));
+    }
+  }
+
+  function copyText(text, successMessage) {
+    var payload = String(text || "");
+    if (!payload) {
+      return;
+    }
+
+    function fallback() {
+      var area = document.createElement("textarea");
+      area.value = payload;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.left = "-9999px";
+      area.style.top = "0";
+      document.body.appendChild(area);
+      area.select();
+      var copied = false;
+      try {
+        copied = document.execCommand("copy");
+      } catch (error) {
+        copied = false;
+      }
+      area.remove();
+      showToast(copied ? successMessage : "Tidak dapat menyalin otomatis. Pilih teks lalu salin manual.");
+    }
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(payload).then(function () {
+        showToast(successMessage);
+      }).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function downloadJson() {
+    var config = buildConfig();
+    var blob = new Blob([JSON.stringify(config, null, 2)], { type: "application/json" });
+    var link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "laundry-03-config.json";
+    document.body.appendChild(link);
+    link.click();
+    window.setTimeout(function () {
+      URL.revokeObjectURL(link.href);
+      link.remove();
+    }, 400);
+    showToast("File JSON konfigurasi diunduh.");
+  }
+
+  /* ----------------------------------------------------------------------
+     Reset helpers
+     ---------------------------------------------------------------------- */
+  function resetSection(sectionId) {
+    if (sectionId === "layanan") {
+      state.data.layanan = clone(DEFAULTS.layanan);
+      renderServicesEditor();
+      saveState();
+      scheduleApply();
+      showToast("Daftar layanan dikembalikan ke default.");
+      return;
+    }
+
+    if (sectionId === "about") {
+      state.data.sections.about = clone(DEFAULTS.sections.about);
+      state.data.brand.deskripsi = DEFAULTS.brand.deskripsi;
+    } else if (sectionId === "process") {
+      state.data.sections.process = clone(DEFAULTS.sections.process);
+    } else if (sectionId === "stats") {
+      state.data.sections.stats = clone(DEFAULTS.sections.stats);
+    } else if (sectionId === "cta") {
+      state.data.sections.cta = clone(DEFAULTS.sections.cta);
+    } else {
+      return;
+    }
+
+    renderSectionsEditor();
+    saveState();
+    scheduleApply();
+    showToast("Bagian " + sectionId + " dikembalikan ke default.");
+  }
+
+  function resetAll() {
+    var confirmed = window.confirm("Hapus semua data, gambar, konten Advanced, dan tema uji coba?");
+    if (!confirmed) {
+      return;
+    }
+
+    state = createState();
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+      window.localStorage.removeItem(THEME_KEY);
+    } catch (error) {
+      /* In-memory reset still works when storage is blocked. */
+    }
+
+    if (typeof window.setLaundryTheme === "function") {
+      window.setLaundryTheme(DEFAULT_THEME, { persist: false, source: "client-preview-reset" });
+    }
+    renderServicesEditor();
+    renderSectionsEditor();
+    renderThemes();
+    applyImages();
+    applyPreview();
+    saveState();
+    updateExports();
+    updateSlotCounts();
+    showToast("Semua data uji coba sudah direset.");
+  }
+
+  /* ----------------------------------------------------------------------
+     Toast
+     ---------------------------------------------------------------------- */
+  function showToast(message) {
+    var toast = qs(".cp-toast");
+    if (!toast) {
+      return;
+    }
+    toast.textContent = message;
+    toast.classList.add("is-visible");
+    if (toastTimer) {
+      window.clearTimeout(toastTimer);
+    }
+    toastTimer = window.setTimeout(function () {
+      toast.classList.remove("is-visible");
+    }, 2800);
+  }
+
+  /* ----------------------------------------------------------------------
+     Open / close / tabs
+     ---------------------------------------------------------------------- */
+  function openPanel() {
+    if (!els.drawer) {
+      return;
+    }
+    lastFocus = document.activeElement;
+    els.drawer.classList.add("is-open");
+    els.drawer.setAttribute("aria-hidden", "false");
+    if (els.backdrop) {
+      els.backdrop.classList.add("is-open");
+    }
+    if (els.fab) {
+      els.fab.setAttribute("aria-expanded", "true");
+    }
+    document.body.classList.add("cp-panel-open");
+    updateExports();
+    updateSlotCounts();
+    window.setTimeout(function () {
+      var firstTab = qs("[data-cp-tab]");
+      if (firstTab) {
+        firstTab.focus();
+      }
+    }, 60);
+  }
+
+  function closePanel() {
+    if (!els.drawer) {
+      return;
+    }
+    els.drawer.classList.remove("is-open");
+    els.drawer.setAttribute("aria-hidden", "true");
+    if (els.backdrop) {
+      els.backdrop.classList.remove("is-open");
+    }
+    if (els.fab) {
+      els.fab.setAttribute("aria-expanded", "false");
+    }
+    document.body.classList.remove("cp-panel-open");
+    if (lastFocus && typeof lastFocus.focus === "function") {
+      lastFocus.focus();
+    }
+  }
+
+  function activateTab(name) {
+    qsa("[data-cp-tab]").forEach(function (tab) {
+      tab.setAttribute("aria-selected", tab.getAttribute("data-cp-tab") === name ? "true" : "false");
+    });
+    qsa(".cp-pane").forEach(function (pane) {
+      pane.hidden = pane.id !== "cp-pane-" + name;
+    });
+    if (name === "tema") {
+      renderThemes();
+      updateExports();
+    }
+    if (name === "gambar") {
+      updateSlotCounts();
+    }
+  }
+
+  /* ----------------------------------------------------------------------
+     Events
+     ---------------------------------------------------------------------- */
+  function handleRootClick(event) {
+    var target = event.target.closest ? event.target.closest(
+      ".cp-fab, [data-cp-close], [data-cp-tab], [data-cp-add-service], [data-cp-remove-service], " +
+      "[data-cp-slot-apply], [data-cp-slot-reset], [data-cp-theme], [data-cp-copy-json], " +
+      "[data-cp-download-json], [data-cp-copy-wa], [data-cp-reset-all], [data-cp-reset-section], " +
+      "[data-cp-add-step], [data-cp-remove-step]"
+    ) : null;
+
+    if (!target) {
+      return;
+    }
+
+    if (target.matches(".cp-fab")) {
+      openPanel();
+      return;
+    }
+    if (target.hasAttribute("data-cp-close")) {
+      closePanel();
+      return;
+    }
+    if (target.hasAttribute("data-cp-tab")) {
+      activateTab(target.getAttribute("data-cp-tab"));
+      return;
+    }
+    if (target.hasAttribute("data-cp-add-service")) {
+      state.data.layanan.push({ nama: "Layanan Baru", harga: "Mulai Rp0", deskripsi: "" });
+      renderServicesEditor();
+      saveState();
+      scheduleApply();
+      var rows = qsa("[data-cp-service-row]");
+      var last = rows[rows.length - 1];
+      if (last) {
+        var input = qs('input[data-cp-service-field="nama"]', last);
+        if (input) {
+          input.focus();
+          input.select();
+        }
+      }
+      showToast("Layanan baru ditambahkan.");
+      return;
+    }
+    if (target.hasAttribute("data-cp-remove-service")) {
+      var removeIndex = Number(target.getAttribute("data-cp-remove-service"));
+      state.data.layanan.splice(removeIndex, 1);
+      renderServicesEditor();
+      saveState();
+      scheduleApply();
+      showToast("Layanan dihapus dari daftar.");
+      return;
+    }
+    if (target.hasAttribute("data-cp-slot-apply")) {
+      var applyId = target.getAttribute("data-cp-slot-apply");
+      var input = qs('[data-cp-slot-url="' + applyId + '"]');
+      var url = input ? input.value.trim() : "";
+      if (!url) {
+        showToast("Isi URL atau path gambar terlebih dahulu.");
+        return;
+      }
+      setSlotImage(applyId, url);
+      return;
+    }
+    if (target.hasAttribute("data-cp-slot-reset")) {
+      resetSlot(target.getAttribute("data-cp-slot-reset"));
+      return;
+    }
+    if (target.hasAttribute("data-cp-theme")) {
+      selectTheme(target.getAttribute("data-cp-theme"));
+      return;
+    }
+    if (target.hasAttribute("data-cp-copy-json")) {
+      updateExports();
+      copyText(qs("[data-cp-json]").value, "JSON konfigurasi disalin.");
+      return;
+    }
+    if (target.hasAttribute("data-cp-download-json")) {
+      downloadJson();
+      return;
+    }
+    if (target.hasAttribute("data-cp-copy-wa")) {
+      updateExports();
+      copyText(qs("[data-cp-wa]").value, "Ringkasan WhatsApp disalin.");
+      return;
+    }
+    if (target.hasAttribute("data-cp-add-step")) {
+      state.data.sections.process.steps.push({
+        judul: "Langkah baru",
+        deskripsi: "Tulis penjelasan langkah ini."
+      });
+      renderSectionsEditor();
+      saveState();
+      scheduleApply();
+      var stepRows = qsa("[data-cp-step-card]");
+      var lastStep = stepRows[stepRows.length - 1];
+      if (lastStep) {
+        var stepInput = qs("[data-cp-field]", lastStep);
+        if (stepInput) {
+          stepInput.focus();
+          stepInput.select();
+        }
+      }
+      showToast("Langkah baru ditambahkan.");
+      return;
+    }
+    if (target.hasAttribute("data-cp-remove-step")) {
+      var stepIndex = Number(target.getAttribute("data-cp-remove-step"));
+      if (state.data.sections.process.steps.length <= 1) {
+        showToast("Minimal satu langkah harus tetap ada.");
+        return;
+      }
+      state.data.sections.process.steps.splice(stepIndex, 1);
+      renderSectionsEditor();
+      saveState();
+      scheduleApply();
+      showToast("Langkah dihapus.");
+      return;
+    }
+    if (target.hasAttribute("data-cp-reset-section")) {
+      resetSection(target.getAttribute("data-cp-reset-section"));
+      return;
+    }
+    if (target.hasAttribute("data-cp-reset-all")) {
+      resetAll();
+    }
+  }
+
+  function handleRootInput(event) {
+    var field = event.target.closest ? event.target.closest("[data-cp-field]") : null;
+    if (field) {
+      var path = field.getAttribute("data-cp-field");
+      var value = field.value;
+      setPath(state.data, path, value);
+      if (path === "kontak.whatsapp") {
+        state.data.kontak.telepon = value;
+      }
+      scheduleApply();
+      return;
+    }
+
+    var serviceField = event.target.closest ? event.target.closest("[data-cp-service-field]") : null;
+    if (serviceField) {
+      var serviceIndex = Number(serviceField.getAttribute("data-cp-service-index"));
+      var key = serviceField.getAttribute("data-cp-service-field");
+      if (state.data.layanan[serviceIndex]) {
+        state.data.layanan[serviceIndex][key] = serviceField.value;
+        scheduleApply();
+      }
+      return;
+    }
+
+    var search = event.target.closest ? event.target.closest("[data-cp-slot-search]") : null;
+    if (search) {
+      filterSlots(search.value);
+    }
+  }
+
+  function handleRootChange(event) {
+    var fileInput = event.target.closest ? event.target.closest("[data-cp-slot-file]") : null;
+    if (fileInput && fileInput.files && fileInput.files[0]) {
+      handleFileInput(fileInput.getAttribute("data-cp-slot-file"), fileInput.files[0]);
+    }
+  }
+
+  function handleRootKeydown(event) {
+    var urlInput = event.target.closest ? event.target.closest("[data-cp-slot-url]") : null;
+    if (urlInput && event.key === "Enter") {
+      event.preventDefault();
+      var id = urlInput.getAttribute("data-cp-slot-url");
+      if (urlInput.value.trim()) {
+        setSlotImage(id, urlInput.value.trim());
+      }
+    }
+  }
+
+  /* ----------------------------------------------------------------------
+     Boot
+     ---------------------------------------------------------------------- */
+  function bindEvents() {
+    root.addEventListener("click", handleRootClick);
+    root.addEventListener("input", handleRootInput);
+    root.addEventListener("change", handleRootChange);
+    root.addEventListener("keydown", handleRootKeydown);
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && els.drawer && els.drawer.classList.contains("is-open")) {
+        closePanel();
+      }
+    });
+
+    document.addEventListener("noor:themechange", function () {
+      syncThemeButtons();
+      updateExports();
+    });
+
+    document.addEventListener("noor:clientdata", function (event) {
+      var source = event.detail && event.detail.source;
+      if (source === "json") {
+        /* Re-assert saved preview values after data-klien.json finishes loading. */
+        applyPreview();
+        applyImages();
+        updateMapEmbeds();
+      }
+    });
+
+    window.addEventListener("load", function () {
+      /* main.js applies data-background images on load; re-assert our slots last. */
+      applyImages();
+      updateMapEmbeds();
+      syncThemeButtons();
+    });
+
+    window.addEventListener("storage", function (event) {
+      if (event.key === THEME_KEY) {
+        syncThemeButtons();
+        updateExports();
+      }
+    });
+  }
+
+  function init() {
+    if (document.getElementById("cp-root")) {
+      return;
+    }
+
+    var holder = document.createElement("div");
+    holder.innerHTML = buildPanelHtml();
+    root = holder.firstElementChild;
+    document.body.appendChild(root);
+
+    els.drawer = qs("#cp-drawer", root);
+    els.backdrop = qs(".cp-backdrop", root);
+    els.fab = qs("#cp-fab", root);
+
+    renderServicesEditor();
+    renderSectionsEditor();
+    renderSlotGroups();
+    renderThemes();
+    bindEvents();
+
+    applyImages();
+    applyPreview();
+    updateExports();
+    updateSlotCounts();
+  }
+
+  window.NOOR_CLIENT_PREVIEW = {
+    open: openPanel,
+    close: closePanel,
+    getConfig: buildConfig,
+    getState: function () {
+      return clone(state);
+    },
+    getWidgets: function () {
+      return clone(WIDGET_SCHEMA);
+    },
+    resetSection: resetSection,
+    resetAll: resetAll
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();

@@ -16,6 +16,7 @@
     "wa_number": "6285325730777",
     "wa_url": "https://wa.me/6285325730777",
     "wa_pesan": "Halo Noor Laundry, saya ingin memesan layanan laundry.",
+    "wa_pesan_pickup": "Halo Noor Laundry, saya ingin pesan antar-jemput cucian hari ini.",
     "email": "halo@noorlaundry.id",
     "alamat": "Jl. Kebonsari IV No.18A, Malang",
     "maps_url": "https://www.google.com/maps/search/?api=1&query=Jl.+Kebonsari+IV+No.18A,+Malang",
@@ -38,6 +39,42 @@
     "cta_link": "services.html",
     "background": "assets/img/hero/h1_hero.png"
   },
+  "sections": {
+    "process": {
+      "kicker": "Proses Kami",
+      "title": "Cara kerja Noor Laundry",
+      "steps": [
+        { "judul": "Kami jemput cucian", "deskripsi": "Pesan lewat WhatsApp, lalu kurir Noor Laundry menjemput cucian Anda di rumah." },
+        { "judul": "Cuci & setrika", "deskripsi": "Dicuci dengan deterjen lembut, dikeringkan, disetrika uap, dan diberi pewangi." },
+        { "judul": "Antar kembali", "deskripsi": "Pakaian bersih, wangi, dan rapi diantar kembali ke rumah Anda sesuai jadwal." }
+      ]
+    },
+    "about": {
+      "title": "Tentang Noor Laundry",
+      "paragraph1": "Noor Laundry hadir untuk memudahkan urusan cucian warga Malang. Kami melayani cuci kiloan, cuci satuan, setrika, dan antar-jemput dengan proses yang rapi.",
+      "paragraph2": "Berlokasi di Jl. Kebonsari IV No.18A, Malang, kami menjaga kebersihan, kelembutan bahan, dan ketepatan waktu setiap pesanan.",
+      "cta_text": "Kenali Kami",
+      "cta_link": "about.html"
+    },
+    "stats": {
+      "kicker": "Fun Fact",
+      "title": "Noor Laundry dalam angka",
+      "items": [
+        { "nilai": "4000+", "label": "Pelanggan puas di Malang dan sekitarnya." },
+        { "nilai": "300+", "label": "Kiloan dicuci setiap minggu dengan standar higienis." },
+        { "nilai": "95%", "label": "Pelanggan kembali lagi untuk layanan berikutnya." }
+      ]
+    },
+    "cta": {
+      "title": "Butuh laundry hari ini?",
+      "description": "Pesan antar-jemput lewat WhatsApp. Kami jemput, cuci, setrika, lalu antar kembali.",
+      "button": "Pesan Sekarang"
+    }
+  },
+  "layout": {
+    "mode": "blogger-widget-ready",
+    "urutan": ["brand", "contact", "hero", "process", "services", "about", "stats", "cta", "map", "footer"]
+  },
   "tema": "theme-01",
   "tema_tersedia": [
     { "id": "theme-01", "nama": "Aqua Fresh", "deskripsi": "Biru toska segar dengan sudut lembut.", "primaryColor": "#0e7490", "accentColor": "#06b6d4", "backgroundColor": "#f0fdff" },
@@ -56,16 +93,6 @@
     { "nama": "Cuci Satuan", "deskripsi": "Bed cover, selimut, sprei, jaket, dan pakaian khusus.", "harga": "Mulai Rp15.000", "ikon": "assets/img/icon/services-icon1.svg" },
     { "nama": "Setrika Saja", "deskripsi": "Pakaian rapi dengan setrika uap dan pewangi premium.", "harga": "Mulai Rp5.000/kg", "ikon": "assets/img/icon/services-icon3.svg" },
     { "nama": "Antar Jemput", "deskripsi": "Gratis antar-jemput untuk area Malang dengan minimal order.", "harga": "Gratis*", "ikon": "assets/img/icon/services-icon1.svg" }
-  ],
-  "proses": [
-    { "judul": "Kami jemput cucian", "deskripsi": "Pesan lewat WhatsApp, lalu kurir Noor Laundry menjemput cucian Anda." },
-    { "judul": "Cuci & setrika", "deskripsi": "Dicuci dengan deterjen lembut, dikeringkan, disetrika uap, dan diberi pewangi." },
-    { "judul": "Antar kembali", "deskripsi": "Pakaian bersih, wangi, dan rapi diantar kembali ke rumah Anda." }
-  ],
-  "statistik": [
-    { "nilai": "4000+", "label": "Pelanggan puas di Malang" },
-    { "nilai": "300+", "label": "Kiloan dicuci setiap minggu" },
-    { "nilai": "95%", "label": "Pelanggan kembali lagi" }
   ],
   "testimoni": [
     { "isi": "Hasil cuciannya bersih dan wangi. Penjemputan tepat waktu, jadi tidak perlu keluar rumah.", "nama": "Rina", "peran": "Pelanggan Kebonsari" },
