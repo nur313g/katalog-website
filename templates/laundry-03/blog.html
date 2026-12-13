@@ -166,7 +166,7 @@
                     <div class="row">
                         <div class="col-xl-12">
                             <div class="hero-cap hero-cap2">
-                                <h2>Blog</h2>
+                                <h2 data-bind="blog.list.hero_title">Blog</h2>
                             </div>
                         </div>
                     </div>
@@ -184,19 +184,19 @@
                                 <div class="blog_item_img">
                                     <img class="card-img rounded-0" src="assets/img/blog/single_blog_1.png" alt="" data-img-slot="blog-cover-1">
                                     <a href="#" class="blog_item_date">
-                                        <h3>15</h3>
-                                        <p>Jan</p>
+                                        <h3 data-bind="blog.list.articles.0.day">15</h3>
+                                        <p data-bind="blog.list.articles.0.month">Jan</p>
                                     </a>
                                 </div>
                                 <div class="blog_details">
                                     <a class="d-inline-block" href="blog_details.html">
-                                        <h2 class="blog-head" style="color: #2d2d2d;">Google inks pact for new 35-storey office</h2>
+                                        <h2 class="blog-head" style="color: #2d2d2d;" data-bind="blog.list.articles.0.title">Google inks pact for new 35-storey office</h2>
                                     </a>
-                                    <p>That dominion stars lights dominion divide years for fourth have don't stars is that
+                                    <p data-bind="blog.list.articles.0.excerpt">That dominion stars lights dominion divide years for fourth have don't stars is that
                                     he earth it first without heaven in place seed it second morning saying.</p>
                                     <ul class="blog-info-link">
-                                        <li><a href="#"><i class="fa fa-user"></i> Travel, Lifestyle</a></li>
-                                        <li><a href="#"><i class="fa fa-comments"></i> 03 Comments</a></li>
+                                        <li><a href="#"><i class="fa fa-user"></i> <span data-bind="blog.list.articles.0.category">Travel, Lifestyle</span></a></li>
+                                        <li><a href="#"><i class="fa fa-comments"></i> <span data-bind="blog.list.articles.0.comments">03 Comments</span></a></li>
                                     </ul>
                                 </div>
                             </article>
@@ -204,19 +204,19 @@
                                 <div class="blog_item_img">
                                     <img class="card-img rounded-0" src="assets/img/blog/single_blog_2.png" alt="" data-img-slot="blog-cover-2">
                                     <a href="#" class="blog_item_date">
-                                        <h3>15</h3>
-                                        <p>Jan</p>
+                                        <h3 data-bind="blog.list.articles.1.day">15</h3>
+                                        <p data-bind="blog.list.articles.1.month">Jan</p>
                                     </a>
                                 </div>
                                 <div class="blog_details">
                                     <a class="d-inline-block" href="blog_details.html">
-                                        <h2 class="blog-head" style="color: #2d2d2d;">Google inks pact for new 35-storey office</h2>
+                                        <h2 class="blog-head" style="color: #2d2d2d;" data-bind="blog.list.articles.1.title">Google inks pact for new 35-storey office</h2>
                                     </a>
-                                    <p>That dominion stars lights dominion divide years for fourth have don't stars is that
+                                    <p data-bind="blog.list.articles.1.excerpt">That dominion stars lights dominion divide years for fourth have don't stars is that
                                     he earth it first without heaven in place seed it second morning saying.</p>
                                     <ul class="blog-info-link">
-                                        <li><a href="#"><i class="fa fa-user"></i> Travel, Lifestyle</a></li>
-                                        <li><a href="#"><i class="fa fa-comments"></i> 03 Comments</a></li>
+                                        <li><a href="#"><i class="fa fa-user"></i> <span data-bind="blog.list.articles.1.category">Travel, Lifestyle</span></a></li>
+                                        <li><a href="#"><i class="fa fa-comments"></i> <span data-bind="blog.list.articles.1.comments">03 Comments</span></a></li>
                                     </ul>
                                 </div>
                             </article>
@@ -224,19 +224,19 @@
                                 <div class="blog_item_img">
                                     <img class="card-img rounded-0" src="assets/img/blog/single_blog_3.png" alt="" data-img-slot="blog-cover-3">
                                     <a href="#" class="blog_item_date">
-                                        <h3>15</h3>
-                                        <p>Jan</p>
+                                        <h3 data-bind="blog.list.articles.2.day">15</h3>
+                                        <p data-bind="blog.list.articles.2.month">Jan</p>
                                     </a>
                                 </div>
                                 <div class="blog_details">
                                     <a class="d-inline-block" href="blog_details.html">
-                                        <h2 class="blog-head" style="color: #2d2d2d;">Google inks pact for new 35-storey office</h2>
+                                        <h2 class="blog-head" style="color: #2d2d2d;" data-bind="blog.list.articles.2.title">Google inks pact for new 35-storey office</h2>
                                     </a>
-                                    <p>That dominion stars lights dominion divide years for fourth have don't stars is that
+                                    <p data-bind="blog.list.articles.2.excerpt">That dominion stars lights dominion divide years for fourth have don't stars is that
                                     he earth it first without heaven in place seed it second morning saying.</p>
                                     <ul class="blog-info-link">
-                                        <li><a href="#"><i class="fa fa-user"></i> Travel, Lifestyle</a></li>
-                                        <li><a href="#"><i class="fa fa-comments"></i> 03 Comments</a></li>
+                                        <li><a href="#"><i class="fa fa-user"></i> <span data-bind="blog.list.articles.2.category">Travel, Lifestyle</span></a></li>
+                                        <li><a href="#"><i class="fa fa-comments"></i> <span data-bind="blog.list.articles.2.comments">03 Comments</span></a></li>
                                     </ul>
                                 </div>
                             </article>
@@ -244,19 +244,19 @@
                                 <div class="blog_item_img">
                                     <img class="card-img rounded-0" src="assets/img/blog/single_blog_4.png" alt="" data-img-slot="blog-cover-4">
                                     <a href="#" class="blog_item_date">
-                                        <h3>15</h3>
-                                        <p>Jan</p>
+                                        <h3 data-bind="blog.list.articles.3.day">15</h3>
+                                        <p data-bind="blog.list.articles.3.month">Jan</p>
                                     </a>
                                 </div>
                                 <div class="blog_details">
                                     <a class="d-inline-block" href="blog_details.html">
-                                        <h2 class="blog-head" style="color: #2d2d2d;">Google inks pact for new 35-storey office</h2>
+                                        <h2 class="blog-head" style="color: #2d2d2d;" data-bind="blog.list.articles.3.title">Google inks pact for new 35-storey office</h2>
                                     </a>
-                                    <p>That dominion stars lights dominion divide years for fourth have don't stars is that
+                                    <p data-bind="blog.list.articles.3.excerpt">That dominion stars lights dominion divide years for fourth have don't stars is that
                                     he earth it first without heaven in place seed it second morning saying.</p>
                                     <ul class="blog-info-link">
-                                        <li><a href="#"><i class="fa fa-user"></i> Travel, Lifestyle</a></li>
-                                        <li><a href="#"><i class="fa fa-comments"></i> 03 Comments</a></li>
+                                        <li><a href="#"><i class="fa fa-user"></i> <span data-bind="blog.list.articles.3.category">Travel, Lifestyle</span></a></li>
+                                        <li><a href="#"><i class="fa fa-comments"></i> <span data-bind="blog.list.articles.3.comments">03 Comments</span></a></li>
                                     </ul>
                                 </div>
                             </article>
@@ -264,19 +264,19 @@
                                 <div class="blog_item_img">
                                     <img class="card-img rounded-0" src="assets/img/blog/single_blog_5.png" alt="" data-img-slot="blog-cover-5">
                                     <a href="#" class="blog_item_date">
-                                        <h3>15</h3>
-                                        <p>Jan</p>
+                                        <h3 data-bind="blog.list.articles.4.day">15</h3>
+                                        <p data-bind="blog.list.articles.4.month">Jan</p>
                                     </a>
                                 </div>
                                 <div class="blog_details">
                                     <a class="d-inline-block" href="blog_details.html">
-                                        <h2 class="blog-head" style="color: #2d2d2d;">Google inks pact for new 35-storey office</h2>
+                                        <h2 class="blog-head" style="color: #2d2d2d;" data-bind="blog.list.articles.4.title">Google inks pact for new 35-storey office</h2>
                                     </a>
-                                    <p>That dominion stars lights dominion divide years for fourth have don't stars is that
+                                    <p data-bind="blog.list.articles.4.excerpt">That dominion stars lights dominion divide years for fourth have don't stars is that
                                     he earth it first without heaven in place seed it second morning saying.</p>
                                     <ul class="blog-info-link">
-                                        <li><a href="#"><i class="fa fa-user"></i> Travel, Lifestyle</a></li>
-                                        <li><a href="#"><i class="fa fa-comments"></i> 03 Comments</a></li>
+                                        <li><a href="#"><i class="fa fa-user"></i> <span data-bind="blog.list.articles.4.category">Travel, Lifestyle</span></a></li>
+                                        <li><a href="#"><i class="fa fa-comments"></i> <span data-bind="blog.list.articles.4.comments">03 Comments</span></a></li>
                                     </ul>
                                 </div>
                             </article>
@@ -317,11 +317,11 @@
                                         </div>
                                     </div>
                                     <button class="button rounded-0 primary-bg text-white w-100 btn_1 boxed-btn"
-                                    type="submit">Search</button>
+                                    type="submit" data-bind="blog.list.sidebar.search_button">Search</button>
                                 </form>
                             </aside>
                             <aside class="single_sidebar_widget post_category_widget">
-                                <h4 class="widget_title" style="color: #2d2d2d;">Category</h4>
+                                <h4 class="widget_title" style="color: #2d2d2d;" data-bind="blog.list.sidebar.category_title">Category</h4>
                                 <ul class="list cat-list">
                                     <li>
                                         <a href="#" class="d-flex">
@@ -362,46 +362,46 @@
                                 </ul>
                             </aside>
                             <aside class="single_sidebar_widget popular_post_widget">
-                                <h3 class="widget_title" style="color: #2d2d2d;">Recent Post</h3>
+                                <h3 class="widget_title" style="color: #2d2d2d;" data-bind="blog.list.sidebar.recent_title">Recent Post</h3>
                                 <div class="media post_item">
                                     <img src="assets/img/post/post_1.png" alt="post" data-img-slot="post-thumb-1">
                                     <div class="media-body">
                                         <a href="blog_details.html">
-                                            <h3 style="color: #2d2d2d;">From life was you fish...</h3>
+                                            <h3 style="color: #2d2d2d;" data-bind="blog.list.sidebar.recent_posts.0.title">From life was you fish...</h3>
                                         </a>
-                                        <p>January 12, 2019</p>
+                                        <p data-bind="blog.list.sidebar.recent_posts.0.date">January 12, 2019</p>
                                     </div>
                                 </div>
                                 <div class="media post_item">
                                     <img src="assets/img/post/post_2.png" alt="post" data-img-slot="post-thumb-2">
                                     <div class="media-body">
                                         <a href="blog_details.html">
-                                            <h3 style="color: #2d2d2d;">The Amazing Hubble</h3>
+                                            <h3 style="color: #2d2d2d;" data-bind="blog.list.sidebar.recent_posts.1.title">The Amazing Hubble</h3>
                                         </a>
-                                        <p>02 Hours ago</p>
+                                        <p data-bind="blog.list.sidebar.recent_posts.1.date">02 Hours ago</p>
                                     </div>
                                 </div>
                                 <div class="media post_item">
                                     <img src="assets/img/post/post_3.png" alt="post" data-img-slot="post-thumb-3">
                                     <div class="media-body">
                                         <a href="blog_details.html">
-                                            <h3 style="color: #2d2d2d;">Astronomy Or Astrology</h3>
+                                            <h3 style="color: #2d2d2d;" data-bind="blog.list.sidebar.recent_posts.2.title">Astronomy Or Astrology</h3>
                                         </a>
-                                        <p>03 Hours ago</p>
+                                        <p data-bind="blog.list.sidebar.recent_posts.2.date">03 Hours ago</p>
                                     </div>
                                 </div>
                                 <div class="media post_item">
                                     <img src="assets/img/post/post_4.png" alt="post" data-img-slot="post-thumb-4">
                                     <div class="media-body">
                                         <a href="blog_details.html">
-                                            <h3 style="color: #2d2d2d;">Asteroids telescope</h3>
+                                            <h3 style="color: #2d2d2d;" data-bind="blog.list.sidebar.recent_posts.3.title">Asteroids telescope</h3>
                                         </a>
-                                        <p>01 Hours ago</p>
+                                        <p data-bind="blog.list.sidebar.recent_posts.3.date">01 Hours ago</p>
                                     </div>
                                 </div>
                             </aside>
                             <aside class="single_sidebar_widget tag_cloud_widget">
-                                <h4 class="widget_title" style="color: #2d2d2d;">Tag Clouds</h4>
+                                <h4 class="widget_title" style="color: #2d2d2d;" data-bind="blog.list.sidebar.tag_title">Tag Clouds</h4>
                                 <ul class="list">
                                     <li>
                                         <a href="#">project</a>
@@ -431,7 +431,7 @@
                             </aside>
 
                             <aside class="single_sidebar_widget instagram_feeds">
-                                <h4 class="widget_title" style="color: #2d2d2d;">Instagram Feeds</h4>
+                                <h4 class="widget_title" style="color: #2d2d2d;" data-bind="blog.list.sidebar.instagram_title">Instagram Feeds</h4>
                                 <ul class="instagram_row flex-wrap">
                                     <li>
                                         <a href="#">
@@ -466,14 +466,14 @@
                                 </ul>
                             </aside>
                             <aside class="single_sidebar_widget newsletter_widget">
-                                <h4 class="widget_title" style="color: #2d2d2d;">Newsletter</h4>
+                                <h4 class="widget_title" style="color: #2d2d2d;" data-bind="blog.list.sidebar.newsletter_title">Newsletter</h4>
                                 <form action="#">
                                     <div class="form-group">
                                         <input type="email" class="form-control" onfocus="this.placeholder = ''"
                                         onblur="this.placeholder = 'Enter email'" placeholder='Enter email' required>
                                     </div>
                                     <button class="button rounded-0 primary-bg text-white w-100 btn_1 boxed-btn"
-                                    type="submit">Subscribe</button>
+                                    type="submit" data-bind="blog.list.sidebar.newsletter_button">Subscribe</button>
                                 </form>
                             </aside>
                         </div>

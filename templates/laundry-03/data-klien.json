@@ -39,6 +39,26 @@
     "cta_link": "services.html",
     "background": "assets/img/hero/h1_hero.png"
   },
+  "pages": {
+    "about": {
+      "hero_title": "About us"
+    },
+    "services": {
+      "hero_title": "Our Services"
+    },
+    "contact": {
+      "hero_title": "Contact us",
+      "title": "Get in Touch",
+      "message_placeholder": "Enter Message",
+      "name_placeholder": "Enter your name",
+      "email_placeholder": "Enter email address",
+      "subject_placeholder": "Enter Subject",
+      "submit_label": "Send",
+      "info_location": "Malang, Jawa Timur",
+      "info_hours": "Senin - Sabtu 07.00 - 21.00",
+      "info_email": "Kirim pertanyaan kapan saja"
+    }
+  },
   "sections": {
     "process": {
       "kicker": "Proses Kami",
@@ -47,6 +67,22 @@
         { "judul": "Kami jemput cucian", "deskripsi": "Pesan lewat WhatsApp, lalu kurir Noor Laundry menjemput cucian Anda di rumah." },
         { "judul": "Cuci & setrika", "deskripsi": "Dicuci dengan deterjen lembut, dikeringkan, disetrika uap, dan diberi pewangi." },
         { "judul": "Antar kembali", "deskripsi": "Pakaian bersih, wangi, dan rapi diantar kembali ke rumah Anda sesuai jadwal." }
+      ]
+    },
+    "offer": {
+      "kicker": "Layanan",
+      "title": "Layanan unggulan kami",
+      "items": [
+        {
+          "nama": "Cloth Laundry",
+          "deskripsi": "Cuci kering lipat atau cuci setrika dengan harga per kilogram yang jelas.",
+          "link": "services.html"
+        },
+        {
+          "nama": "Cloth Ironing",
+          "deskripsi": "Pakaian bersih dan rapi dengan setrika uap serta pewangi premium.",
+          "link": "services.html"
+        }
       ]
     },
     "about": {

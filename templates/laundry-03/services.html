@@ -166,7 +166,7 @@
                     <div class="row">
                         <div class="col-xl-12">
                             <div class="hero-cap hero-cap2">
-                                <h2>Our Services</h2>
+                                <h2 data-bind="pages.services.hero_title">Our Services</h2>
                             </div>
                         </div>
                     </div>
@@ -229,48 +229,48 @@
                 <div class="row justify-content-center">
                     <div class="col-xl-7 col-lg-8">
                         <div class="section-tittle text-center mb-55">
-                            <span class="element">Services</span>
-                            <h2>Services we offer</h2>
+                            <span class="element" data-bind="sections.offer.kicker">Layanan</span>
+                            <h2 data-bind="sections.offer.title">Layanan unggulan kami</h2>
                         </div>
                     </div>
                 </div>
                 <div class="row no-gutters">
                     <div class="col-lg-6 col-md-6">
                         <div class="single-offers">
-                            <img src="assets/img/gallery/offers1.png" alt="" class=" w-100" data-img-slot="offer-kiloan">
+                            <img src="assets/img/gallery/offers1.png" alt="Cuci kiloan Noor Laundry" class="w-100" data-img-slot="offer-kiloan">
                         </div>
                     </div>
                     <div class="col-lg-6 col-md-6">
-                        <div class="single-offers">
-                            <img src="assets/img/gallery/offers2.png" alt="" class=" w-100" data-img-slot="offer-satuan">
+                        <div class="single-offers has-caption">
+                            <img src="assets/img/gallery/offers2.png" alt="Cuci satuan Noor Laundry" class="w-100" data-img-slot="offer-satuan">
                             <div class="offers-caption text-center">
                                 <div class="cat-icon">
                                     <img src="assets/img/icon/offers-icon1.png" alt="" data-img-slot="offer-badge">
                                 </div>
                                 <div class="cat-cap">
-                                    <h5><a href="services.html">Cloth laundry</a></h5>
-                                    <p>The automated process starts as soon as your clothes go into the machine. The outcome is gleaming clothes!!</p>
+                                    <h5><a href="services.html" data-bind="sections.offer.items.0.nama" data-bind-href="sections.offer.items.0.link">Cloth Laundry</a></h5>
+                                    <p data-bind="sections.offer.items.0.deskripsi">Cuci kering lipat atau cuci setrika dengan harga per kilogram yang jelas.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-6">
+                        <div class="single-offers has-caption">
+                            <img src="assets/img/gallery/offers2.png" alt="Cuci setrika Noor Laundry" class="w-100" data-img-slot="offer-setrika">
+                            <div class="offers-caption text-center">
+                                <div class="cat-icon">
+                                    <img src="assets/img/icon/offers-icon1.png" alt="" data-img-slot="offer-badge">
+                                </div>
+                                <div class="cat-cap">
+                                    <h5><a href="services.html" data-bind="sections.offer.items.1.nama" data-bind-href="sections.offer.items.1.link">Cloth Ironing</a></h5>
+                                    <p data-bind="sections.offer.items.1.deskripsi">Pakaian bersih dan rapi dengan setrika uap serta pewangi premium.</p>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="col-lg-6 col-md-6">
                         <div class="single-offers">
-                            <img src="assets/img/gallery/offers2.png" alt="" class=" w-100" data-img-slot="offer-setrika">
-                            <div class="offers-caption text-center">
-                                <div class="cat-icon">
-                                    <img src="assets/img/icon/offers-icon1.png" alt="" data-img-slot="offer-badge">
-                                </div>
-                                <div class="cat-cap">
-                                    <h5><a href="services.html">Cloth ironing</a></h5>
-                                    <p>The automated process starts as soon as your clothes go into the machine. The outcome is gleaming clothes!!</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 col-md-6">
-                        <div class="single-offers">
-                            <img src="assets/img/gallery/offers4.png" alt="" class=" w-100" data-img-slot="offer-pickup">
+                            <img src="assets/img/gallery/offers4.png" alt="Antar jemput laundry Malang" class="w-100" data-img-slot="offer-pickup">
                         </div>
                     </div>
                 </div>

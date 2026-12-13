@@ -334,6 +334,32 @@
       title: "{{brand.nama}} — {{brand.tagline}} Malang",
       description: "{{brand.nama}} melayani cuci kiloan, cuci satuan, setrika, dan antar-jemput di Malang. Bersih, wangi, rapi, dan tepat waktu."
     },
+    hero: {
+      judul: "Laundry bersih, wangi, dan rapi",
+      subjudul: "Layanan cuci kiloan dan satuan dengan antar-jemput gratis area Malang.",
+      cta_teks: "Lihat Layanan",
+      cta_link: "services.html"
+    },
+    pages: {
+      about: {
+        hero_title: "About us"
+      },
+      services: {
+        hero_title: "Our Services"
+      },
+      contact: {
+        hero_title: "Contact us",
+        title: "Get in Touch",
+        message_placeholder: "Enter Message",
+        name_placeholder: "Enter your name",
+        email_placeholder: "Enter email address",
+        subject_placeholder: "Enter Subject",
+        submit_label: "Send",
+        info_location: "Malang, Jawa Timur",
+        info_hours: "Senin - Sabtu 07.00 - 21.00",
+        info_email: "Kirim pertanyaan kapan saja"
+      }
+    },
     sections: {
       process: {
         kicker: "Proses Kami",
@@ -342,6 +368,22 @@
           { judul: "Kami jemput cucian", deskripsi: "Pesan lewat WhatsApp, lalu kurir {{brand.nama}} menjemput cucian Anda di rumah." },
           { judul: "Cuci & setrika", deskripsi: "Dicuci dengan deterjen lembut, dikeringkan, disetrika uap, dan diberi pewangi." },
           { judul: "Antar kembali", deskripsi: "Pakaian bersih, wangi, dan rapi diantar kembali ke rumah Anda sesuai jadwal." }
+        ]
+      },
+      offer: {
+        kicker: "Layanan",
+        title: "Layanan unggulan kami",
+        items: [
+          {
+            nama: "Cloth Laundry",
+            deskripsi: "Cuci kering lipat atau cuci setrika dengan harga per kilogram yang jelas.",
+            link: "services.html"
+          },
+          {
+            nama: "Cloth Ironing",
+            deskripsi: "Pakaian bersih dan rapi dengan setrika uap serta pewangi premium.",
+            link: "services.html"
+          }
         ]
       },
       about: {
@@ -364,6 +406,106 @@
         title: "Butuh laundry hari ini?",
         description: "Pesan antar-jemput lewat WhatsApp. Kami jemput, cuci, setrika, lalu antar kembali.",
         button: "Pesan Sekarang"
+      }
+    },
+    blog: {
+      list: {
+        hero_title: "Blog",
+        articles: [
+          {
+            day: "15",
+            month: "Jan",
+            title: "Google inks pact for new 35-storey office",
+            excerpt: "That dominion stars lights dominion divide years for fourth have don't stars is that he earth it first without heaven in place seed it second morning saying.",
+            category: "Travel, Lifestyle",
+            comments: "03 Comments"
+          },
+          {
+            day: "15",
+            month: "Jan",
+            title: "Google inks pact for new 35-storey office",
+            excerpt: "That dominion stars lights dominion divide years for fourth have don't stars is that he earth it first without heaven in place seed it second morning saying.",
+            category: "Travel, Lifestyle",
+            comments: "03 Comments"
+          },
+          {
+            day: "15",
+            month: "Jan",
+            title: "Google inks pact for new 35-storey office",
+            excerpt: "That dominion stars lights dominion divide years for fourth have don't stars is that he earth it first without heaven in place seed it second morning saying.",
+            category: "Travel, Lifestyle",
+            comments: "03 Comments"
+          },
+          {
+            day: "15",
+            month: "Jan",
+            title: "Google inks pact for new 35-storey office",
+            excerpt: "That dominion stars lights dominion divide years for fourth have don't stars is that he earth it first without heaven in place seed it second morning saying.",
+            category: "Travel, Lifestyle",
+            comments: "03 Comments"
+          },
+          {
+            day: "15",
+            month: "Jan",
+            title: "Google inks pact for new 35-storey office",
+            excerpt: "That dominion stars lights dominion divide years for fourth have don't stars is that he earth it first without heaven in place seed it second morning saying.",
+            category: "Travel, Lifestyle",
+            comments: "03 Comments"
+          }
+        ],
+        sidebar: {
+          search_button: "Search",
+          category_title: "Category",
+          recent_title: "Recent Post",
+          recent_posts: [
+            { title: "From life was you fish...", date: "January 12, 2019" },
+            { title: "The Amazing Hubble", date: "02 Hours ago" },
+            { title: "Astronomy Or Astrology", date: "03 Hours ago" },
+            { title: "Asteroids telescope", date: "01 Hours ago" }
+          ],
+          tag_title: "Tag Clouds",
+          instagram_title: "Instagram Feeds",
+          newsletter_title: "Newsletter",
+          newsletter_button: "Subscribe"
+        }
+      },
+      detail: {
+        hero_title: "Blog Details",
+        title: "Second divided from form fish beast made every of seas all gathered us saying he our",
+        category: "Travel, Lifestyle",
+        comments_count: "03 Comments",
+        excerpt: "MCSE boot camps have its supporters and its detractors. Some people do not understand why you should have to spend money on boot camp when you can get the MCSE study materials yourself at a fraction of the camp price. However, who has the willpower",
+        paragraph1: "MCSE boot camps have its supporters and its detractors. Some people do not understand why you should have to spend money on boot camp when you can get the MCSE study materials yourself at a fraction of the camp price. However, who has the willpower to actually sit through a self-imposed MCSE training. who has the willpower to actually",
+        paragraph2: "MCSE boot camps have its supporters and its detractors. Some people do not understand why you should have to spend money on boot camp when you can get the MCSE study materials yourself at a fraction of the camp price. However, who has the willpower",
+        quote: "MCSE boot camps have its supporters and its detractors. Some people do not understand why you should have to spend money on boot camp when you can get the MCSE study materials yourself at a fraction of the camp price. However, who has the willpower to actually sit through a self-imposed MCSE training.",
+        paragraph3: "MCSE boot camps have its supporters and its detractors. Some people do not understand why you should have to spend money on boot camp when you can get the MCSE study materials yourself at a fraction of the camp price. However, who has the willpower to actually sit through a self-imposed MCSE training. who has the willpower to actually",
+        like_text: "Lily and 4 people like this",
+        prev_label: "Prev Post",
+        prev_title: "Space The Final Frontier",
+        next_label: "Next Post",
+        next_title: "Telescopes 101",
+        author_name: "Harvard milan",
+        author_bio: "Second divided from form fish beast made. Every of seas all gathered use saying you're, he our dominion twon Second divided from",
+        comments_title: "05 Comments",
+        comments: [
+          {
+            text: "Multiply sea night grass fourth day sea lesser rule open subdue female fill which them Blessed, give fill lesser bearing multiply sea night grass fourth day sea lesser",
+            name: "Emilly Blunt",
+            date: "December 4, 2017 at 3:12 pm"
+          },
+          {
+            text: "Multiply sea night grass fourth day sea lesser rule open subdue female fill which them Blessed, give fill lesser bearing multiply sea night grass fourth day sea lesser",
+            name: "Emilly Blunt",
+            date: "December 4, 2017 at 3:12 pm"
+          },
+          {
+            text: "Multiply sea night grass fourth day sea lesser rule open subdue female fill which them Blessed, give fill lesser bearing multiply sea night grass fourth day sea lesser",
+            name: "Emilly Blunt",
+            date: "December 4, 2017 at 3:12 pm"
+          }
+        ],
+        reply_heading: "Leave a Reply",
+        submit_label: "Post Comment"
       }
     },
     layanan: [
@@ -405,6 +547,22 @@
       steps: true
     },
     {
+      id: "offer",
+      label: "Layanan Unggulan (index + services)",
+      hint: "Badge, judul, dan dua kartu layanan yang sama di beranda dan halaman Services.",
+      open: true,
+      fields: [
+        { path: "sections.offer.kicker", label: "Badge seksi" },
+        { path: "sections.offer.title", label: "Judul seksi" },
+        { path: "sections.offer.items.0.nama", label: "Nama kartu 1" },
+        { path: "sections.offer.items.0.deskripsi", label: "Deskripsi kartu 1", type: "textarea" },
+        { path: "sections.offer.items.0.link", label: "Tautan kartu 1" },
+        { path: "sections.offer.items.1.nama", label: "Nama kartu 2" },
+        { path: "sections.offer.items.1.deskripsi", label: "Deskripsi kartu 2", type: "textarea" },
+        { path: "sections.offer.items.1.link", label: "Tautan kartu 2" }
+      ]
+    },
+    {
       id: "about",
       label: "Tentang / Profil Usaha",
       hint: "Judul, dua paragraf profil, CTA, dan deskripsi footer.",
@@ -441,6 +599,62 @@
         { path: "sections.cta.title", label: "Judul ajakan" },
         { path: "sections.cta.description", label: "Deskripsi", type: "textarea" },
         { path: "sections.cta.button", label: "Teks tombol" }
+      ]
+    }
+  ];
+
+  /*
+   * Editor halaman untuk semua menu header. blog.html dan blog_details.html
+   * memakai editor blog lengkap di bawah; kelompok di sini melengkapi banner
+   * halaman dalam, kartu layanan, dan seluruh isi contact.html.
+   */
+  var PAGE_EDITORS = [
+    {
+      id: "page-index",
+      label: "index.html · Beranda",
+      hint: "Judul hero, subjudul, dan tombol utama. Kartu layanan diatur pada bagian Layanan Unggulan di atas.",
+      open: false,
+      fields: [
+        { path: "hero.judul", label: "Judul hero" },
+        { path: "hero.subjudul", label: "Subjudul hero", type: "textarea" },
+        { path: "hero.cta_teks", label: "Teks tombol hero" },
+        { path: "hero.cta_link", label: "Tautan tombol hero" }
+      ]
+    },
+    {
+      id: "page-about",
+      label: "about.html · Tentang Kami",
+      hint: "Judul banner halaman. Isi profil dan tombol diatur pada bagian Tentang / Profil Usaha.",
+      open: false,
+      fields: [
+        { path: "pages.about.hero_title", label: "Judul banner halaman" }
+      ]
+    },
+    {
+      id: "page-services",
+      label: "services.html · Layanan",
+      hint: "Judul banner halaman. Badge, judul seksi, dan kartu layanan diatur pada bagian Layanan Unggulan di atas.",
+      open: false,
+      fields: [
+        { path: "pages.services.hero_title", label: "Judul banner halaman" }
+      ]
+    },
+    {
+      id: "page-contact",
+      label: "contact.html · Kontak",
+      hint: "Banner, judul formulir, placeholder, tombol kirim, dan tiga keterangan info kontak.",
+      open: false,
+      fields: [
+        { path: "pages.contact.hero_title", label: "Judul banner halaman" },
+        { path: "pages.contact.title", label: "Judul seksi kontak" },
+        { path: "pages.contact.name_placeholder", label: "Placeholder nama" },
+        { path: "pages.contact.email_placeholder", label: "Placeholder email" },
+        { path: "pages.contact.subject_placeholder", label: "Placeholder subjek" },
+        { path: "pages.contact.message_placeholder", label: "Placeholder pesan", type: "textarea" },
+        { path: "pages.contact.submit_label", label: "Teks tombol kirim" },
+        { path: "pages.contact.info_location", label: "Keterangan alamat" },
+        { path: "pages.contact.info_hours", label: "Keterangan jam operasional" },
+        { path: "pages.contact.info_email", label: "Keterangan email" }
       ]
     }
   ];
@@ -671,6 +885,12 @@
     if (!isObject(data.seo)) {
       data.seo = clone(DEFAULTS.seo);
     }
+    if (!isObject(data.hero)) {
+      data.hero = clone(DEFAULTS.hero);
+    }
+    if (!isObject(data.pages)) {
+      data.pages = clone(DEFAULTS.pages);
+    }
     if (!isObject(data.sections)) {
       data.sections = clone(DEFAULTS.sections);
     }
@@ -688,7 +908,23 @@
     data.seo.title = textOr(data.seo.title, DEFAULTS.seo.title);
     data.seo.description = textOr(data.seo.description, DEFAULTS.seo.description);
 
-    ["process", "about", "stats", "cta"].forEach(function (sectionId) {
+    data.hero.judul = textOr(data.hero.judul, DEFAULTS.hero.judul);
+    data.hero.subjudul = textOr(data.hero.subjudul, DEFAULTS.hero.subjudul);
+    data.hero.cta_teks = textOr(data.hero.cta_teks, DEFAULTS.hero.cta_teks);
+    data.hero.cta_link = textOr(data.hero.cta_link, DEFAULTS.hero.cta_link);
+
+    ["about", "services", "contact"].forEach(function (pageId) {
+      if (!isObject(data.pages[pageId])) {
+        data.pages[pageId] = clone(DEFAULTS.pages[pageId]);
+      }
+    });
+    data.pages.about.hero_title = textOr(data.pages.about.hero_title, DEFAULTS.pages.about.hero_title);
+    data.pages.services.hero_title = textOr(data.pages.services.hero_title, DEFAULTS.pages.services.hero_title);
+    Object.keys(DEFAULTS.pages.contact).forEach(function (key) {
+      data.pages.contact[key] = textOr(data.pages.contact[key], DEFAULTS.pages.contact[key]);
+    });
+
+    ["process", "offer", "about", "stats", "cta"].forEach(function (sectionId) {
       if (!isObject(data.sections[sectionId])) {
         data.sections[sectionId] = clone(DEFAULTS.sections[sectionId]);
       }
@@ -709,6 +945,19 @@
     if (!process.steps.length) {
       process.steps = clone(DEFAULTS.sections.process.steps);
     }
+
+    var offer = data.sections.offer;
+    offer.kicker = textOr(offer.kicker, DEFAULTS.sections.offer.kicker);
+    offer.title = textOr(offer.title, DEFAULTS.sections.offer.title);
+    var offerItems = Array.isArray(offer.items) ? offer.items : [];
+    offer.items = DEFAULTS.sections.offer.items.map(function (fallback, index) {
+      var item = isObject(offerItems[index]) ? offerItems[index] : {};
+      return {
+        nama: textOr(item.nama, fallback.nama),
+        deskripsi: textOr(item.deskripsi, fallback.deskripsi),
+        link: textOr(item.link, fallback.link)
+      };
+    });
 
     var about = data.sections.about;
     about.title = textOr(about.title, DEFAULTS.sections.about.title);
@@ -737,6 +986,68 @@
     cta.title = textOr(cta.title, DEFAULTS.sections.cta.title);
     cta.description = textOr(cta.description, DEFAULTS.sections.cta.description);
     cta.button = textOr(cta.button, DEFAULTS.sections.cta.button);
+
+    if (!isObject(data.blog)) {
+      data.blog = clone(DEFAULTS.blog);
+    }
+    var blog = data.blog;
+    if (!isObject(blog.list)) {
+      blog.list = clone(DEFAULTS.blog.list);
+    }
+    if (!isObject(blog.detail)) {
+      blog.detail = clone(DEFAULTS.blog.detail);
+    }
+
+    blog.list.hero_title = textOr(blog.list.hero_title, DEFAULTS.blog.list.hero_title);
+    var listArticles = Array.isArray(blog.list.articles) ? blog.list.articles : [];
+    blog.list.articles = DEFAULTS.blog.list.articles.map(function (fallback, index) {
+      var item = isObject(listArticles[index]) ? listArticles[index] : {};
+      return {
+        day: textOr(item.day, fallback.day),
+        month: textOr(item.month, fallback.month),
+        title: textOr(item.title, fallback.title),
+        excerpt: textOr(item.excerpt, fallback.excerpt),
+        category: textOr(item.category, fallback.category),
+        comments: textOr(item.comments, fallback.comments)
+      };
+    });
+
+    if (!isObject(blog.list.sidebar)) {
+      blog.list.sidebar = clone(DEFAULTS.blog.list.sidebar);
+    }
+    var sidebar = blog.list.sidebar;
+    sidebar.search_button = textOr(sidebar.search_button, DEFAULTS.blog.list.sidebar.search_button);
+    sidebar.category_title = textOr(sidebar.category_title, DEFAULTS.blog.list.sidebar.category_title);
+    sidebar.recent_title = textOr(sidebar.recent_title, DEFAULTS.blog.list.sidebar.recent_title);
+    var recentPosts = Array.isArray(sidebar.recent_posts) ? sidebar.recent_posts : [];
+    sidebar.recent_posts = DEFAULTS.blog.list.sidebar.recent_posts.map(function (fallback, index) {
+      var item = isObject(recentPosts[index]) ? recentPosts[index] : {};
+      return {
+        title: textOr(item.title, fallback.title),
+        date: textOr(item.date, fallback.date)
+      };
+    });
+    sidebar.tag_title = textOr(sidebar.tag_title, DEFAULTS.blog.list.sidebar.tag_title);
+    sidebar.instagram_title = textOr(sidebar.instagram_title, DEFAULTS.blog.list.sidebar.instagram_title);
+    sidebar.newsletter_title = textOr(sidebar.newsletter_title, DEFAULTS.blog.list.sidebar.newsletter_title);
+    sidebar.newsletter_button = textOr(sidebar.newsletter_button, DEFAULTS.blog.list.sidebar.newsletter_button);
+
+    var detail = blog.detail;
+    Object.keys(DEFAULTS.blog.detail).forEach(function (key) {
+      if (key === "comments") {
+        return;
+      }
+      detail[key] = textOr(detail[key], DEFAULTS.blog.detail[key]);
+    });
+    var detailComments = Array.isArray(detail.comments) ? detail.comments : [];
+    detail.comments = DEFAULTS.blog.detail.comments.map(function (fallback, index) {
+      var item = isObject(detailComments[index]) ? detailComments[index] : {};
+      return {
+        text: textOr(item.text, fallback.text),
+        name: textOr(item.name, fallback.name),
+        date: textOr(item.date, fallback.date)
+      };
+    });
 
     var services = Array.isArray(data.layanan) ? data.layanan : [];
     data.layanan = services.filter(function (item) {
@@ -794,7 +1105,10 @@
         wa_pesan_pickup: data.kontak.wa_pesan_pickup || ""
       },
       seo: data.seo,
+      hero: data.hero,
+      pages: data.pages,
       sections: data.sections,
+      blog: data.blog,
       proses: data.sections.process.steps,
       statistik: data.sections.stats.items,
       footer: {
@@ -1351,12 +1665,19 @@
       '        <details class="cp-advanced" data-cp-advanced>' +
       '          <summary>' +
       '            <span class="cp-advanced-title"><span class="cp-advanced-badge">Advanced</span><strong>Edit konten seksi</strong></span>' +
-      '            <span class="cp-advanced-sub">Cara Kerja, Tentang, statistik, dan ajakan WhatsApp. Tertutup secara default agar panel tetap ringkas.</span>' +
+      '            <span class="cp-advanced-sub">Cara Kerja, Layanan Unggulan, Tentang, statistik, ajakan WhatsApp, dan seluruh halaman menu header. Tertutup secara default agar panel tetap ringkas.</span>' +
       '          </summary>' +
       '          <div class="cp-advanced-body">' +
       '            <p class="cp-intro">Gunakan token <code>{{brand.nama}}</code> atau <code>{{kontak.alamat}}</code> agar teks ikut berubah otomatis. Jika Anda mengetik teks biasa, isian tersebut dianggap khusus dan tidak akan ditimpa.</p>' +
       '            <div data-cp-sections-editor></div>' +
+      '            <h3 class="cp-section-title">Editor halaman (menu header)</h3>' +
+      '            <p class="cp-intro">Edit langsung isi <b>index.html</b>, <b>about.html</b>, <b>services.html</b>, dan <b>contact.html</b>. <b>blog.html</b> dan <b>blog_details.html</b> punya editor lengkap di bagian Konten halaman blog di bawah.</p>' +
+      '            <div data-cp-pages-editor></div>' +
+      '            <h3 class="cp-section-title">Konten halaman blog</h3>' +
+      '            <p class="cp-intro">Edit teks utama <b>blog.html</b> dan <b>blog_details.html</b> langsung di live preview. Nilai khusus yang Anda ketik disimpan di browser ini dan tidak ditimpa saat nama brand, alamat, atau WhatsApp berubah.</p>' +
+      '            <div data-cp-blog-editor></div>' +
       '            <div class="cp-btn-row">' +
+      '              <button type="button" class="cp-btn cp-btn-ghost cp-btn-danger" data-cp-reset-section="blog">Reset semua konten blog</button>' +
       '              <button type="button" class="cp-btn cp-btn-ghost cp-btn-danger" data-cp-reset-all>Reset semua data</button>' +
       '            </div>' +
       '          </div>' +
@@ -1476,6 +1797,144 @@
         '</div>' +
         '</details>';
     }).join("");
+  }
+
+  function renderPageEditor() {
+    var wrap = qs("[data-cp-pages-editor]");
+    if (!wrap) {
+      return;
+    }
+
+    var openState = {};
+    qsa("[data-cp-page-section]", wrap).forEach(function (section) {
+      openState[section.getAttribute("data-cp-page-section")] = section.open;
+    });
+
+    wrap.innerHTML = PAGE_EDITORS.map(function (page) {
+      var isOpen = openState[page.id];
+      if (isOpen === undefined) {
+        isOpen = !!page.open;
+      }
+      var fields = page.fields.map(function (field) {
+        if (field.type === "textarea") {
+          return textareaFieldHtml(field.label, field.path, getPath(state.data, field.path), "Token otomatis didukung.");
+        }
+        return fieldHtml(field.label, field.path, getPath(state.data, field.path), "");
+      }).join("");
+
+      return '<details class="cp-adv-section" data-cp-page-section="' + page.id + '"' + (isOpen ? " open" : "") + '>' +
+        '<summary>' +
+        '  <span><strong>' + escapeHtml(page.label) + '</strong><small>' + escapeHtml(page.hint) + '</small></span>' +
+        '  <span class="cp-adv-chevron" aria-hidden="true"></span>' +
+        '</summary>' +
+        '<div class="cp-adv-section-body">' +
+        '  <div class="cp-adv-section-tools">' +
+        '    <span class="cp-hint">Reset hanya halaman ini.</span>' +
+        '    <button type="button" class="cp-btn cp-btn-ghost cp-btn-danger" data-cp-reset-section="' + page.id + '">Reset halaman</button>' +
+        '  </div>' +
+        fields +
+        '</div>' +
+        '</details>';
+    }).join("");
+  }
+
+  function renderBlogEditor() {
+    var wrap = qs("[data-cp-blog-editor]");
+    if (!wrap) {
+      return;
+    }
+
+    var openState = {};
+    qsa("[data-cp-blog-group]", wrap).forEach(function (group) {
+      openState[group.getAttribute("data-cp-blog-group")] = group.open;
+    });
+
+    var list = state.data.blog.list;
+    var detail = state.data.blog.detail;
+
+    var articleFields = list.articles.map(function (article, index) {
+      return '<p class="cp-label">Artikel ' + (index + 1) + '</p>' +
+        '<div class="cp-grid-2">' +
+        fieldHtml("Tanggal", "blog.list.articles." + index + ".day", article.day, "") +
+        fieldHtml("Bulan", "blog.list.articles." + index + ".month", article.month, "") +
+        '</div>' +
+        fieldHtml("Judul artikel", "blog.list.articles." + index + ".title", article.title, "") +
+        textareaFieldHtml("Ringkasan artikel", "blog.list.articles." + index + ".excerpt", article.excerpt, "") +
+        '<div class="cp-grid-2">' +
+        fieldHtml("Kategori", "blog.list.articles." + index + ".category", article.category, "") +
+        fieldHtml("Jumlah komentar", "blog.list.articles." + index + ".comments", article.comments, "") +
+        '</div>';
+    }).join("");
+
+    var recentFields = list.sidebar.recent_posts.map(function (post, index) {
+      return fieldHtml("Judul postingan " + (index + 1), "blog.list.sidebar.recent_posts." + index + ".title", post.title, "") +
+        fieldHtml("Tanggal postingan " + (index + 1), "blog.list.sidebar.recent_posts." + index + ".date", post.date, "");
+    }).join("");
+
+    var commentFields = detail.comments.map(function (comment, index) {
+      return '<p class="cp-label">Komentar ' + (index + 1) + '</p>' +
+        textareaFieldHtml("Isi komentar", "blog.detail.comments." + index + ".text", comment.text, "") +
+        '<div class="cp-grid-2">' +
+        fieldHtml("Nama", "blog.detail.comments." + index + ".name", comment.name, "") +
+        fieldHtml("Tanggal", "blog.detail.comments." + index + ".date", comment.date, "") +
+        '</div>';
+    }).join("");
+
+    function groupOpen(id, fallback) {
+      return openState[id] === undefined ? fallback : openState[id];
+    }
+
+    wrap.innerHTML =
+      '<details class="cp-adv-section" data-cp-blog-group="list"' + (groupOpen("list", true) ? " open" : "") + '>' +
+      '<summary><span><strong>blog.html · Daftar artikel</strong><small>Banner, 5 kartu artikel, dan widget sidebar.</small></span><span class="cp-adv-chevron" aria-hidden="true"></span></summary>' +
+      '<div class="cp-adv-section-body">' +
+      '<div class="cp-adv-section-tools"><span class="cp-hint">Reset hanya konten blog.html.</span>' +
+      '<button type="button" class="cp-btn cp-btn-ghost cp-btn-danger" data-cp-reset-section="blog-list">Reset bagian</button></div>' +
+      fieldHtml("Judul banner halaman", "blog.list.hero_title", list.hero_title, "") +
+      articleFields +
+      '<p class="cp-label">Sidebar</p>' +
+      fieldHtml("Judul widget kategori", "blog.list.sidebar.category_title", list.sidebar.category_title, "") +
+      fieldHtml("Judul widget postingan terbaru", "blog.list.sidebar.recent_title", list.sidebar.recent_title, "") +
+      recentFields +
+      fieldHtml("Judul widget tag", "blog.list.sidebar.tag_title", list.sidebar.tag_title, "") +
+      fieldHtml("Judul widget Instagram", "blog.list.sidebar.instagram_title", list.sidebar.instagram_title, "") +
+      fieldHtml("Judul widget newsletter", "blog.list.sidebar.newsletter_title", list.sidebar.newsletter_title, "") +
+      fieldHtml("Label tombol cari", "blog.list.sidebar.search_button", list.sidebar.search_button, "") +
+      fieldHtml("Label tombol newsletter", "blog.list.sidebar.newsletter_button", list.sidebar.newsletter_button, "") +
+      '</div></details>' +
+      '<details class="cp-adv-section" data-cp-blog-group="detail"' + (groupOpen("detail", false) ? " open" : "") + '>' +
+      '<summary><span><strong>blog_details.html · Isi artikel</strong><small>Judul, paragraf, kutipan, penulis, komentar, dan formulir.</small></span><span class="cp-adv-chevron" aria-hidden="true"></span></summary>' +
+      '<div class="cp-adv-section-body">' +
+      '<div class="cp-adv-section-tools"><span class="cp-hint">Reset hanya konten blog_details.html.</span>' +
+      '<button type="button" class="cp-btn cp-btn-ghost cp-btn-danger" data-cp-reset-section="blog-detail">Reset bagian</button></div>' +
+      fieldHtml("Judul banner halaman", "blog.detail.hero_title", detail.hero_title, "") +
+      fieldHtml("Judul artikel", "blog.detail.title", detail.title, "") +
+      '<div class="cp-grid-2">' +
+      fieldHtml("Kategori", "blog.detail.category", detail.category, "") +
+      fieldHtml("Jumlah komentar", "blog.detail.comments_count", detail.comments_count, "") +
+      '</div>' +
+      textareaFieldHtml("Ringkasan pembuka", "blog.detail.excerpt", detail.excerpt, "") +
+      textareaFieldHtml("Paragraf 1", "blog.detail.paragraph1", detail.paragraph1, "") +
+      textareaFieldHtml("Paragraf 2", "blog.detail.paragraph2", detail.paragraph2, "") +
+      textareaFieldHtml("Kutipan", "blog.detail.quote", detail.quote, "") +
+      textareaFieldHtml("Paragraf 3", "blog.detail.paragraph3", detail.paragraph3, "") +
+      fieldHtml("Teks suka", "blog.detail.like_text", detail.like_text, "") +
+      '<div class="cp-grid-2">' +
+      fieldHtml("Label artikel sebelumnya", "blog.detail.prev_label", detail.prev_label, "") +
+      fieldHtml("Judul artikel sebelumnya", "blog.detail.prev_title", detail.prev_title, "") +
+      fieldHtml("Label artikel berikutnya", "blog.detail.next_label", detail.next_label, "") +
+      fieldHtml("Judul artikel berikutnya", "blog.detail.next_title", detail.next_title, "") +
+      '</div>' +
+      '<p class="cp-label">Penulis</p>' +
+      fieldHtml("Nama penulis", "blog.detail.author_name", detail.author_name, "") +
+      textareaFieldHtml("Bio penulis", "blog.detail.author_bio", detail.author_bio, "") +
+      '<p class="cp-label">Komentar</p>' +
+      fieldHtml("Judul komentar", "blog.detail.comments_title", detail.comments_title, "") +
+      commentFields +
+      '<p class="cp-label">Formulir komentar</p>' +
+      fieldHtml("Judul formulir", "blog.detail.reply_heading", detail.reply_heading, "") +
+      fieldHtml("Label tombol kirim", "blog.detail.submit_label", detail.submit_label, "") +
+      '</div></details>';
   }
 
   function renderServicesEditor() {
@@ -1706,7 +2165,18 @@
       brand: payload.brand,
       kontak: payload.kontak,
       seo: payload.seo,
+      hero: payload.hero,
+      pages: payload.pages,
+      halaman: {
+        index: payload.hero,
+        about: payload.pages.about,
+        services: payload.pages.services,
+        blog: payload.blog.list,
+        blog_details: payload.blog.detail,
+        contact: payload.pages.contact
+      },
       sections: payload.sections,
+      blog: payload.blog,
       proses: payload.proses,
       statistik: payload.statistik,
       layanan: payload.layanan,
@@ -1750,6 +2220,17 @@
     config.layanan.forEach(function (item, index) {
       lines.push((index + 1) + ". " + item.nama + " — " + (item.harga || "tarif menyusul"));
     });
+    if (config.sections && config.sections.offer) {
+      lines.push("");
+      lines.push("*" + config.sections.offer.title + ":*");
+      config.sections.offer.items.forEach(function (item, index) {
+        lines.push((index + 1) + ". " + item.nama + " — " + (item.deskripsi || ""));
+      });
+    }
+    if (config.pages && config.pages.contact) {
+      lines.push("");
+      lines.push("*Halaman kontak:* " + config.pages.contact.title + " · " + config.pages.contact.submit_label);
+    }
     lines.push("");
     lines.push("*" + process.title + ":*");
     process.steps.forEach(function (step, index) {
@@ -1760,6 +2241,16 @@
     lines.push(about.paragraph1);
     lines.push(about.paragraph2);
     lines.push("");
+    if (config.blog && config.blog.list && config.blog.list.articles) {
+      lines.push("*Konten blog (" + config.blog.list.articles.length + " artikel):*");
+      lines.push("Judul halaman: " + config.blog.list.hero_title);
+      config.blog.list.articles.forEach(function (item, index) {
+        lines.push((index + 1) + ". " + item.title + " — " + item.category + " · " + item.comments);
+      });
+      lines.push("Artikel detail: " + config.blog.detail.title);
+      lines.push("Penulis: " + config.blog.detail.author_name + " · " + config.blog.detail.comments_title);
+      lines.push("");
+    }
     lines.push("Gambar diganti: " + config.gambar.diganti + " dari " + config.gambar.total_slot + " slot.");
     if (config.tampilan && config.tampilan.total_tersembunyi) {
       lines.push("Disembunyikan: " + config.tampilan.total_tersembunyi + " item (menu " + config.tampilan.menu.length +
@@ -1857,6 +2348,49 @@
       return;
     }
 
+    if (sectionId === "offer") {
+      state.data.sections.offer = clone(DEFAULTS.sections.offer);
+      renderSectionsEditor();
+      saveState();
+      scheduleApply();
+      showToast("Bagian layanan unggulan dikembalikan ke default.");
+      return;
+    }
+
+    if (sectionId === "page-index") {
+      state.data.hero = clone(DEFAULTS.hero);
+      renderPageEditor();
+      saveState();
+      scheduleApply();
+      showToast("Konten index.html dikembalikan ke default.");
+      return;
+    }
+
+    if (sectionId === "page-about" || sectionId === "page-services" || sectionId === "page-contact") {
+      var pageKey = sectionId.replace("page-", "");
+      state.data.pages[pageKey] = clone(DEFAULTS.pages[pageKey]);
+      renderPageEditor();
+      saveState();
+      scheduleApply();
+      showToast("Konten " + pageKey + ".html dikembalikan ke default.");
+      return;
+    }
+
+    if (sectionId === "blog" || sectionId === "blog-list" || sectionId === "blog-detail") {
+      if (sectionId === "blog") {
+        state.data.blog = clone(DEFAULTS.blog);
+      } else if (sectionId === "blog-list") {
+        state.data.blog.list = clone(DEFAULTS.blog.list);
+      } else {
+        state.data.blog.detail = clone(DEFAULTS.blog.detail);
+      }
+      renderBlogEditor();
+      saveState();
+      scheduleApply();
+      showToast(sectionId === "blog" ? "Semua konten blog dikembalikan ke default." : "Konten " + sectionId.replace("blog-", "blog.") + " dikembalikan ke default.");
+      return;
+    }
+
     if (sectionId === "about") {
       state.data.sections.about = clone(DEFAULTS.sections.about);
       state.data.brand.deskripsi = DEFAULTS.brand.deskripsi;
@@ -1895,6 +2429,8 @@
     }
     renderServicesEditor();
     renderSectionsEditor();
+    renderPageEditor();
+    renderBlogEditor();
     renderThemes();
     renderToggleGroups();
     applyImages();
@@ -2234,6 +2770,8 @@
 
     renderServicesEditor();
     renderSectionsEditor();
+    renderPageEditor();
+    renderBlogEditor();
     renderSlotGroups();
     renderThemes();
     renderToggleGroups();
