@@ -200,7 +200,7 @@
    -------------------------------------------------------------------------- */
 .cp-tabs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   flex: 0 0 auto;
   gap: 4px;
   padding: 10px 12px;
@@ -1215,5 +1215,150 @@ body.cp-panel-open {
   .cp-close,
   .cp-toast {
     transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Show / hide controls (menu items + section blocks)
+   `hidden` must win over theme display rules, but only when JS/panel sets it.
+   -------------------------------------------------------------------------- */
+[data-cp-toggle][hidden],
+[data-cp-toggle].cp-toggle-hidden {
+  display: none !important;
+}
+
+.cp-toggle-group {
+  margin-bottom: 14px;
+  padding: 12px;
+  border: 1px solid var(--theme-border, rgba(14, 116, 144, .16));
+  border-radius: 11px;
+  background: var(--theme-surface, #ffffff);
+}
+
+.cp-toggle-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.cp-toggle-group-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cp-toggle-group-title b {
+  color: var(--theme-heading, #083344);
+  font-family: "Raleway", "Muli", sans-serif;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.cp-toggle-group-title small {
+  color: var(--theme-muted, #4f6b73);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.cp-toggle-group-head .cp-btn {
+  flex: 0 0 auto;
+  padding: 7px 10px;
+  font-size: 10px;
+}
+
+.cp-toggle-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cp-toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 8px 9px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--theme-soft, rgba(14, 116, 144, .08));
+  cursor: pointer;
+}
+
+.cp-toggle-row:hover {
+  border-color: var(--theme-border, rgba(14, 116, 144, .16));
+}
+
+.cp-toggle-row.is-hidden {
+  opacity: .68;
+}
+
+.cp-toggle-check {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--theme-primary, #0e7490);
+}
+
+.cp-toggle-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.cp-toggle-text b {
+  overflow: hidden;
+  color: var(--theme-heading, #083344);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+}
+
+.cp-toggle-text small {
+  overflow: hidden;
+  color: var(--theme-muted, #4f6b73);
+  font-size: 9px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cp-toggle-pill {
+  flex: 0 0 auto;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--theme-primary, #0e7490);
+  color: #ffffff;
+  font-family: "Raleway", "Muli", sans-serif;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.cp-toggle-row.is-hidden .cp-toggle-pill {
+  background: var(--theme-muted, #4f6b73);
+}
+
+@media (max-width: 420px) {
+  .cp-toggle-group {
+    padding: 10px;
+  }
+
+  .cp-toggle-text small {
+    display: none;
+  }
+
+  .cp-toggle-pill {
+    padding: 3px 6px;
+    font-size: 8px;
   }
 }

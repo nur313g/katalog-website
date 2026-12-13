@@ -447,12 +447,24 @@
 
   var state = loadState();
   var originals = new WeakMap();
+  var originalHidden = new WeakMap();
   var applyTimer = null;
   var toastTimer = null;
   var lastMapKey = "";
   var lastFocus = null;
   var root = null;
   var els = {};
+
+  /*
+   * Kontrol tampil/sembunyi memakai state.hidden berisi id dari atribut
+   * data-cp-toggle. Tidak ada file HTML yang dihapus: elemen hanya diberi
+   * atribut hidden, sehingga markup asli tetap menjadi fallback saat JS mati.
+   */
+  var TOGGLE_GROUPS = [
+    { id: "nav", label: "Menu navigasi (header)" },
+    { id: "footer", label: "Menu footer" },
+    { id: "section", label: "Blok seksi halaman" }
+  ];
 
   /* ----------------------------------------------------------------------
      Generic helpers
@@ -608,7 +620,7 @@
      Persistence
      ---------------------------------------------------------------------- */
   function createState() {
-    return { data: clone(DEFAULTS), images: {} };
+    return { data: clone(DEFAULTS), images: {}, hidden: {} };
   }
 
   function loadState() {
@@ -628,6 +640,13 @@
         Object.keys(parsed.images).forEach(function (key) {
           if (typeof parsed.images[key] === "string" && parsed.images[key]) {
             fresh.images[key] = parsed.images[key];
+          }
+        });
+      }
+      if (isObject(parsed.hidden)) {
+        Object.keys(parsed.hidden).forEach(function (key) {
+          if (typeof parsed.hidden[key] === "boolean") {
+            fresh.hidden[key] = parsed.hidden[key];
           }
         });
       }
@@ -739,6 +758,7 @@
         updatedAt: new Date().toISOString(),
         data: state.data,
         images: state.images,
+        hidden: state.hidden,
         widgets: WIDGET_SCHEMA
       }));
       return true;
@@ -812,6 +832,7 @@
     applyProcessRepeaters(payload.sections.process.steps);
     updateMapEmbeds();
     refreshAdvancedValues();
+    applyVisibility();
   }
 
   function scheduleApply() {
@@ -824,6 +845,182 @@
       saveState();
       updateExports();
     }, 220);
+  }
+
+  /* ----------------------------------------------------------------------
+     Show / hide menu items and section blocks
+     The state stores booleans: true hides, false explicitly re-shows an
+     element that the client hid manually in the markup. Deleting the key
+     returns to the authored default, so manual edits stay respected.
+     ---------------------------------------------------------------------- */
+  function groupOfId(id) {
+    var key = String(id || "");
+    if (key.indexOf("nav-") === 0) {
+      return "nav";
+    }
+    if (key.indexOf("footer-") === 0) {
+      return "footer";
+    }
+    if (key.indexOf("sec-") === 0) {
+      return "section";
+    }
+    var node = qs('[data-cp-toggle="' + key.replace(/"/g, "") + '"]');
+    return (node && node.getAttribute("data-cp-toggle-group")) || "section";
+  }
+
+  function hasToggleState(id) {
+    return Object.prototype.hasOwnProperty.call(state.hidden, id);
+  }
+
+  function toggleIsHidden(element) {
+    var id = element.getAttribute("data-cp-toggle");
+    if (hasToggleState(id)) {
+      return state.hidden[id] === true;
+    }
+    if (originalHidden.has(element)) {
+      return originalHidden.get(element);
+    }
+    return element.hidden === true || element.hasAttribute("hidden");
+  }
+
+  function applyVisibility() {
+    qsa("[data-cp-toggle]").forEach(function (element) {
+      if (!originalHidden.has(element)) {
+        originalHidden.set(element, element.hidden === true || element.hasAttribute("hidden"));
+      }
+      var id = element.getAttribute("data-cp-toggle");
+      var hidden = toggleIsHidden(element);
+      element.hidden = hidden;
+      element.classList.toggle("cp-toggle-hidden", hidden);
+      if (hidden) {
+        element.setAttribute("aria-hidden", "true");
+      } else {
+        element.removeAttribute("aria-hidden");
+      }
+    });
+    refreshTogglePanel();
+  }
+
+  function toggleTargets() {
+    var seen = {};
+    var result = [];
+    qsa("[data-cp-toggle]").forEach(function (element) {
+      var id = element.getAttribute("data-cp-toggle");
+      if (!id || seen[id]) {
+        return;
+      }
+      seen[id] = true;
+      result.push({
+        id: id,
+        label: element.getAttribute("data-cp-toggle-label") || id,
+        group: element.getAttribute("data-cp-toggle-group") || groupOfId(id)
+      });
+    });
+    return result;
+  }
+
+  function renderToggleGroups() {
+    var wrap = qs("[data-cp-toggle-groups]");
+    if (!wrap) {
+      return;
+    }
+    var targets = toggleTargets();
+    var html = TOGGLE_GROUPS.map(function (group) {
+      var items = targets.filter(function (item) {
+        return item.group === group.id;
+      });
+      if (!items.length) {
+        return "";
+      }
+      var rows = items.map(function (item) {
+        return '<label class="cp-toggle-row" data-cp-toggle-row="' + escapeAttr(item.id) + '">' +
+          '<input type="checkbox" class="cp-toggle-check" data-cp-toggle-input="' + escapeAttr(item.id) + '" checked>' +
+          '<span class="cp-toggle-text"><b>' + escapeHtml(item.label) + '</b><small>id: ' + escapeHtml(item.id) + '</small></span>' +
+          '<span class="cp-toggle-pill" data-cp-toggle-pill aria-hidden="true">Tampil</span>' +
+          '</label>';
+      }).join("");
+      return '<div class="cp-toggle-group" data-cp-toggle-group-card="' + group.id + '">' +
+        '<div class="cp-toggle-group-head">' +
+        '<span class="cp-toggle-group-title"><b>' + escapeHtml(group.label) + '</b><small>' + items.length + ' item di halaman ini</small></span>' +
+        '<button type="button" class="cp-btn cp-btn-ghost" data-cp-reset-toggle-group="' + group.id + '">Reset</button>' +
+        '</div>' +
+        '<div class="cp-toggle-list">' + rows + '</div>' +
+        '</div>';
+    }).join("");
+
+    wrap.innerHTML = html || '<p class="cp-hint">Tidak ada elemen yang bisa diatur di halaman ini.</p>';
+    refreshTogglePanel();
+  }
+
+  function refreshTogglePanel() {
+    qsa("[data-cp-toggle-input]").forEach(function (input) {
+      var id = input.getAttribute("data-cp-toggle-input");
+      var element = qs('[data-cp-toggle="' + String(id).replace(/"/g, "") + '"]');
+      if (!element) {
+        return;
+      }
+      var hidden = toggleIsHidden(element);
+      input.checked = !hidden;
+      var row = input.closest ? input.closest("[data-cp-toggle-row]") : null;
+      if (row) {
+        row.classList.toggle("is-hidden", hidden);
+      }
+      var pill = row ? qs("[data-cp-toggle-pill]", row) : null;
+      if (pill) {
+        pill.textContent = hidden ? "Disembunyikan" : "Tampil";
+      }
+    });
+  }
+
+  function setToggleVisibility(id, visible) {
+    if (!id) {
+      return;
+    }
+    var element = qs('[data-cp-toggle="' + String(id).replace(/"/g, "") + '"]');
+    var manualHidden = !!(element && originalHidden.has(element) && originalHidden.get(element));
+    if (visible && !manualHidden) {
+      delete state.hidden[id];
+    } else {
+      state.hidden[id] = !visible;
+    }
+    saveState();
+    applyVisibility();
+    updateExports();
+  }
+
+  function resetToggleGroup(group) {
+    var changed = false;
+    Object.keys(state.hidden).forEach(function (id) {
+      if (groupOfId(id) === group) {
+        delete state.hidden[id];
+        changed = true;
+      }
+    });
+    if (!changed) {
+      showToast("Tidak ada perubahan tampil/sembunyi pada bagian ini.");
+      return;
+    }
+    saveState();
+    applyVisibility();
+    updateExports();
+    showToast("Tampilan bagian " + group + " dikembalikan ke default.");
+  }
+
+  function hiddenIdsByGroup(group) {
+    return Object.keys(state.hidden).filter(function (id) {
+      return state.hidden[id] === true && groupOfId(id) === group;
+    }).sort();
+  }
+
+  function hiddenCounts() {
+    return {
+      total: Object.keys(state.hidden).filter(function (id) {
+        return state.hidden[id] === true;
+      }).length,
+      nav: hiddenIdsByGroup("nav").length,
+      footer: hiddenIdsByGroup("footer").length,
+      section: hiddenIdsByGroup("section").length
+    };
   }
 
   /* ----------------------------------------------------------------------
@@ -1127,6 +1324,7 @@
       '      <button type="button" class="cp-tab" id="cp-tab-data" role="tab" aria-selected="true" aria-controls="cp-pane-data" data-cp-tab="data">Data Klien</button>' +
       '      <button type="button" class="cp-tab" id="cp-tab-gambar" role="tab" aria-selected="false" aria-controls="cp-pane-gambar" data-cp-tab="gambar">Gambar &amp; Logo</button>' +
       '      <button type="button" class="cp-tab" id="cp-tab-tema" role="tab" aria-selected="false" aria-controls="cp-pane-tema" data-cp-tab="tema">Tema &amp; Ekspor</button>' +
+      '      <button type="button" class="cp-tab" id="cp-tab-tampil" role="tab" aria-selected="false" aria-controls="cp-pane-tampil" data-cp-tab="tampil">Tampil</button>' +
       '    </div>' +
       '    <div class="cp-body">' +
       '      <section class="cp-pane" id="cp-pane-data" role="tabpanel" aria-labelledby="cp-tab-data">' +
@@ -1172,6 +1370,17 @@
       '          <span class="cp-slot-count" data-cp-slot-count>0 slot</span>' +
       '        </div>' +
       '        <div data-cp-slot-groups></div>' +
+      '      </section>' +
+      '      <section class="cp-pane" id="cp-pane-tampil" role="tabpanel" aria-labelledby="cp-tab-tampil" hidden>' +
+      '        <p class="cp-intro">Sembunyikan atau tampilkan item menu navigasi/footer dan blok seksi tanpa menghapus file HTML. Pilihan tersimpan di browser ini, ikut diekspor ke JSON, dan bisa direset per bagian.</p>' +
+      '        <p class="cp-note">Default klien: semua item tampil. Elemen yang memang sudah disembunyikan manual di HTML tidak akan dipaksa muncul kecuali Anda mencentangnya sendiri.</p>' +
+      '        <div data-cp-toggle-groups></div>' +
+      '        <div class="cp-btn-row">' +
+      '          <button type="button" class="cp-btn cp-btn-ghost cp-btn-danger" data-cp-reset-toggle-group="nav">Reset menu</button>' +
+      '          <button type="button" class="cp-btn cp-btn-ghost cp-btn-danger" data-cp-reset-toggle-group="footer">Reset footer</button>' +
+      '          <button type="button" class="cp-btn cp-btn-ghost cp-btn-danger" data-cp-reset-toggle-group="section">Reset seksi</button>' +
+      '        </div>' +
+      '        <p class="cp-hint">Reset semua juga mengembalikan seluruh pengaturan tampil/sembunyi ke default.</p>' +
       '      </section>' +
       '      <section class="cp-pane" id="cp-pane-tema" role="tabpanel" aria-labelledby="cp-tab-tema" hidden>' +
       '        <h3 class="cp-section-title">Pilih tema (theme-01 – theme-10)</h3>' +
@@ -1512,6 +1721,15 @@
         total_slot: SLOTS.length,
         diganti: replaced.length,
         slot: clone(state.images)
+      },
+      tampilan: {
+        disembunyikan: Object.keys(state.hidden).filter(function (id) {
+          return state.hidden[id] === true;
+        }).sort(),
+        menu: hiddenIdsByGroup("nav"),
+        footer: hiddenIdsByGroup("footer"),
+        seksi: hiddenIdsByGroup("section"),
+        total_tersembunyi: hiddenCounts().total
       }
     };
   }
@@ -1543,6 +1761,12 @@
     lines.push(about.paragraph2);
     lines.push("");
     lines.push("Gambar diganti: " + config.gambar.diganti + " dari " + config.gambar.total_slot + " slot.");
+    if (config.tampilan && config.tampilan.total_tersembunyi) {
+      lines.push("Disembunyikan: " + config.tampilan.total_tersembunyi + " item (menu " + config.tampilan.menu.length +
+        " · footer " + config.tampilan.footer.length + " · seksi " + config.tampilan.seksi.length + ").");
+    } else {
+      lines.push("Disembunyikan: tidak ada (semua menu & seksi tampil).");
+    }
     lines.push("");
     lines.push("Ringkasan dibuat dari panel uji coba Digital313.");
     lines.push("WhatsApp Digital313: 085325730777");
@@ -1619,6 +1843,11 @@
      Reset helpers
      ---------------------------------------------------------------------- */
   function resetSection(sectionId) {
+    if (sectionId === "nav" || sectionId === "footer" || sectionId === "section") {
+      resetToggleGroup(sectionId);
+      return;
+    }
+
     if (sectionId === "layanan") {
       state.data.layanan = clone(DEFAULTS.layanan);
       renderServicesEditor();
@@ -1648,7 +1877,7 @@
   }
 
   function resetAll() {
-    var confirmed = window.confirm("Hapus semua data, gambar, konten Advanced, dan tema uji coba?");
+    var confirmed = window.confirm("Hapus semua data, gambar, konten Advanced, tema, dan pengaturan tampil/sembunyi uji coba?");
     if (!confirmed) {
       return;
     }
@@ -1667,6 +1896,7 @@
     renderServicesEditor();
     renderSectionsEditor();
     renderThemes();
+    renderToggleGroups();
     applyImages();
     applyPreview();
     saveState();
@@ -1752,6 +1982,9 @@
     if (name === "gambar") {
       updateSlotCounts();
     }
+    if (name === "tampil") {
+      renderToggleGroups();
+    }
   }
 
   /* ----------------------------------------------------------------------
@@ -1762,7 +1995,7 @@
       ".cp-fab, [data-cp-close], [data-cp-tab], [data-cp-add-service], [data-cp-remove-service], " +
       "[data-cp-slot-apply], [data-cp-slot-reset], [data-cp-theme], [data-cp-copy-json], " +
       "[data-cp-download-json], [data-cp-copy-wa], [data-cp-reset-all], [data-cp-reset-section], " +
-      "[data-cp-add-step], [data-cp-remove-step]"
+      "[data-cp-add-step], [data-cp-remove-step], [data-cp-reset-toggle-group]"
     ) : null;
 
     if (!target) {
@@ -1877,6 +2110,10 @@
       resetSection(target.getAttribute("data-cp-reset-section"));
       return;
     }
+    if (target.hasAttribute("data-cp-reset-toggle-group")) {
+      resetToggleGroup(target.getAttribute("data-cp-reset-toggle-group"));
+      return;
+    }
     if (target.hasAttribute("data-cp-reset-all")) {
       resetAll();
     }
@@ -1913,6 +2150,12 @@
   }
 
   function handleRootChange(event) {
+    var toggleInput = event.target.closest ? event.target.closest("[data-cp-toggle-input]") : null;
+    if (toggleInput) {
+      setToggleVisibility(toggleInput.getAttribute("data-cp-toggle-input"), toggleInput.checked);
+      return;
+    }
+
     var fileInput = event.target.closest ? event.target.closest("[data-cp-slot-file]") : null;
     if (fileInput && fileInput.files && fileInput.files[0]) {
       handleFileInput(fileInput.getAttribute("data-cp-slot-file"), fileInput.files[0]);
@@ -1993,6 +2236,7 @@
     renderSectionsEditor();
     renderSlotGroups();
     renderThemes();
+    renderToggleGroups();
     bindEvents();
 
     applyImages();
@@ -2011,6 +2255,11 @@
     getWidgets: function () {
       return clone(WIDGET_SCHEMA);
     },
+    getHidden: function () {
+      return clone(state.hidden);
+    },
+    setHidden: setToggleVisibility,
+    resetToggleGroup: resetToggleGroup,
     resetSection: resetSection,
     resetAll: resetAll
   };
