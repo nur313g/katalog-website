@@ -546,6 +546,28 @@
       ],
       kredit: "Digital313",
       kredit_url: "https://wa.me/6285325730777"
+    },
+    /*
+     * Mode Advance: blok opsional yang dikelola terpisah dari alur Layout.
+     * Default nonaktif agar tampilan statis Noor Laundry tetap menjadi fallback
+     * saat JS mati atau localStorage kosong.
+     */
+    blok_html: {
+      aktif: false,
+      kicker: "Info",
+      title: "Informasi tambahan",
+      konten: ""
+    },
+    video: {
+      aktif: false,
+      kicker: "Video",
+      title: "Kenali layanan kami",
+      url: "",
+      caption: ""
+    },
+    analytics: {
+      aktif: false,
+      measurement_id: ""
     }
   };
 
@@ -566,6 +588,9 @@
     { id: "map", label: "Peta & alamat", data: "kontak", repeatable: false },
     { id: "kalender", label: "Kalender & jadwal", data: "kalender", repeatable: false },
     { id: "sosmed", label: "Sosial media & kontak cepat", data: "sosmed", repeatable: false },
+    { id: "html", label: "Blok HTML kustom", data: "blok_html", repeatable: false },
+    { id: "video", label: "Blok video", data: "video", repeatable: false },
+    { id: "analytics", label: "Google Analytics", data: "analytics", repeatable: false },
     { id: "footer", label: "Footer & kredit", data: "brand.deskripsi", repeatable: false }
   ];
 
@@ -585,6 +610,8 @@
         { id: "process", toggle: "sec-process", label: "Proses / cara kerja" },
         { id: "offers", toggle: "sec-offers", label: "Layanan unggulan" },
         { id: "kalender", toggle: "sec-kalender", label: "Kalender & jadwal", extra: true },
+        { id: "video", toggle: "sec-video", label: "Blok video", extra: true },
+        { id: "html", toggle: "sec-html", label: "Blok HTML kustom", extra: true },
         { id: "cta", toggle: "sec-cta", label: "Ajakan WhatsApp (CTA)" },
         { id: "testimonials", toggle: "sec-testimonials", label: "Testimoni" },
         { id: "stats", toggle: "sec-stats", label: "Statistik" },
@@ -604,6 +631,8 @@
         { id: "testimonials", toggle: "sec-testimonials", label: "Testimoni" },
         { id: "stats", toggle: "sec-stats", label: "Statistik" },
         { id: "kalender", toggle: "sec-kalender", label: "Kalender & jadwal", extra: true },
+        { id: "video", toggle: "sec-video", label: "Blok video", extra: true },
+        { id: "html", toggle: "sec-html", label: "Blok HTML kustom", extra: true },
         { id: "map", toggle: "sec-map", label: "Peta lokasi" },
         { id: "sosmed", toggle: "sec-sosmed", label: "Sosial media & kontak cepat", extra: true }
       ]
@@ -616,6 +645,8 @@
         { id: "process", toggle: "sec-process", label: "Proses / cara kerja" },
         { id: "offers", toggle: "sec-offers", label: "Layanan unggulan" },
         { id: "kalender", toggle: "sec-kalender", label: "Kalender & jadwal", extra: true },
+        { id: "video", toggle: "sec-video", label: "Blok video", extra: true },
+        { id: "html", toggle: "sec-html", label: "Blok HTML kustom", extra: true },
         { id: "cta", toggle: "sec-cta", label: "Ajakan WhatsApp (CTA)" },
         { id: "testimonials", toggle: "sec-testimonials", label: "Testimoni" },
         { id: "map", toggle: "sec-map", label: "Peta lokasi" },
@@ -629,6 +660,8 @@
         { id: "page-hero", toggle: "sec-page-hero", label: "Banner halaman" },
         { id: "contact", toggle: "sec-contact", label: "Formulir & info kontak" },
         { id: "kalender", toggle: "sec-kalender", label: "Kalender & jadwal", extra: true },
+        { id: "video", toggle: "sec-video", label: "Blok video", extra: true },
+        { id: "html", toggle: "sec-html", label: "Blok HTML kustom", extra: true },
         { id: "sosmed", toggle: "sec-sosmed", label: "Sosial media & kontak cepat", extra: true }
       ]
     },
@@ -807,6 +840,23 @@
   ];
 
   var layoutFromStorage = false;
+  var storedAdvanceKeys = {};
+
+  /* Dideklarasikan sebelum state dimuat karena sanitasi HTML berjalan saat load. */
+  var HTML_ALLOWED_TAGS = {
+    A: true, P: true, DIV: true, SPAN: true, STRONG: true, EM: true, B: true, I: true,
+    U: true, S: true, SMALL: true, MARK: true, H2: true, H3: true, H4: true,
+    UL: true, OL: true, LI: true, BLOCKQUOTE: true, BR: true, HR: true,
+    CODE: true, PRE: true, FIGURE: true, FIGCAPTION: true, IMG: true,
+    DL: true, DT: true, DD: true
+  };
+
+  var HTML_DANGEROUS_TAGS = {
+    SCRIPT: true, STYLE: true, IFRAME: true, OBJECT: true, EMBED: true, FORM: true,
+    INPUT: true, BUTTON: true, SELECT: true, OPTION: true, TEXTAREA: true, LINK: true,
+    META: true, BASE: true, SVG: true, MATH: true, TEMPLATE: true, NOSCRIPT: true,
+    AUDIO: true, VIDEO: true, SOURCE: true, TRACK: true, CANVAS: true, PORTAL: true
+  };
   var state = loadState();
   var imageSourceCache = {};
   var originals = new WeakMap();
@@ -815,6 +865,9 @@
   var toastTimer = null;
   var lastMapKey = "";
   var lastFocus = null;
+  var appliedAnalyticsId = "";
+  var lastVideoPreviewUrl = "";
+  var lastHtmlPreview = "";
   var root = null;
   var els = {};
 
@@ -1005,6 +1058,9 @@
         return fresh;
       }
       var incoming = isObject(parsed.data) ? parsed.data : parsed;
+      ["blok_html", "video", "analytics"].forEach(function (key) {
+        storedAdvanceKeys[key] = isObject(incoming[key]);
+      });
       deepMerge(fresh.data, incoming);
       if (isObject(parsed.images)) {
         Object.keys(parsed.images).forEach(function (key) {
@@ -1077,6 +1133,192 @@
       };
     });
     return result;
+  }
+
+  /* ----------------------------------------------------------------------
+     Mode Advance — sanitasi HTML, video, dan Google Analytics
+     Semua nilai disaring ketat sebelum disimpan, dirender, atau diekspor.
+     ---------------------------------------------------------------------- */
+  function safeUrlScheme(value) {
+    var url = String(value == null ? "" : value).replace(/[\u0000-\u0020]+/g, "").trim();
+    if (!url) {
+      return "";
+    }
+    var scheme = url.match(/^([a-z][a-z0-9+.-]*):/i);
+    if (!scheme) {
+      return "relative";
+    }
+    var name = scheme[1].toLowerCase();
+    if (name === "http" || name === "https" || name === "mailto" || name === "tel") {
+      return name;
+    }
+    return "";
+  }
+
+  function isSafeHtmlHref(value) {
+    var scheme = safeUrlScheme(value);
+    return scheme === "http" || scheme === "https" || scheme === "mailto" ||
+      scheme === "tel" || scheme === "relative";
+  }
+
+  function isSafeHtmlImageSrc(value) {
+    var raw = String(value == null ? "" : value).trim();
+    if (!raw) {
+      return false;
+    }
+    if (/^data:image\/(png|jpe?g|gif|webp|avif);/i.test(raw)) {
+      return !/javascript:/i.test(raw);
+    }
+    var scheme = safeUrlScheme(raw);
+    return scheme === "http" || scheme === "https" || scheme === "relative";
+  }
+
+  function cleanHtmlNode(parent) {
+    Array.prototype.slice.call(parent.childNodes).forEach(function (node) {
+      if (node.nodeType === 3) {
+        return;
+      }
+      if (node.nodeType !== 1) {
+        if (node.parentNode) {
+          node.parentNode.removeChild(node);
+        }
+        return;
+      }
+      var tag = String(node.tagName || "").toUpperCase();
+      if (HTML_DANGEROUS_TAGS[tag]) {
+        if (node.parentNode) {
+          node.parentNode.removeChild(node);
+        }
+        return;
+      }
+      if (!HTML_ALLOWED_TAGS[tag]) {
+        /* Tag tak dikenal dilepas, tetapi teks aman di dalamnya dipertahankan. */
+        cleanHtmlNode(node);
+        while (node.firstChild) {
+          node.parentNode.insertBefore(node.firstChild, node);
+        }
+        node.parentNode.removeChild(node);
+        return;
+      }
+
+      Array.prototype.slice.call(node.attributes).forEach(function (attribute) {
+        var name = String(attribute.name || "").toLowerCase();
+        var value = attribute.value;
+        var keep = false;
+        if (tag === "A" && name === "href") {
+          keep = isSafeHtmlHref(value);
+        } else if (tag === "IMG" && name === "src") {
+          keep = isSafeHtmlImageSrc(value);
+        } else if (tag === "IMG" && (name === "alt" || name === "title")) {
+          keep = true;
+        }
+        if (!keep) {
+          node.removeAttribute(attribute.name);
+        }
+      });
+
+      if (tag === "A") {
+        var href = node.getAttribute("href") || "";
+        if (href) {
+          node.setAttribute("rel", "noopener noreferrer");
+          if (/^https?:/i.test(href)) {
+            node.setAttribute("target", "_blank");
+          }
+        }
+      }
+      if (tag === "IMG" && !node.getAttribute("src")) {
+        node.parentNode.removeChild(node);
+        return;
+      }
+      cleanHtmlNode(node);
+    });
+  }
+
+  function sanitizeBlockHtml(value) {
+    var input = String(value == null ? "" : value);
+    if (!input.trim()) {
+      return "";
+    }
+    var holder = document.createElement("div");
+    holder.innerHTML = input.slice(0, 30000);
+    cleanHtmlNode(holder);
+    /* Lapisan kedua menangkap node hasil unwrap yang mungkin tersisip. */
+    cleanHtmlNode(holder);
+    return holder.innerHTML.slice(0, 20000);
+  }
+
+  function videoEmbedUrl(value) {
+    var raw = String(value == null ? "" : value).trim();
+    if (!raw) {
+      return "";
+    }
+    var parsed;
+    try {
+      parsed = new URL(raw, window.location.href);
+    } catch (error) {
+      return "";
+    }
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      return "";
+    }
+    var host = parsed.hostname.replace(/^www\./i, "").toLowerCase();
+    var videoId = "";
+    if (host === "youtu.be") {
+      videoId = parsed.pathname.split("/").filter(Boolean)[0] || "";
+    } else if (host === "youtube.com" || host === "m.youtube.com" || host === "youtube-nocookie.com") {
+      if (parsed.pathname === "/watch") {
+        videoId = parsed.searchParams.get("v") || "";
+      } else {
+        var pathMatch = parsed.pathname.match(/^\/(?:embed|shorts|live)\/([^/?#]+)/);
+        videoId = pathMatch ? pathMatch[1] : "";
+      }
+    } else if (host === "vimeo.com") {
+      var vimeoMatch = parsed.pathname.match(/^\/(\d{6,12})(?:\/|$)/);
+      videoId = vimeoMatch ? vimeoMatch[1] : "";
+    } else if (host === "player.vimeo.com") {
+      var playerMatch = parsed.pathname.match(/^\/video\/(\d{6,12})(?:\/|$)/);
+      videoId = playerMatch ? playerMatch[1] : "";
+    }
+    if (!/^[A-Za-z0-9_-]{6,32}$/.test(videoId)) {
+      return "";
+    }
+    if (host.indexOf("vimeo") !== -1) {
+      return "https://player.vimeo.com/video/" + videoId;
+    }
+    return "https://www.youtube-nocookie.com/embed/" + videoId + "?rel=0";
+  }
+
+  function isValidGaId(value) {
+    return /^G-[A-Z0-9]{4,20}$/.test(String(value == null ? "" : value).trim().toUpperCase());
+  }
+
+  function sanitizeAdvanceData(data) {
+    if (!isObject(data.blok_html)) {
+      data.blok_html = clone(DEFAULTS.blok_html);
+    }
+    var htmlBlock = data.blok_html;
+    htmlBlock.aktif = htmlBlock.aktif === true;
+    htmlBlock.kicker = String(htmlBlock.kicker == null ? "" : htmlBlock.kicker).slice(0, 80);
+    htmlBlock.title = String(htmlBlock.title == null ? "" : htmlBlock.title).slice(0, 160);
+    htmlBlock.konten = sanitizeBlockHtml(htmlBlock.konten);
+
+    if (!isObject(data.video)) {
+      data.video = clone(DEFAULTS.video);
+    }
+    var video = data.video;
+    video.aktif = video.aktif === true;
+    video.kicker = String(video.kicker == null ? "" : video.kicker).slice(0, 80);
+    video.title = String(video.title == null ? "" : video.title).slice(0, 160);
+    video.url = String(video.url == null ? "" : video.url).trim().slice(0, 500);
+    video.caption = String(video.caption == null ? "" : video.caption).slice(0, 300);
+
+    if (!isObject(data.analytics)) {
+      data.analytics = clone(DEFAULTS.analytics);
+    }
+    var analytics = data.analytics;
+    analytics.aktif = analytics.aktif === true;
+    analytics.measurement_id = String(analytics.measurement_id == null ? "" : analytics.measurement_id)
+      .trim().toUpperCase().slice(0, 40);
   }
 
   function sanitizeLayoutPages(input) {
@@ -1308,11 +1550,19 @@
         deskripsi: String(item.deskripsi || "")
       };
     });
+    sanitizeAdvanceData(data);
     return target;
   }
 
   function saveState() {
     try {
+      if (isObject(state.data.blok_html)) {
+        state.data.blok_html.konten = sanitizeBlockHtml(state.data.blok_html.konten);
+      }
+      if (isObject(state.data.analytics)) {
+        state.data.analytics.measurement_id = String(state.data.analytics.measurement_id || "")
+          .trim().toUpperCase().slice(0, 40);
+      }
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
         version: 2,
         updatedAt: new Date().toISOString(),
@@ -1338,6 +1588,11 @@
     var data = resolveDeep(state.data);
     var waNumber = intlPhone(data.kontak.whatsapp || data.kontak.telepon);
     var brandName = data.brand.nama || DEFAULTS.brand.nama;
+    var htmlBlock = isObject(data.blok_html) ? data.blok_html : DEFAULTS.blok_html;
+    var videoBlock = isObject(data.video) ? data.video : DEFAULTS.video;
+    var analytics = isObject(data.analytics) ? data.analytics : DEFAULTS.analytics;
+    var embedUrl = videoEmbedUrl(videoBlock.url);
+    var gaId = String(analytics.measurement_id || "").trim().toUpperCase();
     return {
       brand: {
         nama: brandName,
@@ -1363,6 +1618,26 @@
       blog: data.blog,
       kalender: data.kalender,
       sosmed: data.sosmed,
+      blok_html: {
+        aktif: htmlBlock.aktif === true,
+        kicker: htmlBlock.kicker || "",
+        title: htmlBlock.title || "",
+        konten: sanitizeBlockHtml(htmlBlock.konten)
+      },
+      video: {
+        aktif: videoBlock.aktif === true,
+        kicker: videoBlock.kicker || "",
+        title: videoBlock.title || "",
+        url: videoBlock.url || "",
+        caption: videoBlock.caption || "",
+        embed_url: embedUrl,
+        valid: !!embedUrl
+      },
+      analytics: {
+        aktif: analytics.aktif === true,
+        measurement_id: gaId,
+        valid: isValidGaId(gaId)
+      },
       proses: data.sections.process.steps,
       statistik: data.sections.stats.items,
       footer: {
@@ -1378,6 +1653,56 @@
         };
       })
     };
+  }
+
+  function applyAnalytics(config) {
+    var safe = isObject(config) ? config : {};
+    var id = safe.aktif === true && isValidGaId(safe.measurement_id)
+      ? String(safe.measurement_id).trim().toUpperCase()
+      : "";
+
+    if (!id) {
+      if (appliedAnalyticsId) {
+        window["ga-disable-" + appliedAnalyticsId] = true;
+        qsa('script[data-cp-ga]').forEach(function (node) {
+          node.parentNode.removeChild(node);
+        });
+        appliedAnalyticsId = "";
+      }
+      return false;
+    }
+
+    if (appliedAnalyticsId === id) {
+      return true;
+    }
+    if (appliedAnalyticsId) {
+      window["ga-disable-" + appliedAnalyticsId] = true;
+    }
+    window["ga-disable-" + id] = false;
+    qsa('script[data-cp-ga]').forEach(function (node) {
+      node.parentNode.removeChild(node);
+    });
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag("js", new Date());
+    window.gtag("config", id, { anonymize_ip: true });
+
+    var existing = qs('script[src*="googletagmanager.com/gtag/js"]');
+    if (!existing) {
+      var script = document.createElement("script");
+      script.async = true;
+      script.setAttribute("data-cp-ga", id);
+      script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+      script.onerror = function () {
+        /* Offline or blocked network: the rest of the preview keeps working. */
+      };
+      document.head.appendChild(script);
+    }
+    appliedAnalyticsId = id;
+    return true;
   }
 
   function applyPreview() {
@@ -1400,9 +1725,11 @@
     applyProcessRepeaters(payload.sections.process.steps);
     ensureExtraBlocks();
     renderExtraBlocks(payload);
+    applyAnalytics(payload.analytics);
     applyLayout();
     updateMapEmbeds();
     refreshAdvancedValues();
+    refreshAdvanceStatus(payload);
     applyVisibility();
   }
 
@@ -1869,8 +2196,23 @@
      ---------------------------------------------------------------------- */
   var EXTRA_BLOCKS = {
     kalender: { label: "Kalender & jadwal", toggle: "sec-kalender" },
-    sosmed: { label: "Sosial media & kontak cepat", toggle: "sec-sosmed" }
+    sosmed: { label: "Sosial media & kontak cepat", toggle: "sec-sosmed" },
+    html: { label: "Blok HTML kustom", toggle: "sec-html" },
+    video: { label: "Blok video", toggle: "sec-video" }
   };
+
+  function extraBlockEnabled(kind) {
+    var data = resolveDeep(state.data);
+    if (kind === "html") {
+      var htmlBlock = isObject(data.blok_html) ? data.blok_html : DEFAULTS.blok_html;
+      return htmlBlock.aktif === true && !!sanitizeBlockHtml(htmlBlock.konten);
+    }
+    if (kind === "video") {
+      var videoBlock = isObject(data.video) ? data.video : DEFAULTS.video;
+      return videoBlock.aktif === true && !!videoEmbedUrl(videoBlock.url);
+    }
+    return true;
+  }
 
   function pageBlockExists(page, kind) {
     var found = false;
@@ -1901,7 +2243,7 @@
     var allowed = pageHasAuthoredBlocks(page);
     Object.keys(EXTRA_BLOCKS).forEach(function (kind) {
       var config = EXTRA_BLOCKS[kind];
-      var wanted = allowed && pageBlockExists(page, kind);
+      var wanted = allowed && pageBlockExists(page, kind) && extraBlockEnabled(kind);
       var existing = qs('[data-cp-extra-block="' + kind + '"]');
       if (!wanted) {
         if (existing && existing.parentNode) {
@@ -2017,6 +2359,40 @@
       '</div>';
   }
 
+  function htmlBlockHtml(data) {
+    var safe = isObject(data) ? data : {};
+    var content = sanitizeBlockHtml(safe.konten);
+    if (!content) {
+      return '<div class="cp-extra-inner"><p class="cp-cal-empty">Blok HTML belum diisi.</p></div>';
+    }
+    return '<div class="cp-extra-inner">' +
+      extraBlockHeadHtml(safe, "Informasi tambahan") +
+      '<div class="cp-html-card"><div class="cp-html-body">' + content + '</div></div>' +
+      '</div>';
+  }
+
+  function videoBlockHtml(data) {
+    var safe = isObject(data) ? data : {};
+    var embedUrl = videoEmbedUrl(safe.url);
+    if (!embedUrl) {
+      return '<div class="cp-extra-inner">' +
+        extraBlockHeadHtml(safe, "Video") +
+        '<p class="cp-cal-empty">Tautan video belum valid. Gunakan tautan YouTube atau Vimeo.</p>' +
+        '</div>';
+    }
+    return '<div class="cp-extra-inner">' +
+      extraBlockHeadHtml(safe, "Video") +
+      '<div class="cp-video-card">' +
+      '<div class="cp-video-frame">' +
+      '<iframe src="' + escapeAttr(embedUrl) + '" title="' + escapeAttr(safe.title || "Video") + '" ' +
+      'loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ' +
+      'allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>' +
+      '</div>' +
+      (safe.caption ? '<p class="cp-video-caption">' + escapeHtml(safe.caption) + '</p>' : "") +
+      '</div>' +
+      '</div>';
+  }
+
   function renderExtraBlocks(payload) {
     var kalender = qs('[data-cp-extra-block="kalender"]');
     if (kalender) {
@@ -2025,6 +2401,14 @@
     var sosmed = qs('[data-cp-extra-block="sosmed"]');
     if (sosmed) {
       sosmed.innerHTML = sosmedBlockHtml(payload.sosmed || DEFAULTS.sosmed, payload);
+    }
+    var htmlBlock = qs('[data-cp-extra-block="html"]');
+    if (htmlBlock) {
+      htmlBlock.innerHTML = htmlBlockHtml(payload.blok_html || DEFAULTS.blok_html);
+    }
+    var video = qs('[data-cp-extra-block="video"]');
+    if (video) {
+      video.innerHTML = videoBlockHtml(payload.video || DEFAULTS.video);
     }
   }
 
@@ -2067,7 +2451,7 @@
   }
 
   function refreshAdvancedValues() {
-    qsa("[data-cp-advanced] [data-cp-field]").forEach(function (field) {
+    qsa("[data-cp-advanced] [data-cp-field], [data-cp-adv] [data-cp-field]").forEach(function (field) {
       if (document.activeElement === field) {
         return;
       }
@@ -2601,6 +2985,139 @@
       '</label>';
   }
 
+  function advanceSwitchHtml(label, path, checked, hint) {
+    return '<label class="cp-adv-switch">' +
+      '<input type="checkbox" data-cp-adv-toggle="' + escapeAttr(path) + '"' + (checked ? " checked" : "") + '>' +
+      '<span class="cp-adv-switch-track" aria-hidden="true"></span>' +
+      '<span class="cp-adv-switch-text"><b>' + escapeHtml(label) + '</b>' +
+      (hint ? '<small>' + escapeHtml(hint) + '</small>' : "") +
+      '</span>' +
+      '</label>';
+  }
+
+  function advanceEditorHtml() {
+    var htmlBlock = isObject(state.data.blok_html) ? state.data.blok_html : DEFAULTS.blok_html;
+    var video = isObject(state.data.video) ? state.data.video : DEFAULTS.video;
+    var analytics = isObject(state.data.analytics) ? state.data.analytics : DEFAULTS.analytics;
+
+    return '' +
+      '<div class="cp-adv-card" data-cp-adv-card="html">' +
+      '  <div class="cp-adv-card-head"><span class="cp-adv-badge">HTML</span><h3>Blok HTML kustom</h3></div>' +
+      advanceSwitchHtml("Tampilkan blok HTML", "blok_html.aktif", htmlBlock.aktif === true, "Hanya muncul di halaman yang memuat blok ini.") +
+      '  <p class="cp-hint">Tag berbahaya seperti <code>&lt;script&gt;</code>, atribut <code>on*</code>, dan tautan <code>javascript:</code> dibuang otomatis. Gunakan teks, daftar, tautan, atau gambar biasa.</p>' +
+      fieldHtml("Label kecil", "blok_html.kicker", htmlBlock.kicker, "") +
+      fieldHtml("Judul blok", "blok_html.title", htmlBlock.title, "") +
+      textareaFieldHtml("Isi HTML", "blok_html.konten", htmlBlock.konten, "Disarankan memakai paragraf, daftar, atau tautan. HTML disaring ketat sebelum tampil dan diekspor.") +
+      '  <div class="cp-adv-status" data-cp-adv-html-status aria-live="polite"></div>' +
+      '  <div class="cp-adv-preview"><div class="cp-html-card"><div class="cp-html-body" data-cp-adv-html-preview></div></div></div>' +
+      '  <div class="cp-btn-row"><button type="button" class="cp-btn cp-btn-ghost cp-btn-danger" data-cp-reset-section="html">Reset blok HTML</button></div>' +
+      '</div>' +
+      '<div class="cp-adv-card" data-cp-adv-card="video">' +
+      '  <div class="cp-adv-card-head"><span class="cp-adv-badge">Video</span><h3>Blok video 16:9</h3></div>' +
+      advanceSwitchHtml("Tampilkan blok video", "video.aktif", video.aktif === true, "Bingkai responsif 16:9, aman di lebar 390px.") +
+      '  <p class="cp-hint">Tempel tautan YouTube atau Vimeo (watch, short, atau embed). URL lain ditolak agar iframe tetap aman.</p>' +
+      fieldHtml("Label kecil", "video.kicker", video.kicker, "") +
+      fieldHtml("Judul blok", "video.title", video.title, "") +
+      fieldHtml("URL / embed video", "video.url", video.url, "Contoh: https://www.youtube.com/watch?v=… atau https://vimeo.com/…") +
+      fieldHtml("Keterangan video", "video.caption", video.caption, "Teks kecil di bawah video, opsional.") +
+      '  <div class="cp-adv-status" data-cp-adv-video-status aria-live="polite"></div>' +
+      '  <div class="cp-adv-preview" data-cp-adv-video-preview></div>' +
+      '  <div class="cp-btn-row"><button type="button" class="cp-btn cp-btn-ghost cp-btn-danger" data-cp-reset-section="video">Reset blok video</button></div>' +
+      '</div>' +
+      '<div class="cp-adv-card" data-cp-adv-card="analytics">' +
+      '  <div class="cp-adv-card-head"><span class="cp-adv-badge">GA4</span><h3>Google Analytics</h3></div>' +
+      advanceSwitchHtml("Aktifkan Google Analytics", "analytics.aktif", analytics.aktif === true, "Script hanya dimuat jika Measurement ID valid.") +
+      '  <p class="cp-hint">Gunakan Measurement ID format <code>G-XXXXXXXXXX</code>. Saat kosong atau tidak valid, tidak ada script analytics yang dimuat dan status akan menampilkan peringatan.</p>' +
+      fieldHtml("Measurement ID", "analytics.measurement_id", analytics.measurement_id, "Huruf otomatis diubah menjadi kapital.") +
+      '  <div class="cp-adv-status" data-cp-adv-ga-status aria-live="polite"></div>' +
+      '  <div class="cp-btn-row"><button type="button" class="cp-btn cp-btn-ghost cp-btn-danger" data-cp-reset-section="analytics">Reset Google Analytics</button></div>' +
+      '</div>';
+  }
+
+  function renderAdvanceEditor() {
+    var holder = qs("[data-cp-adv-editor]");
+    if (!holder) {
+      return;
+    }
+    holder.innerHTML = advanceEditorHtml();
+    refreshAdvanceStatus(buildPayload());
+  }
+
+  function refreshAdvanceStatus(payload) {
+    var htmlBlock = payload && payload.blok_html ? payload.blok_html : DEFAULTS.blok_html;
+    var video = payload && payload.video ? payload.video : DEFAULTS.video;
+    var analytics = payload && payload.analytics ? payload.analytics : DEFAULTS.analytics;
+
+    var htmlStatus = qs("[data-cp-adv-html-status]");
+    if (htmlStatus) {
+      var content = sanitizeBlockHtml(htmlBlock.konten);
+      htmlStatus.className = "cp-adv-status " + (htmlBlock.aktif && content ? "is-ok" : "is-idle");
+      htmlStatus.innerHTML = htmlBlock.aktif
+        ? (content
+          ? '<i class="fas fa-circle-check" aria-hidden="true"></i> Aktif · ' + content.replace(/<[^>]*>/g, "").trim().length + ' karakter teks setelah sanitasi.'
+          : '<i class="fas fa-circle-info" aria-hidden="true"></i> Nonaktif karena isi HTML masih kosong.')
+        : '<i class="fas fa-circle-info" aria-hidden="true"></i> Blok HTML belum diaktifkan.';
+    }
+    var htmlPreview = qs("[data-cp-adv-html-preview]");
+    if (htmlPreview) {
+      var safePreview = sanitizeBlockHtml(htmlBlock.konten);
+      if (safePreview !== lastHtmlPreview) {
+        lastHtmlPreview = safePreview;
+        htmlPreview.innerHTML = safePreview || '<p class="cp-cal-empty">Pratinjau HTML akan muncul di sini.</p>';
+      }
+    }
+
+    var videoStatus = qs("[data-cp-adv-video-status]");
+    if (videoStatus) {
+      var embedUrl = videoEmbedUrl(video.url);
+      if (!video.url) {
+        videoStatus.className = "cp-adv-status is-idle";
+        videoStatus.innerHTML = '<i class="fas fa-circle-info" aria-hidden="true"></i> Belum ada URL video.';
+      } else if (!embedUrl) {
+        videoStatus.className = "cp-adv-status is-error";
+        videoStatus.innerHTML = '<i class="fas fa-triangle-exclamation" aria-hidden="true"></i> URL tidak dikenali. Gunakan tautan YouTube atau Vimeo yang valid.';
+      } else if (!video.aktif) {
+        videoStatus.className = "cp-adv-status is-idle";
+        videoStatus.innerHTML = '<i class="fas fa-circle-info" aria-hidden="true"></i> URL valid, tetapi blok video belum diaktifkan.';
+      } else {
+        videoStatus.className = "cp-adv-status is-ok";
+        videoStatus.innerHTML = '<i class="fas fa-circle-check" aria-hidden="true"></i> URL valid dan blok video aktif.';
+      }
+    }
+    var videoPreview = qs("[data-cp-adv-video-preview]");
+    if (videoPreview) {
+      var previewUrl = videoEmbedUrl(video.url);
+      var previewKey = previewUrl + "|" + (video.aktif ? "1" : "0");
+      if (previewKey !== lastVideoPreviewUrl) {
+        lastVideoPreviewUrl = previewKey;
+        videoPreview.innerHTML = previewUrl && video.aktif
+          ? '<div class="cp-video-card"><div class="cp-video-frame"><iframe src="' + escapeAttr(previewUrl) + '" title="Pratinjau video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div>'
+          : '<p class="cp-cal-empty">' + (previewUrl
+            ? 'URL valid. Aktifkan blok video untuk melihat pratinjau 16:9.'
+            : 'Pratinjau video 16:9 akan muncul di sini.') + '</p>';
+      }
+    }
+
+    var gaStatus = qs("[data-cp-adv-ga-status]");
+    if (gaStatus) {
+      var gaId = String(analytics.measurement_id || "").trim().toUpperCase();
+      if (!gaId) {
+        gaStatus.className = "cp-adv-status is-idle";
+        gaStatus.innerHTML = '<i class="fas fa-circle-info" aria-hidden="true"></i> Measurement ID kosong. Google Analytics tidak dimuat.';
+      } else if (!isValidGaId(gaId)) {
+        gaStatus.className = "cp-adv-status is-error";
+        gaStatus.innerHTML = '<i class="fas fa-triangle-exclamation" aria-hidden="true"></i> Format tidak valid. Contoh yang benar: <b>G-XXXXXXXXXX</b>.';
+      } else if (!analytics.aktif) {
+        gaStatus.className = "cp-adv-status is-idle";
+        gaStatus.innerHTML = '<i class="fas fa-circle-info" aria-hidden="true"></i> ID valid, tetapi analytics belum diaktifkan.';
+      } else {
+        gaStatus.className = "cp-adv-status is-ok";
+        gaStatus.innerHTML = '<i class="fas fa-circle-check" aria-hidden="true"></i> Aktif untuk <b>' + escapeHtml(gaId) + '</b>. Script dimuat dari Google Tag Manager.';
+      }
+    }
+  }
+
+
   function buildPanelHtml() {
     return '' +
       '<div id="cp-root">' +
@@ -2620,6 +3137,7 @@
       '      <button type="button" class="cp-tab" id="cp-tab-tema" role="tab" aria-selected="false" aria-controls="cp-pane-tema" data-cp-tab="tema">Tema &amp; Ekspor</button>' +
       '      <button type="button" class="cp-tab" id="cp-tab-tampil" role="tab" aria-selected="false" aria-controls="cp-pane-tampil" data-cp-tab="tampil">Tampil</button>' +
       '      <button type="button" class="cp-tab" id="cp-tab-layout" role="tab" aria-selected="false" aria-controls="cp-pane-layout" data-cp-tab="layout">Layout</button>' +
+      '      <button type="button" class="cp-tab" id="cp-tab-advance" role="tab" aria-selected="false" aria-controls="cp-pane-advance" data-cp-tab="advance">Advance</button>' +
       '    </div>' +
       '    <div class="cp-body">' +
       '      <section class="cp-pane" id="cp-pane-data" role="tabpanel" aria-labelledby="cp-tab-data">' +
@@ -2706,6 +3224,11 @@
       '        <p class="cp-intro">Atur urutan item yang berulang. Urutan ini ikut tersimpan, diekspor ke JSON, dan tampil di ringkasan WhatsApp.</p>' +
       '        <div data-cp-layout-items></div>' +
       '        <p class="cp-note"><b>Fallback aman:</b> pengurutan hanya berjalan di browser. Jika JavaScript atau localStorage gagal, website tetap tampil dengan urutan HTML asli dan identitas default Noor Laundry.</p>' +
+      '      </section>' +
+      '      <section class="cp-pane" id="cp-pane-advance" role="tabpanel" aria-labelledby="cp-tab-advance" hidden>' +
+      '        <p class="cp-intro"><b>Mode Advance</b> mengelola tiga blok opsional: HTML kustom, video 16:9, dan Google Analytics. Blok ini terpisah dari alur utama tab Layout agar penyusunan halaman tetap sederhana.</p>' +
+      '        <p class="cp-note">Semua blok nonaktif secara default. Setelah diaktifkan, blok HTML dan video dapat diurutkan serta disembunyikan lewat tab <b>Layout</b>. Pengaturan tersimpan di localStorage, ikut diekspor ke JSON, dan masuk ringkasan WhatsApp.</p>' +
+      '        <div data-cp-adv data-cp-adv-editor></div>' +
       '      </section>' +
       '      <section class="cp-pane" id="cp-pane-tema" role="tabpanel" aria-labelledby="cp-tab-tema" hidden>' +
       '        <h3 class="cp-section-title">Pilih tema (theme-01 – theme-10)</h3>' +
@@ -3215,6 +3738,9 @@
       blog: payload.blog,
       kalender: payload.kalender,
       sosmed: payload.sosmed,
+      blok_html: payload.blok_html,
+      video: payload.video,
+      analytics: payload.analytics,
       proses: payload.proses,
       statistik: payload.statistik,
       layanan: payload.layanan,
@@ -3353,6 +3879,25 @@
       });
       lines.push("");
     }
+    if (config.blok_html) {
+      var htmlStatus = config.blok_html.aktif
+        ? (config.blok_html.konten ? "aktif (" + String(config.blok_html.konten).replace(/<[^>]*>/g, "").trim().length + " karakter teks, tersanitasi)" : "aktif tetapi kosong")
+        : "nonaktif";
+      lines.push("Blok HTML kustom: " + htmlStatus);
+    }
+    if (config.video) {
+      var videoStatus = !config.video.url ? "belum diisi" : (config.video.valid ? "valid" : "URL tidak valid");
+      lines.push("Blok video: " + videoStatus + (config.video.url ? " · " + config.video.url : ""));
+      lines.push("Status video: " + (config.video.aktif ? "aktif" : "nonaktif") + " · rasio 16:9");
+    }
+    if (config.analytics) {
+      var gaStatus = !config.analytics.measurement_id
+        ? "belum diisi"
+        : (config.analytics.valid ? "ID valid" : "format tidak valid");
+      lines.push("Google Analytics: " + (config.analytics.measurement_id || "-") + " · " + gaStatus +
+        " · " + (config.analytics.aktif && config.analytics.valid ? "aktif" : "tidak dimuat"));
+    }
+    lines.push("");
     lines.push("Gambar diganti: " + config.gambar.diganti + " dari " + config.gambar.total_slot + " slot.");
     var imageMetaKeys = Object.keys(config.gambar.meta || {});
     var normalizedCount = imageMetaKeys.filter(function (key) {
@@ -3514,6 +4059,18 @@
       return;
     }
 
+    if (sectionId === "html" || sectionId === "video" || sectionId === "analytics") {
+      var advanceKey = sectionId === "html" ? "blok_html" : sectionId;
+      state.data[advanceKey] = clone(DEFAULTS[advanceKey]);
+      lastHtmlPreview = "";
+      lastVideoPreviewUrl = "";
+      renderAdvanceEditor();
+      saveState();
+      scheduleApply();
+      showToast("Blok Advance " + sectionId + " dikembalikan ke default.");
+      return;
+    }
+
     if (sectionId === "about") {
       state.data.sections.about = clone(DEFAULTS.sections.about);
       state.data.brand.deskripsi = DEFAULTS.brand.deskripsi;
@@ -3557,6 +4114,7 @@
     renderThemes();
     renderToggleGroups();
     renderLayoutEditor();
+    renderAdvanceEditor();
     applyImages();
     applyPreview();
     saveState();
@@ -3647,6 +4205,9 @@
     }
     if (name === "layout") {
       renderLayoutEditor();
+    }
+    if (name === "advance") {
+      renderAdvanceEditor();
     }
   }
 
@@ -3838,6 +4399,14 @@
   }
 
   function handleRootChange(event) {
+    var advToggle = event.target.closest ? event.target.closest("[data-cp-adv-toggle]") : null;
+    if (advToggle) {
+      setPath(state.data, advToggle.getAttribute("data-cp-adv-toggle"), advToggle.checked);
+      saveState();
+      scheduleApply();
+      return;
+    }
+
     var layoutPage = event.target.closest ? event.target.closest("[data-cp-layout-page]") : null;
     if (layoutPage) {
       renderLayoutEditor();
@@ -3911,6 +4480,15 @@
               state.data[key] = deepMerge(clone(DEFAULTS[key]), incomingData[key]);
             }
           });
+          /* Advance: data-klien.json mengisi nilai awal, tetapi perubahan
+             pengguna di localStorage tidak ditimpa saat halaman dimuat ulang. */
+          ["blok_html", "video", "analytics"].forEach(function (key) {
+            if (!storedAdvanceKeys[key] && isObject(incomingData[key])) {
+              state.data[key] = deepMerge(clone(DEFAULTS[key]), incomingData[key]);
+            }
+          });
+          sanitizeAdvanceData(state.data);
+          renderAdvanceEditor();
           saveState();
         }
         if (!layoutFromStorage) {
@@ -3967,6 +4545,7 @@
     ensureExtraBlocks();
     renderToggleGroups();
     renderLayoutEditor();
+    renderAdvanceEditor();
     bindEvents();
 
     applyImages();
@@ -3993,6 +4572,13 @@
     },
     getLayoutPages: function () {
       return clone(LAYOUT_PAGES);
+    },
+    getAdvance: function () {
+      return clone({
+        blok_html: state.data.blok_html,
+        video: state.data.video,
+        analytics: state.data.analytics
+      });
     },
     setHidden: setToggleVisibility,
     resetToggleGroup: resetToggleGroup,

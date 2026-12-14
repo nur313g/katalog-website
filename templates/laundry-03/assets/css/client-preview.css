@@ -200,7 +200,7 @@
    -------------------------------------------------------------------------- */
 .cp-tabs {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   flex: 0 0 auto;
   gap: 4px;
   padding: 10px 12px;
@@ -1586,7 +1586,7 @@ body.cp-panel-open {
 @media (max-width: 420px) {
   .cp-tab {
     padding: 8px 2px;
-    font-size: 9px;
+    font-size: 8.5px;
     letter-spacing: 0;
   }
 
@@ -1948,3 +1948,391 @@ a.cp-sos-card:focus {
     align-items: flex-start;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Mode Advance — blok HTML, video 16:9, dan Google Analytics
+   Semua wadah dibatasi max-width dan overflow-wrap agar halaman maupun panel
+   tetap aman di lebar 390px tanpa scroll horizontal.
+   -------------------------------------------------------------------------- */
+.cp-html-card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 820px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: clamp(18px, 4vw, 30px);
+  border: 1px solid var(--theme-border, rgba(14, 116, 144, .16));
+  border-radius: var(--theme-radius, 16px);
+  background: var(--theme-surface, #ffffff);
+  box-shadow: 0 14px 34px rgba(8, 51, 68, .08);
+}
+
+.cp-html-body {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--theme-ink, #12343b);
+  font-size: 15px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.cp-html-body > :first-child {
+  margin-top: 0;
+}
+
+.cp-html-body > :last-child {
+  margin-bottom: 0;
+}
+
+.cp-html-body * {
+  max-width: 100%;
+}
+
+.cp-html-body p,
+.cp-html-body ul,
+.cp-html-body ol,
+.cp-html-body dl,
+.cp-html-body blockquote,
+.cp-html-body figure,
+.cp-html-body pre {
+  margin: 0 0 12px;
+}
+
+.cp-html-body h2,
+.cp-html-body h3,
+.cp-html-body h4 {
+  margin: 0 0 10px;
+  color: var(--theme-heading, #083344);
+  font-family: "Raleway", "Muli", sans-serif;
+  line-height: 1.3;
+}
+
+.cp-html-body h2 {
+  font-size: 23px;
+}
+
+.cp-html-body h3 {
+  font-size: 19px;
+}
+
+.cp-html-body h4 {
+  font-size: 16px;
+}
+
+.cp-html-body ul,
+.cp-html-body ol {
+  padding-left: 22px;
+}
+
+.cp-html-body li + li {
+  margin-top: 4px;
+}
+
+.cp-html-body a {
+  color: var(--theme-primary, #0e7490);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cp-html-body img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.cp-html-body blockquote {
+  padding: 10px 16px;
+  border-left: 3px solid var(--theme-primary, #0e7490);
+  background: var(--theme-soft, rgba(14, 116, 144, .08));
+  color: var(--theme-muted, #4f6b73);
+}
+
+.cp-html-body pre,
+.cp-html-body code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12.5px;
+}
+
+.cp-html-body pre {
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--theme-surface-alt, #e0f7fa);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.cp-html-note {
+  max-width: 820px;
+  margin: 10px auto 0;
+  color: var(--theme-muted, #4f6b73);
+  font-size: 11.5px;
+  line-height: 1.5;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.cp-html-note i {
+  margin-right: 4px;
+  color: var(--theme-primary, #0e7490);
+}
+
+.cp-video-card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 820px;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.cp-video-frame {
+  box-sizing: border-box;
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--theme-radius, 16px);
+  background: #050d16;
+  box-shadow: 0 16px 38px rgba(8, 51, 68, .18);
+}
+
+.cp-video-frame iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  border: 0;
+}
+
+@supports not (aspect-ratio: 16 / 9) {
+  .cp-video-frame {
+    height: 0;
+    padding-bottom: 56.25%;
+  }
+}
+
+.cp-video-caption {
+  margin: 10px 0 0;
+  color: var(--theme-muted, #4f6b73);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* Panel Advance */
+.cp-adv-card {
+  box-sizing: border-box;
+  min-width: 0;
+  margin-bottom: 14px;
+  padding: 14px;
+  border: 1px solid var(--theme-border, rgba(14, 116, 144, .16));
+  border-radius: 12px;
+  background: var(--theme-surface-alt, #e0f7fa);
+}
+
+.cp-adv-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.cp-adv-card-head h3 {
+  margin: 0;
+  color: var(--theme-heading, #083344);
+  font-family: "Raleway", "Muli", sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.cp-adv-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 38px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--theme-soft-strong, rgba(14, 116, 144, .18));
+  color: var(--theme-primary, #0e7490);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .06em;
+}
+
+.cp-adv-switch {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 0 0 10px;
+  padding: 9px 10px;
+  border: 1px solid var(--theme-border, rgba(14, 116, 144, .16));
+  border-radius: 10px;
+  background: var(--theme-surface, #ffffff);
+  cursor: pointer;
+}
+
+.cp-adv-switch input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  border: 0;
+}
+
+.cp-adv-switch-track {
+  position: relative;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 999px;
+  background: var(--theme-border-strong, rgba(79, 107, 115, .35));
+  transition: background .2s ease;
+}
+
+.cp-adv-switch-track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(8, 51, 68, .28);
+  transition: transform .2s ease;
+}
+
+.cp-adv-switch input:checked + .cp-adv-switch-track {
+  background: var(--theme-primary, #0e7490);
+}
+
+.cp-adv-switch input:checked + .cp-adv-switch-track::after {
+  transform: translateX(14px);
+}
+
+.cp-adv-switch input:focus-visible + .cp-adv-switch-track {
+  outline: 2px solid var(--theme-accent, #06b6d4);
+  outline-offset: 2px;
+}
+
+.cp-adv-switch-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.cp-adv-switch-text b {
+  color: var(--theme-heading, #083344);
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.cp-adv-switch-text small {
+  color: var(--theme-muted, #4f6b73);
+  font-size: 9.5px;
+  line-height: 1.4;
+}
+
+.cp-adv-status {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  margin: 8px 0;
+  padding: 8px 10px;
+  border: 1px dashed var(--theme-border, rgba(14, 116, 144, .16));
+  border-radius: 9px;
+  background: var(--theme-surface, #ffffff);
+  color: var(--theme-muted, #4f6b73);
+  font-size: 10.5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.cp-adv-status i {
+  margin-top: 1px;
+  flex: 0 0 auto;
+}
+
+.cp-adv-status.is-ok {
+  border-style: solid;
+  border-color: rgba(4, 120, 87, .35);
+  background: rgba(4, 120, 87, .08);
+  color: #047857;
+}
+
+.cp-adv-status.is-error {
+  border-style: solid;
+  border-color: rgba(190, 18, 60, .32);
+  background: rgba(190, 18, 60, .07);
+  color: #be123c;
+}
+
+.cp-adv-preview {
+  min-width: 0;
+  max-width: 100%;
+  margin-top: 8px;
+}
+
+.cp-adv-preview .cp-html-card {
+  max-width: 100%;
+  padding: 12px;
+  box-shadow: none;
+}
+
+.cp-adv-preview .cp-html-body {
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+
+.cp-adv-preview .cp-html-body h2 {
+  font-size: 16px;
+}
+
+.cp-adv-preview .cp-html-body h3 {
+  font-size: 14px;
+}
+
+.cp-adv-preview .cp-video-frame {
+  border-radius: 9px;
+  box-shadow: none;
+}
+
+@media (max-width: 420px) {
+  .cp-adv-card {
+    padding: 11px;
+  }
+
+  .cp-html-card {
+    padding: 15px;
+  }
+
+  .cp-html-body {
+    font-size: 14px;
+  }
+
+  .cp-html-body h2 {
+    font-size: 20px;
+  }
+
+  .cp-html-body h3 {
+    font-size: 17px;
+  }
+}
+

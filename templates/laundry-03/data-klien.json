@@ -109,7 +109,7 @@
   },
   "layout": {
     "mode": "blogger-widget-ready",
-    "urutan": ["brand", "contact", "hero", "process", "services", "about", "stats", "cta", "map", "kalender", "sosmed", "footer"],
+    "urutan": ["brand", "contact", "hero", "process", "services", "about", "stats", "cta", "map", "kalender", "sosmed", "html", "video", "analytics", "footer"],
     "widgets": [
       { "id": "brand", "label": "Identitas usaha", "data": "brand", "repeatable": false },
       { "id": "contact", "label": "Kontak & WhatsApp", "data": "kontak", "repeatable": false },
@@ -122,13 +122,16 @@
       { "id": "map", "label": "Peta & alamat", "data": "kontak", "repeatable": false },
       { "id": "kalender", "label": "Kalender & jadwal", "data": "kalender", "repeatable": false },
       { "id": "sosmed", "label": "Sosial media & kontak cepat", "data": "sosmed", "repeatable": false },
+      { "id": "html", "label": "Blok HTML kustom", "data": "blok_html", "repeatable": false },
+      { "id": "video", "label": "Blok video", "data": "video", "repeatable": false },
+      { "id": "analytics", "label": "Google Analytics", "data": "analytics", "repeatable": false },
       { "id": "footer", "label": "Footer & kredit", "data": "brand.deskripsi", "repeatable": false }
     ],
     "halaman": {
-      "index": ["hero", "process", "offers", "kalender", "cta", "testimonials", "stats", "about", "sosmed", "map"],
-      "about": ["page-hero", "about", "process", "cta", "testimonials", "stats", "kalender", "map", "sosmed"],
-      "services": ["page-hero", "process", "offers", "kalender", "cta", "testimonials", "map", "sosmed"],
-      "contact": ["page-hero", "contact", "kalender", "sosmed"],
+      "index": ["hero", "process", "offers", "kalender", "video", "html", "cta", "testimonials", "stats", "about", "sosmed", "map"],
+      "about": ["page-hero", "about", "process", "cta", "testimonials", "stats", "kalender", "video", "html", "map", "sosmed"],
+      "services": ["page-hero", "process", "offers", "kalender", "video", "html", "cta", "testimonials", "map", "sosmed"],
+      "contact": ["page-hero", "contact", "kalender", "video", "html", "sosmed"],
       "blog": ["page-hero", "blog"],
       "blog_details": ["page-hero", "article"]
     },
@@ -186,6 +189,23 @@
     ],
     "kredit": "Digital313",
     "kredit_url": "https://wa.me/6285325730777"
+  },
+  "blok_html": {
+    "aktif": false,
+    "kicker": "Info",
+    "title": "Informasi tambahan",
+    "konten": ""
+  },
+  "video": {
+    "aktif": false,
+    "kicker": "Video",
+    "title": "Kenali layanan kami",
+    "url": "",
+    "caption": ""
+  },
+  "analytics": {
+    "aktif": false,
+    "measurement_id": ""
   },
   "testimoni": [
     { "isi": "Hasil cuciannya bersih dan wangi. Penjemputan tepat waktu, jadi tidak perlu keluar rumah.", "nama": "Rina", "peran": "Pelanggan Kebonsari" },
