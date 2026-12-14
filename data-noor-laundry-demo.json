@@ -1,0 +1,224 @@
+{
+  "website": {
+    "namaUsaha": "Noor Laundry",
+    "tagline": "Jasa Cuci & Setrika Profesional",
+    "whatsapp": "085325730777",
+    "whatsappId": "6285325730777",
+    "alamat": "Jl. Kebonsari IV No.18A, Malang",
+    "kredit": "Digital313",
+    "logo": "assets/img/noor-laundry/logo.svg",
+    "tema": [
+      {
+        "id": "tema-1",
+        "nama": "Tema Biru",
+        "warnaUtama": "#0e7490",
+        "warnaTertua": "#155e75",
+        "warnaOnPrimary": "#ffffff"
+      },
+      {
+        "id": "tema-2",
+        "nama": "Tema Hijau",
+        "warnaUtama": "#28a745",
+        "warnaTertua": "#1e7e34",
+        "warnaOnPrimary": "#ffffff"
+      },
+      {
+        "id": "tema-3",
+        "nama": "Tema Ungu",
+        "warnaUtama": "#6f42c1",
+        "warnaTertua": "#5b2c6f",
+        "warnaOnPrimary": "#ffffff"
+      },
+      {
+        "id": "tema-4",
+        "nama": "Tema Oranye",
+        "warnaUtama": "#fd7e14",
+        "warnaTertua": "#e86e0a",
+        "warnaOnPrimary": "#ffffff"
+      },
+      {
+        "id": "tema-5",
+        "nama": "Tema Merah",
+        "warnaUtama": "#dc3545",
+        "warnaTertua": "#c82333",
+        "warnaOnPrimary": "#ffffff"
+      },
+      {
+        "id": "tema-6",
+        "nama": "Tema Ungu Muda",
+        "warnaUtama": "#6c757d",
+        "warnaTertua": "#545b62",
+        "warnaOnPrimary": "#ffffff"
+      },
+      {
+        "id": "tema-7",
+        "nama": "Tema Kuning",
+        "warnaUtama": "#ffc107",
+        "warnaTertua": "#e0a800",
+        "warnaOnPrimary": "#000000"
+      },
+      {
+        "id": "tema-8",
+        "nama": "Tema Pink",
+        "warnaUtama": "#e83e8c",
+        "warnaTertua": "#d63384",
+        "warnaOnPrimary": "#ffffff"
+      },
+      {
+        "id": "tema-9",
+        "nama": "Tema Cyan",
+        "warnaUtama": "#06b6d4",
+        "warnaTertua": "#028e8a",
+        "warnaOnPrimary": "#ffffff"
+      },
+      {
+        "id": "tema-10",
+        "nama": "Tema Neutral",
+        "warnaUtama": "#6c757d",
+        "warnaTertua": "#495057",
+        "warnaOnPrimary": "#ffffff"
+      }
+    ]
+  },
+  "identitas": {
+    "email": "contact@noorlaundry.id",
+    "jamOperasional": "Senin - Sabtu: 08.00 - 18.00",
+    "tutupMinggu": "Minggu Tutup"
+  },
+  "kontak": {
+    "email": "contact@noorlaundry.id",
+    "whatsapp": "6285325730777",
+    "instagram": "@noorlaundry",
+    "facebook": "NoorLaundryMalang"
+  },
+  "alamat": {
+    "jalan": "Jl. Kebonsari IV No.18A",
+    "kota": "Malang",
+    "provinsi": "East Java",
+    "kodePos": "40115",
+    "googleMaps": "https://goo.gl/maps/NoorLaundry"
+  },
+  "modeAdvance": {
+    "aktif": false,
+    "blok_html": {
+      "aktif": false,
+      "kicker": "Info",
+      "title": "Informasi Tambahan",
+      "konten": ""
+    },
+    "video": {
+      "aktif": false,
+      "kicker": "Video",
+      "title": "Kenali Layanan Kami",
+      "url": "",
+      "caption": ""
+    },
+    "analytics": {
+      "aktif": false,
+      "measurement_id": ""
+    }
+  },
+  "kalender": {
+    "aktif": false,
+    "judul": "Jadwal Layanan",
+    "hari": ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"],
+    "format": "08.00 - 18.00",
+    "libur": ["Minggu"]
+  },
+  "sosmed": {
+    "instagram": "@noorlaundry",
+    "facebook": "NoorLaundryMalang",
+    "twitter": "NoorLaundryID",
+    "linkedin": "Noor-Laundry"
+  },
+  "blog": [
+    {
+      "id": "blog-1",
+      "judul": "Cara Memilih Laundry Yang Tepat",
+      "ringkasan": "Tips lengkap memilih layanan laundry yang tepat untuk kebutuhan Anda",
+      "isi": "Konten artikel lengkap tentang cara memilih laundry...\n\nBeberapa faktor penting yang perlu diperhatikan saat memilih layanan laundry adalah: kualitas pelayanan, harga yang transparan, jasa pengiriman, dan ulasan pelanggan. Dengan begitu, Anda dapat menemukan pilihan yang paling sesuai dengan kebutuhan dan budget Anda.",
+      "gambar": "assets/img/noor-laundry/blog/blog-1.jpg",
+      "tanggal": "2024-01-15"
+    },
+    {
+      "id": "blog-2",
+      "judul": "Manfaat Paket Bulan di Laundry Profesional",
+      "ringkasan": "Menghemat waktu dan biaya dengan paket laundry bulanan",
+      "isi": "Konten artikel lengkap tentang manfaat paket laundry bulanan...",
+      "gambar": "assets/img/noor-laundry/blog/blog-2.jpg",
+      "tanggal": "2024-02-20"
+    },
+    {
+      "id": "blog-3",
+      "judul": "Cara Merawat Pakaian Denim Agar Awet",
+      "ringkasan": "Teknik khusus pemerawan dan pengcuciaan bahan denim",
+      "isi": "Konten artikel lengkap tentang perawatan pakaian denim...",
+      "gambar": "assets/img/noor-laundry/blog/blog-3.jpg",
+      "tanggal": "2024-03-10"
+    },
+    {
+      "id": "blog-4",
+      "judul": "Tips Menghilangkan Persaingan Macam di Pakaian",
+      "ringkasan": "Cara praktis merawat berbagai jenis bahan pakaian",
+      "isi": "Konten artikel lengkap tentang tips menghilangkan persaingan macam di pakaian...",
+      "gambar": "assets/img/noor-laundry/blog/blog-4.jpg",
+      "tanggal": "2024-04-05"
+    },
+    {
+      "id": "blog-5",
+      "judul": "Review Pelanggan: Pengalaman Noor Laundry Bulan Ini",
+      "ringkasan": "Ulasan pelanggan terbaru tentang kualitas pelayanan",
+      "isi": "Konten artikel lengkap review pelanggan...",
+      "gambar": "assets/img/noor-laundry/blog/blog-5.jpg",
+      "tanggal": "2024-05-22"
+    },
+    {
+      "id": "blog-6",
+      "judul": "Harga Laundry Terbaru 2024: Paket & Promo",
+      "ringkasan": "Daftar lengkap harga paket laundry terkini",
+      "isi": "Konten artikel lengkap harga laundry terbaru 2024...",
+      "gambar": "assets/img/noor-laundry/blog/blog-6.jpg",
+      "tanggal": "2024-06-10"
+    },
+    {
+      "id": "blog-7",
+      "judul": "Kenali Jenis-jenis Bahan Pakaian dan Cara Pen lookingannya",
+      "ringkasan": "Panduan lengkap tentang jenis bahan dan metode pencucian",
+      "isi": "Konten artikel lengkap tentang jenis-jenis bahan pakaian dan cara perawatanannya...",
+      "gambar": "assets/img/noor-laundry/blog/blog-7.jpg",
+      "tanggal": "2024-07-28"
+    }
+  ],
+  "testimoni": [
+    {
+      "id": "testimoni-1",
+      "nama": "Siti Aisyah",
+      "peran": "Wiraswasta",
+      "text": "Noor Laundry sangat baik, pakaian saya jadi benar-benar bersih dan wangi. Lama pakai dan nyaman terus.",
+      "rating": 5,
+      "tanggal": "2024-01-10"
+    },
+    {
+      "id": "testimoni-2",
+      "nama": "Budi Santoso",
+      "peran": "Karyawan Swasta",
+      "text": "Layanan pengantar jemputnya nyaman, tidak perlu repot membawa pakaian ke tempat. Pelayanan ramah.",
+      "rating": 4,
+      "tanggal": "2024-02-14"
+    },
+    {
+      "id": "testimoni-3",
+      "nama": "Rina Sari",
+      "peran": "Ibu Rumah Tangga",
+      "text": "Paket bulanan sangat menguntungkan. Harganya terjangkau dan kualitas cuciannya luar biasa. Anak-anak saya suka rasa wangi pakaiannya.",
+      "rating": 5,
+      "tanggal": "2024-03-02"
+    }
+  ],
+  "seo": {
+    "title": "Noor Laundry - Jasa Cuci & Setrika Profesional di Malang",
+    "deskripsi": "Noor Laundry menawarkan jasa cuci dan setrika profesional dengan kualitas terbaik di Malang. Hubungi kami di 085325730777",
+    "keywords": "laundry, cuci setrika, laundry malang, jasa cuci pakaian",
+    "author": "Digital313"
+  }
+}
