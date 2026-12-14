@@ -13,6 +13,9 @@
   var STORAGE_KEY = "noor-laundry-client-preview-v1";
   var THEME_KEY = "noor-laundry-theme";
   var MAX_IMAGE_BYTES = 3 * 1024 * 1024;
+  var IMAGE_MAX_SIDE = 1440;
+  var IMAGE_MAX_DATA_URL = 900000;
+  var IMAGE_RATIO_TOLERANCE = 0.08;
   var DEFAULT_THEME = "theme-01";
   var CREDIT_WA = "https://wa.me/6285325730777";
 
@@ -765,6 +768,7 @@
 
   var layoutFromStorage = false;
   var state = loadState();
+  var imageSourceCache = {};
   var originals = new WeakMap();
   var originalHidden = new WeakMap();
   var applyTimer = null;
@@ -943,7 +947,9 @@
       data: clone(DEFAULTS),
       images: {},
       hidden: {},
-      layout: { pages: defaultLayoutPages() }
+      layout: { pages: defaultLayoutPages() },
+      imageMeta: {},
+      imageFocus: {}
     };
   }
 
@@ -974,6 +980,14 @@
           }
         });
       }
+      if (isObject(parsed.imageMeta)) {
+        fresh.imageMeta = sanitizeImageMeta(parsed.imageMeta);
+      }
+      if (isObject(parsed.imageFocus)) {
+        Object.keys(parsed.imageFocus).forEach(function (key) {
+          fresh.imageFocus[key] = normalizeFocus(parsed.imageFocus[key]);
+        });
+      }
       var layoutPages = isObject(parsed.layout) && isObject(parsed.layout.pages)
         ? parsed.layout.pages
         : (isObject(parsed.layout) && isObject(parsed.layout.halaman) ? parsed.layout.halaman : null);
@@ -989,6 +1003,40 @@
 
   function textOr(value, fallback) {
     return typeof value === "string" && value.trim() ? value : fallback;
+  }
+
+  function numberOr(value, fallback) {
+    var number = Number(value);
+    return isFinite(number) && number > 0 ? Math.round(number) : fallback;
+  }
+
+  function normalizeFocus(value) {
+    return value === "top" || value === "bottom" ? value : "center";
+  }
+
+  function sanitizeImageMeta(input) {
+    var result = {};
+    if (!isObject(input)) {
+      return result;
+    }
+    Object.keys(input).forEach(function (key) {
+      var meta = input[key];
+      if (!isObject(meta)) {
+        return;
+      }
+      result[key] = {
+        sourceWidth: numberOr(meta.sourceWidth, 0),
+        sourceHeight: numberOr(meta.sourceHeight, 0),
+        width: numberOr(meta.width, 0),
+        height: numberOr(meta.height, 0),
+        focus: normalizeFocus(meta.focus),
+        warning: typeof meta.warning === "string" ? meta.warning.slice(0, 700) : "",
+        hasWarning: meta.hasWarning === true,
+        normalized: meta.normalized === true,
+        format: typeof meta.format === "string" ? meta.format.slice(0, 40) : ""
+      };
+    });
+    return result;
   }
 
   function sanitizeLayoutPages(input) {
@@ -1220,6 +1268,8 @@
         images: state.images,
         hidden: state.hidden,
         layout: { pages: state.layout.pages },
+        imageMeta: state.imageMeta,
+        imageFocus: state.imageFocus,
         widgets: WIDGET_SCHEMA
       }));
       return true;
@@ -1973,22 +2023,250 @@
     return true;
   }
 
-  function setSlotImage(slotId, url) {
+  function slotById(slotId) {
+    for (var index = 0; index < SLOTS.length; index += 1) {
+      if (SLOTS[index].id === slotId) {
+        return SLOTS[index];
+      }
+    }
+    return null;
+  }
+
+  function parseSlotDimensions(slot) {
+    var match = String(slot && slot.size || "").match(/(\d+)\s*[×x]\s*(\d+)/i);
+    var width = match ? Number(match[1]) : 1200;
+    var height = match ? Number(match[2]) : 800;
+    if (!width || !height) {
+      width = 1200;
+      height = 800;
+    }
+    return { width: width, height: height, ratio: width / height };
+  }
+
+  function greatestCommonDivisor(a, b) {
+    var x = Math.abs(Math.round(a));
+    var y = Math.abs(Math.round(b));
+    while (y) {
+      var temp = y;
+      y = x % y;
+      x = temp;
+    }
+    return x || 1;
+  }
+
+  function ratioLabel(width, height) {
+    var divisor = greatestCommonDivisor(width, height);
+    return Math.round(width / divisor) + ":" + Math.round(height / divisor);
+  }
+
+  function orientationLabel(width, height) {
+    var largest = Math.max(width, height);
+    if (Math.abs(width - height) <= largest * 0.02) {
+      return "persegi";
+    }
+    return width > height ? "mendatar" : "tegak";
+  }
+
+  function focusLabel(value) {
+    if (value === "top") {
+      return "atas";
+    }
+    if (value === "bottom") {
+      return "bawah";
+    }
+    return "tengah";
+  }
+
+  function loadImageElement(dataUrl) {
+    return new Promise(function (resolve, reject) {
+      var image = new Image();
+      image.onload = function () {
+        resolve(image);
+      };
+      image.onerror = function () {
+        reject(new Error("Gambar tidak dapat dibaca."));
+      };
+      image.src = dataUrl;
+    });
+  }
+
+  function computeImageBox(slot, sourceWidth, sourceHeight) {
+    var target = parseSlotDimensions(slot);
+    var width = target.width;
+    var height = target.height;
+    var cap = Math.min(1, IMAGE_MAX_SIDE / Math.max(width, height));
+    width = Math.max(1, Math.round(width * cap));
+    height = Math.max(1, Math.round(height * cap));
+
+    /* Jangan memperbesar gambar kecil melebihi sisi terpanjang aslinya. */
+    var upscaleLimit = Math.min(1, Math.max(sourceWidth, sourceHeight) / Math.max(width, height));
+    if (upscaleLimit < 1) {
+      width = Math.max(1, Math.round(width * upscaleLimit));
+      height = Math.max(1, Math.round(height * upscaleLimit));
+    }
+    return { width: width, height: height, target: target };
+  }
+
+  function buildImageMeta(slot, sourceWidth, sourceHeight, outputWidth, outputHeight, focus, normalized, format) {
+    var target = parseSlotDimensions(slot);
+    var sourceRatio = sourceWidth / sourceHeight;
+    var targetRatio = target.width / target.height;
+    var ratioGap = Math.abs(sourceRatio - targetRatio) / targetRatio;
+    var sourceOrientation = orientationLabel(sourceWidth, sourceHeight);
+    var targetOrientation = orientationLabel(target.width, target.height);
+    var isVector = format === "image/svg+xml";
+    var lowResolution = !isVector && (sourceWidth < target.width * 0.6 || sourceHeight < target.height * 0.6);
+    var reasons = [];
+
+    if (ratioGap > IMAGE_RATIO_TOLERANCE) {
+      reasons.push("rasio asli " + ratioLabel(sourceWidth, sourceHeight) + " berbeda dari saran " + slot.ratio);
+    }
+    if (sourceOrientation !== targetOrientation && ratioGap > 0.02) {
+      reasons.push("orientasi asli " + sourceOrientation + " sedangkan slot menyarankan " + targetOrientation);
+    }
+    if (lowResolution) {
+      reasons.push("resolusi asli " + sourceWidth + "×" + sourceHeight + " px lebih kecil dari saran " + target.width + "×" + target.height + " px");
+    }
+
+    var warning = reasons.length
+      ? "Ukuran gambar belum ideal. Ukuran asli " + sourceWidth + "×" + sourceHeight + " px (rasio " +
+        ratioLabel(sourceWidth, sourceHeight) + ", " + sourceOrientation + "); saran slot " + slot.size +
+        " (rasio " + slot.ratio + ", " + slot.orientation + "). " + reasons.join("; ") + ". "
+      : "";
+    if (format === "image/svg+xml") {
+      warning += "Gambar SVG dipertahankan sebagai vektor dengan dimensi asli " + sourceWidth + "×" + sourceHeight +
+        " px; pastikan rasio dan area amannya sesuai saran slot.";
+    } else {
+      warning += "Gambar otomatis disesuaikan menjadi " + outputWidth + "×" + outputHeight + " px (rasio " +
+        ratioLabel(outputWidth, outputHeight) + ") dengan fokus " + focusLabel(focus) +
+        " agar preview tetap rapi dan hemat memori.";
+    }
+    if (reasons.length) {
+      warning += " Untuk hasil terbaik, gunakan gambar " + slot.size + " (rasio " + slot.ratio + ", " +
+        slot.orientation + ") atau ubah posisi fokus lalu unggah ulang.";
+    }
+
+    return {
+      sourceWidth: sourceWidth,
+      sourceHeight: sourceHeight,
+      width: outputWidth,
+      height: outputHeight,
+      focus: normalizeFocus(focus),
+      warning: warning,
+      hasWarning: reasons.length > 0,
+      normalized: !!normalized,
+      format: format || ""
+    };
+  }
+
+  function encodeCanvas(canvas, preferredType) {
+    var type = preferredType;
+    var quality = type === "image/jpeg" ? 0.86 : 0.9;
+    var dataUrl = canvas.toDataURL(type, quality);
+
+    if (type === "image/webp" && dataUrl.indexOf("data:image/webp") !== 0) {
+      type = "image/png";
+      dataUrl = canvas.toDataURL(type);
+    }
+
+    var attempts = 0;
+    while (dataUrl.length > IMAGE_MAX_DATA_URL && attempts < 3 && (type === "image/jpeg" || type === "image/webp")) {
+      quality = Math.max(0.52, quality - 0.12);
+      attempts += 1;
+      dataUrl = canvas.toDataURL(type, quality);
+    }
+    return { dataUrl: dataUrl, format: type };
+  }
+
+  function normalizeUploadedImage(slot, dataUrl, sourceType, focus) {
+    return loadImageElement(dataUrl).then(function (image) {
+      var sourceWidth = image.naturalWidth || image.width || 0;
+      var sourceHeight = image.naturalHeight || image.height || 0;
+      if (!sourceWidth || !sourceHeight) {
+        throw new Error("Dimensi gambar tidak terbaca.");
+      }
+
+      /* SVG tetap dipertahankan sebagai vektor; tidak dirasterisasi. */
+      if (/^image\/svg\+xml$/i.test(sourceType)) {
+        var svgMeta = buildImageMeta(slot, sourceWidth, sourceHeight, sourceWidth, sourceHeight, focus, false, "image/svg+xml");
+        return { dataUrl: dataUrl, meta: svgMeta };
+      }
+
+      var box = computeImageBox(slot, sourceWidth, sourceHeight);
+      var canvas = document.createElement("canvas");
+      canvas.width = box.width;
+      canvas.height = box.height;
+      var context = canvas.getContext("2d");
+      if (!context) {
+        throw new Error("Canvas tidak tersedia.");
+      }
+
+      var targetRatio = box.width / box.height;
+      var sourceRatio = sourceWidth / sourceHeight;
+      var cropWidth = sourceWidth;
+      var cropHeight = sourceHeight;
+      var sourceX = 0;
+      var sourceY = 0;
+
+      if (sourceRatio > targetRatio) {
+        cropWidth = Math.max(1, Math.round(sourceHeight * targetRatio));
+        cropHeight = sourceHeight;
+        sourceX = Math.round((sourceWidth - cropWidth) / 2);
+      } else {
+        cropWidth = sourceWidth;
+        cropHeight = Math.max(1, Math.round(sourceWidth / targetRatio));
+        if (focus === "top") {
+          sourceY = 0;
+        } else if (focus === "bottom") {
+          sourceY = Math.max(0, sourceHeight - cropHeight);
+        } else {
+          sourceY = Math.round((sourceHeight - cropHeight) / 2);
+        }
+      }
+
+      context.imageSmoothingEnabled = true;
+      context.imageSmoothingQuality = "high";
+      context.drawImage(image, sourceX, sourceY, cropWidth, cropHeight, 0, 0, box.width, box.height);
+
+      var preferredType = /^image\/jpe?g$/i.test(sourceType) ? "image/jpeg" : "image/webp";
+      var encoded = encodeCanvas(canvas, preferredType);
+      var meta = buildImageMeta(slot, sourceWidth, sourceHeight, box.width, box.height, focus, true, encoded.format);
+      return { dataUrl: encoded.dataUrl, meta: meta };
+    });
+  }
+
+  function setSlotImage(slotId, url, meta, options) {
     if (!isSafeImageUrl(url)) {
       showToast("URL gambar tidak diizinkan. Gunakan file gambar atau URL http(s)/path lokal.");
       return;
     }
     state.images[slotId] = String(url).trim();
+    if (meta) {
+      state.imageMeta[slotId] = meta;
+    } else {
+      delete state.imageMeta[slotId];
+    }
     var saved = saveState();
     applySlot(slotId);
     refreshSlotCard(slotId);
     updateSlotCounts();
     updateExports();
-    showToast(saved ? "Gambar slot berhasil diperbarui." : "Gambar tampil, tetapi belum tersimpan permanen.");
+    var message;
+    if (!saved) {
+      message = "Gambar tampil, tetapi belum tersimpan permanen. Gunakan gambar lebih kecil atau URL/path.";
+    } else if (options && options.message) {
+      message = options.message;
+    } else {
+      message = "Gambar slot berhasil diperbarui.";
+    }
+    showToast(message);
   }
 
   function resetSlot(slotId) {
     delete state.images[slotId];
+    delete state.imageMeta[slotId];
+    delete state.imageFocus[slotId];
+    delete imageSourceCache[slotId];
     saveState();
     applySlot(slotId);
     refreshSlotCard(slotId);
@@ -2010,14 +2288,75 @@
       return;
     }
 
+    var slot = slotById(slotId);
+    if (!slot) {
+      showToast("Slot gambar tidak dikenali.");
+      return;
+    }
+    var focus = normalizeFocus(state.imageFocus[slotId] || "center");
+    var sourceType = file.type || "";
     var reader = new FileReader();
     reader.onload = function () {
-      setSlotImage(slotId, String(reader.result || ""));
+      var raw = String(reader.result || "");
+      if (!raw) {
+        showToast("Gagal membaca file gambar. Coba file lain.");
+        return;
+      }
+      imageSourceCache[slotId] = { dataUrl: raw, type: sourceType };
+      showToast("Memproses gambar dan menyesuaikan ukuran slot…");
+      normalizeUploadedImage(slot, raw, sourceType, focus).then(function (result) {
+        state.imageFocus[slotId] = focus;
+        setSlotImage(slotId, result.dataUrl, result.meta, {
+          message: result.meta.hasWarning
+            ? "Gambar dinormalisasi, tetapi ukuran aslinya belum ideal. Lihat catatan pada kartu gambar."
+            : "Gambar dinormalisasi dan disimpan."
+        });
+      }).catch(function () {
+        setSlotImage(slotId, raw, null, {
+          message: "Gambar tampil tanpa normalisasi otomatis. Coba format JPG, PNG, atau WebP lain."
+        });
+      });
     };
     reader.onerror = function () {
       showToast("Gagal membaca file gambar. Coba file lain.");
     };
     reader.readAsDataURL(file);
+  }
+
+  function setSlotFocus(slotId, focus) {
+    var slot = slotById(slotId);
+    if (!slot) {
+      return;
+    }
+    var nextFocus = normalizeFocus(focus);
+    state.imageFocus[slotId] = nextFocus;
+    var source = imageSourceCache[slotId];
+
+    if (!source || !state.images[slotId]) {
+      var existingMeta = state.imageMeta[slotId];
+      if (existingMeta && existingMeta.hasWarning && existingMeta.warning) {
+        existingMeta.focus = nextFocus;
+        existingMeta.warning = existingMeta.warning
+          .replace(/dengan fokus (tengah|atas|bawah)/, "dengan fokus " + focusLabel(nextFocus))
+          .replace(/\s*Preferensi fokus[^.]*\.\s*$/, " ");
+        existingMeta.warning += " Preferensi fokus " + focusLabel(nextFocus) + " tersimpan; unggah ulang gambar asli agar crop baru diterapkan.";
+      }
+      saveState();
+      refreshSlotCard(slotId);
+      updateExports();
+      showToast("Fokus crop disimpan. Unggah gambar agar posisi fokus diterapkan.");
+      return;
+    }
+
+    normalizeUploadedImage(slot, source.dataUrl, source.type, nextFocus).then(function (result) {
+      setSlotImage(slotId, result.dataUrl, result.meta, {
+        message: "Fokus crop diubah ke " + focusLabel(nextFocus) + ". " +
+          (result.meta.hasWarning ? "Ukuran asli masih perlu disesuaikan." : "Gambar berhasil dirapikan.")
+      });
+    }).catch(function () {
+      saveState();
+      showToast("Fokus crop disimpan, tetapi gambar belum bisa diproses ulang.");
+    });
   }
 
   /* ----------------------------------------------------------------------
@@ -2402,13 +2741,27 @@
     wrap.innerHTML = html;
   }
 
+  function slotFocusSelectHtml(slot) {
+    var current = normalizeFocus(state.imageFocus[slot.id] || "center");
+    return '<label class="cp-slot-focus"><span>Fokus crop</span>' +
+      '<select class="cp-input" data-cp-slot-focus="' + escapeAttr(slot.id) + '" aria-label="Posisi fokus crop untuk ' + escapeAttr(slot.label) + '">' +
+      '<option value="center"' + (current === "center" ? " selected" : "") + '>Tengah</option>' +
+      '<option value="top"' + (current === "top" ? " selected" : "") + '>Atas</option>' +
+      '<option value="bottom"' + (current === "bottom" ? " selected" : "") + '>Bawah</option>' +
+      '</select></label>';
+  }
+
   function slotCardHtml(slot) {
     var custom = !!state.images[slot.id];
+    var meta = state.imageMeta[slot.id];
     var thumb = currentImage(slot);
     var urlValue = custom && !/^data:/i.test(thumb) ? thumb : "";
     var status = custom
-      ? "<b>Diganti</b> · tersimpan di browser ini"
+      ? (meta
+        ? "<b>Diganti</b> · " + meta.width + "×" + meta.height + " px" + (meta.hasWarning ? " · perlu perhatian" : " · sesuai slot")
+        : "<b>Diganti</b> · tersimpan di browser ini")
       : "Masih memakai gambar default template";
+    var warning = meta && meta.hasWarning ? meta.warning : "";
 
     return '<details class="cp-slot' + (custom ? " is-custom" : "") + '" data-cp-slot="' + slot.id + '">' +
       '<summary>' +
@@ -2424,6 +2777,8 @@
       '<p class="cp-slot-subject"><b>Rekomendasi:</b> ' + escapeHtml(slot.size) + ', rasio ' + escapeHtml(slot.ratio) + ', ' + escapeHtml(slot.orientation) + '.<br>' +
       '<b>Saran isi:</b> ' + escapeHtml(slot.subject) + '</p>' +
       '<div class="cp-slot-file"><input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" data-cp-slot-file="' + slot.id + '" aria-label="Unggah gambar untuk ' + escapeAttr(slot.label) + '"></div>' +
+      slotFocusSelectHtml(slot) +
+      '<p class="cp-slot-warning" data-cp-slot-warning' + (warning ? "" : " hidden") + '>' + escapeHtml(warning) + '</p>' +
       '<div class="cp-slot-url">' +
       '<input class="cp-input" type="text" data-cp-slot-url="' + slot.id + '" value="' + escapeAttr(urlValue) + '" placeholder="https://… atau assets/img/…" aria-label="URL atau path gambar ' + escapeAttr(slot.label) + '">' +
       '<button type="button" class="cp-btn" data-cp-slot-apply="' + slot.id + '">Pakai</button>' +
@@ -2475,6 +2830,7 @@
     }
 
     var custom = !!state.images[slotId];
+    var meta = state.imageMeta[slotId];
     var thumb = currentImage(slot);
     card.classList.toggle("is-custom", custom);
 
@@ -2490,11 +2846,26 @@
     if (fileInput) {
       fileInput.value = "";
     }
+    var focusSelect = qs("[data-cp-slot-focus]", card);
+    if (focusSelect) {
+      focusSelect.value = normalizeFocus(state.imageFocus[slotId] || "center");
+    }
+    var warningEl = qs("[data-cp-slot-warning]", card);
+    if (warningEl) {
+      var warning = meta && meta.hasWarning ? meta.warning : "";
+      warningEl.textContent = warning;
+      warningEl.hidden = !warning;
+    }
     var statusEl = qs("[data-cp-slot-status]", card);
     if (statusEl) {
-      statusEl.innerHTML = custom
-        ? "<b>Diganti</b> · tersimpan di browser ini"
-        : "Masih memakai gambar default template";
+      if (!custom) {
+        statusEl.textContent = "Masih memakai gambar default template";
+      } else if (meta) {
+        statusEl.innerHTML = "<b>Diganti</b> · " + meta.width + "×" + meta.height + " px" +
+          (meta.hasWarning ? " · perlu perhatian" : " · sesuai slot");
+      } else {
+        statusEl.innerHTML = "<b>Diganti</b> · tersimpan di browser ini";
+      }
     }
   }
 
@@ -2661,7 +3032,9 @@
       gambar: {
         total_slot: SLOTS.length,
         diganti: replaced.length,
-        slot: clone(state.images)
+        slot: clone(state.images),
+        meta: clone(state.imageMeta),
+        fokus: clone(state.imageFocus)
       },
       tampilan: {
         disembunyikan: Object.keys(state.hidden).filter(function (id) {
@@ -2731,6 +3104,27 @@
       lines.push("");
     }
     lines.push("Gambar diganti: " + config.gambar.diganti + " dari " + config.gambar.total_slot + " slot.");
+    var imageMetaKeys = Object.keys(config.gambar.meta || {});
+    var normalizedCount = imageMetaKeys.filter(function (key) {
+      return config.gambar.meta[key].normalized === true;
+    }).length;
+    var warningCount = imageMetaKeys.filter(function (key) {
+      return config.gambar.meta[key].hasWarning === true;
+    }).length;
+    if (normalizedCount) {
+      lines.push("Gambar dinormalisasi otomatis: " + normalizedCount + " slot (crop + resize + kompresi ringan).");
+    }
+    if (warningCount) {
+      lines.push("Catatan ukuran gambar: " + warningCount + " slot belum ideal dan sudah dipotong otomatis agar rapi.");
+    }
+    var focusNotes = Object.keys(config.gambar.fokus || {}).filter(function (key) {
+      return config.gambar.fokus[key] && config.gambar.fokus[key] !== "center";
+    }).map(function (key) {
+      return key + "=" + focusLabel(config.gambar.fokus[key]);
+    });
+    if (focusNotes.length) {
+      lines.push("Fokus crop non-tengah: " + focusNotes.join(", "));
+    }
     if (config.tampilan && config.tampilan.total_tersembunyi) {
       lines.push("Disembunyikan: " + config.tampilan.total_tersembunyi + " item (menu " + config.tampilan.menu.length +
         " · footer " + config.tampilan.footer.length + " · seksi " + config.tampilan.seksi.length + ").");
@@ -3068,6 +3462,7 @@
         showToast("Isi URL atau path gambar terlebih dahulu.");
         return;
       }
+      delete imageSourceCache[applyId];
       setSlotImage(applyId, url);
       return;
     }
@@ -3210,6 +3605,12 @@
     var toggleInput = event.target.closest ? event.target.closest("[data-cp-toggle-input]") : null;
     if (toggleInput) {
       setToggleVisibility(toggleInput.getAttribute("data-cp-toggle-input"), toggleInput.checked);
+      return;
+    }
+
+    var focusSelect = event.target.closest ? event.target.closest("[data-cp-slot-focus]") : null;
+    if (focusSelect) {
+      setSlotFocus(focusSelect.getAttribute("data-cp-slot-focus"), focusSelect.value);
       return;
     }
 
