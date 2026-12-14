@@ -1622,3 +1622,329 @@ body.cp-panel-open {
     grid-template-columns: 20px minmax(0, 1fr) auto;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Blok tambahan jalur utama: Kalender & Sosmed
+   Ringan, tanpa script kalender eksternal, dan memakai variabel tema.
+   -------------------------------------------------------------------------- */
+.cp-extra {
+  position: relative;
+  padding: clamp(40px, 7vw, 76px) 16px;
+  background: var(--theme-bg, #f0fdff);
+  color: var(--theme-ink, #12343b);
+  overflow: hidden;
+}
+
+.cp-extra-inner {
+  width: 100%;
+  max-width: 1080px;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.cp-extra-head {
+  max-width: 720px;
+  margin: 0 auto 26px;
+  text-align: center;
+}
+
+.cp-extra-kicker {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: var(--theme-kicker-radius, 999px);
+  background: var(--theme-soft, rgba(14, 116, 144, .10));
+  color: var(--theme-primary, #0e7490);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.cp-extra-title {
+  margin: 12px 0 8px;
+  color: var(--theme-heading, #083344);
+  font-size: clamp(22px, 3.4vw, 34px);
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.cp-extra-sub {
+  margin: 0;
+  color: var(--theme-muted, #4f6b73);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.cp-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cp-cal-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--theme-card-border, rgba(14, 116, 144, .14));
+  border-radius: var(--theme-card-radius, 18px);
+  background: var(--theme-card-bg, #ffffff);
+  box-shadow: var(--theme-card-shadow, none);
+}
+
+.cp-cal-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  color: var(--theme-heading, #083344);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.cp-cal-card-title i {
+  color: var(--theme-primary, #0e7490);
+}
+
+.cp-cal-hours {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cp-cal-hours li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--theme-border, rgba(14, 116, 144, .16));
+  font-size: 13px;
+}
+
+.cp-cal-hours li:last-child {
+  border-bottom: 0;
+}
+
+.cp-cal-day {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--theme-ink, #12343b);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.cp-cal-time {
+  color: var(--theme-muted, #4f6b73);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cp-cal-flag {
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--theme-soft, rgba(14, 116, 144, .10));
+  color: var(--theme-primary, #0e7490);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.cp-cal-hours li.is-closed .cp-cal-flag {
+  background: rgba(180, 83, 9, .12);
+  color: #b45309;
+}
+
+.cp-cal-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+}
+
+.cp-cal-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--theme-border, rgba(14, 116, 144, .16));
+  border-radius: 10px;
+  background: var(--theme-surface-alt, #e0f7fa);
+}
+
+.cp-cal-slot b {
+  color: var(--theme-heading, #083344);
+  font-size: 12px;
+}
+
+.cp-cal-slot small {
+  color: var(--theme-muted, #4f6b73);
+  font-size: 12px;
+}
+
+.cp-cal-hint {
+  margin: 10px 0 0;
+  color: var(--theme-muted, #4f6b73);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.cp-cal-empty {
+  margin: 0;
+  color: var(--theme-muted, #4f6b73);
+  font-size: 12px;
+}
+
+.cp-cal-notes {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.cp-cal-note,
+.cp-cal-promo {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.cp-cal-note {
+  background: var(--theme-soft, rgba(14, 116, 144, .10));
+  color: var(--theme-ink, #12343b);
+}
+
+.cp-cal-promo {
+  background: rgba(180, 83, 9, .10);
+  color: #713f12;
+}
+
+.cp-cal-note i,
+.cp-cal-promo i {
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.cp-sos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.cp-sos-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--theme-card-border, rgba(14, 116, 144, .14));
+  border-radius: var(--theme-card-radius, 18px);
+  background: var(--theme-card-bg, #ffffff);
+  box-shadow: var(--theme-card-shadow, none);
+  color: inherit;
+  text-decoration: none;
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+a.cp-sos-card:hover,
+a.cp-sos-card:focus {
+  border-color: var(--theme-primary, #0e7490);
+  color: inherit;
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+.cp-sos-icon {
+  display: inline-flex;
+  flex: 0 0 40px;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--theme-soft-strong, rgba(14, 116, 144, .18));
+  color: var(--theme-primary, #0e7490);
+  font-size: 17px;
+}
+
+.cp-sos-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cp-sos-text b {
+  color: var(--theme-heading, #083344);
+  font-size: 13px;
+}
+
+.cp-sos-text small {
+  overflow: hidden;
+  color: var(--theme-muted, #4f6b73);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cp-sos-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 18px;
+  margin-top: 16px;
+}
+
+.cp-sos-address,
+.cp-sos-credit {
+  margin: 0;
+  color: var(--theme-muted, #4f6b73);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.cp-sos-address i {
+  margin-right: 4px;
+  color: var(--theme-primary, #0e7490);
+}
+
+.cp-sos-credit a {
+  color: var(--theme-primary, #0e7490);
+  font-weight: 700;
+}
+
+@media (max-width: 767px) {
+  .cp-cal-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .cp-extra {
+    padding: 34px 14px;
+  }
+
+  .cp-extra-sub {
+    font-size: 13px;
+  }
+
+  .cp-cal-card {
+    padding: 16px;
+  }
+
+  .cp-sos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cp-sos-foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

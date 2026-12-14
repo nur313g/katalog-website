@@ -516,7 +516,37 @@
       { nama: "Cuci Satuan", harga: "Mulai Rp15.000", deskripsi: "Bed cover, selimut, sprei, jaket, dan pakaian khusus." },
       { nama: "Setrika Saja", harga: "Mulai Rp5.000/kg", deskripsi: "Pakaian rapi dengan setrika uap dan pewangi premium." },
       { nama: "Antar Jemput", harga: "Gratis*", deskripsi: "Gratis antar-jemput untuk area Malang dengan minimal order." }
-    ]
+    ],
+    kalender: {
+      kicker: "Jadwal & Antar-Jemput",
+      title: "Jadwal operasional {{brand.nama}}",
+      subtitle: "Cuci, setrika, dan antar-jemput berjalan setiap hari. Pilih slot yang paling nyaman untuk Anda.",
+      jam: [
+        { hari: "Senin – Jumat", waktu: "07.00 – 21.00", buka: true },
+        { hari: "Sabtu", waktu: "07.00 – 20.00", buka: true },
+        { hari: "Minggu & hari libur", waktu: "08.00 – 17.00", buka: true }
+      ],
+      slot: [
+        { label: "Pagi", waktu: "08.00 – 10.00" },
+        { label: "Siang", waktu: "12.00 – 14.00" },
+        { label: "Sore", waktu: "16.00 – 18.00" }
+      ],
+      catatan: "Libur nasional tetap melayani antar-jemput terbatas. Konfirmasi jadwal lewat WhatsApp agar kurir tidak menunggu.",
+      promo: "Antar-jemput gratis untuk area Malang dengan minimal order 3 kg."
+    },
+    sosmed: {
+      kicker: "Terhubung",
+      title: "Media sosial & kontak cepat",
+      subtitle: "Ikuti kabar terbaru {{brand.nama}} atau hubungi kami langsung untuk jadwal antar-jemput.",
+      links: [
+        { label: "WhatsApp", value: "0853-2573-0777", url: "https://wa.me/6285325730777", icon: "fab fa-whatsapp" },
+        { label: "Instagram", value: "@noorlaundry.id", url: "https://www.instagram.com/noorlaundry.id", icon: "fab fa-instagram" },
+        { label: "Email", value: "halo@noorlaundry.id", url: "mailto:halo@noorlaundry.id", icon: "fas fa-envelope" },
+        { label: "Alamat", value: "Jl. Kebonsari IV No.18A, Malang", url: "https://www.google.com/maps/search/?api=1&query=Jl.+Kebonsari+IV+No.18A,+Malang", icon: "fas fa-map-marker-alt" }
+      ],
+      kredit: "Digital313",
+      kredit_url: "https://wa.me/6285325730777"
+    }
   };
 
   /*
@@ -534,6 +564,8 @@
     { id: "stats", label: "Statistik", data: "sections.stats", repeatable: true },
     { id: "cta", label: "Ajakan WhatsApp", data: "sections.cta", repeatable: false },
     { id: "map", label: "Peta & alamat", data: "kontak", repeatable: false },
+    { id: "kalender", label: "Kalender & jadwal", data: "kalender", repeatable: false },
+    { id: "sosmed", label: "Sosial media & kontak cepat", data: "sosmed", repeatable: false },
     { id: "footer", label: "Footer & kredit", data: "brand.deskripsi", repeatable: false }
   ];
 
@@ -552,10 +584,12 @@
         { id: "hero", toggle: "sec-hero", label: "Hero beranda" },
         { id: "process", toggle: "sec-process", label: "Proses / cara kerja" },
         { id: "offers", toggle: "sec-offers", label: "Layanan unggulan" },
+        { id: "kalender", toggle: "sec-kalender", label: "Kalender & jadwal", extra: true },
         { id: "cta", toggle: "sec-cta", label: "Ajakan WhatsApp (CTA)" },
         { id: "testimonials", toggle: "sec-testimonials", label: "Testimoni" },
         { id: "stats", toggle: "sec-stats", label: "Statistik" },
         { id: "about", toggle: "sec-about", label: "Tentang kami" },
+        { id: "sosmed", toggle: "sec-sosmed", label: "Sosial media & kontak cepat", extra: true },
         { id: "map", toggle: "sec-map", label: "Peta lokasi" }
       ]
     },
@@ -569,7 +603,9 @@
         { id: "cta", toggle: "sec-cta", label: "Ajakan WhatsApp (CTA)" },
         { id: "testimonials", toggle: "sec-testimonials", label: "Testimoni" },
         { id: "stats", toggle: "sec-stats", label: "Statistik" },
-        { id: "map", toggle: "sec-map", label: "Peta lokasi" }
+        { id: "kalender", toggle: "sec-kalender", label: "Kalender & jadwal", extra: true },
+        { id: "map", toggle: "sec-map", label: "Peta lokasi" },
+        { id: "sosmed", toggle: "sec-sosmed", label: "Sosial media & kontak cepat", extra: true }
       ]
     },
     {
@@ -579,9 +615,11 @@
         { id: "page-hero", toggle: "sec-page-hero", label: "Banner halaman" },
         { id: "process", toggle: "sec-process", label: "Proses / cara kerja" },
         { id: "offers", toggle: "sec-offers", label: "Layanan unggulan" },
+        { id: "kalender", toggle: "sec-kalender", label: "Kalender & jadwal", extra: true },
         { id: "cta", toggle: "sec-cta", label: "Ajakan WhatsApp (CTA)" },
         { id: "testimonials", toggle: "sec-testimonials", label: "Testimoni" },
-        { id: "map", toggle: "sec-map", label: "Peta lokasi" }
+        { id: "map", toggle: "sec-map", label: "Peta lokasi" },
+        { id: "sosmed", toggle: "sec-sosmed", label: "Sosial media & kontak cepat", extra: true }
       ]
     },
     {
@@ -589,7 +627,9 @@
       label: "contact.html · Kontak",
       blocks: [
         { id: "page-hero", toggle: "sec-page-hero", label: "Banner halaman" },
-        { id: "contact", toggle: "sec-contact", label: "Formulir & info kontak" }
+        { id: "contact", toggle: "sec-contact", label: "Formulir & info kontak" },
+        { id: "kalender", toggle: "sec-kalender", label: "Kalender & jadwal", extra: true },
+        { id: "sosmed", toggle: "sec-sosmed", label: "Sosial media & kontak cepat", extra: true }
       ]
     },
     {
@@ -1061,10 +1101,22 @@
           order.push(id);
         }
       });
-      page.blocks.forEach(function (block) {
-        if (!seen[block.id]) {
-          order.push(block.id);
+      /* Blok baru (mis. kalender/sosmed) disisipkan pada posisi default,
+         bukan sekadar ditempel di akhir, agar layout tersimpan tetap rapi. */
+      page.blocks.forEach(function (block, defaultIndex) {
+        if (seen[block.id]) {
+          return;
         }
+        var insertAt = order.length;
+        for (var next = defaultIndex + 1; next < page.blocks.length; next += 1) {
+          var nextAt = order.indexOf(page.blocks[next].id);
+          if (nextAt !== -1) {
+            insertAt = nextAt;
+            break;
+          }
+        }
+        order.splice(insertAt, 0, block.id);
+        seen[block.id] = true;
       });
       pages[page.id] = order;
     });
@@ -1309,6 +1361,8 @@
       pages: data.pages,
       sections: data.sections,
       blog: data.blog,
+      kalender: data.kalender,
+      sosmed: data.sosmed,
       proses: data.sections.process.steps,
       statistik: data.sections.stats.items,
       footer: {
@@ -1344,6 +1398,8 @@
     }
 
     applyProcessRepeaters(payload.sections.process.steps);
+    ensureExtraBlocks();
+    renderExtraBlocks(payload);
     applyLayout();
     updateMapEmbeds();
     refreshAdvancedValues();
@@ -1803,6 +1859,173 @@
     updateExports();
     renderLayoutEditor();
     showToast("Semua urutan layout & widget dikembalikan ke default.");
+  }
+
+  /* ----------------------------------------------------------------------
+     Blok tambahan jalur utama: Kalender & Sosmed
+     Markup disuntikkan oleh JavaScript ke dalam <main>, sehingga HTML statis
+     tetap utuh saat JS mati. Konten berasal dari state.data agar ikut
+     tersimpan, diekspor ke JSON, dan muncul di ringkasan WhatsApp.
+     ---------------------------------------------------------------------- */
+  var EXTRA_BLOCKS = {
+    kalender: { label: "Kalender & jadwal", toggle: "sec-kalender" },
+    sosmed: { label: "Sosial media & kontak cepat", toggle: "sec-sosmed" }
+  };
+
+  function pageBlockExists(page, kind) {
+    var found = false;
+    page.blocks.forEach(function (block) {
+      if (block.id === kind) {
+        found = true;
+      }
+    });
+    return found;
+  }
+
+  function pageHasAuthoredBlocks(page) {
+    for (var index = 0; index < page.blocks.length; index += 1) {
+      var block = page.blocks[index];
+      if (!block.extra && layoutBlockElement(block)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function ensureExtraBlocks() {
+    var page = layoutPageByKey(currentPageKey());
+    var main = qs("main");
+    if (!page || !main) {
+      return;
+    }
+    var allowed = pageHasAuthoredBlocks(page);
+    Object.keys(EXTRA_BLOCKS).forEach(function (kind) {
+      var config = EXTRA_BLOCKS[kind];
+      var wanted = allowed && pageBlockExists(page, kind);
+      var existing = qs('[data-cp-extra-block="' + kind + '"]');
+      if (!wanted) {
+        if (existing && existing.parentNode) {
+          existing.parentNode.removeChild(existing);
+        }
+        return;
+      }
+      if (existing) {
+        return;
+      }
+      var section = document.createElement("section");
+      section.className = "cp-extra cp-extra-" + kind;
+      section.setAttribute("data-cp-extra-block", kind);
+      section.setAttribute("data-cp-toggle", config.toggle);
+      section.setAttribute("data-cp-toggle-group", "section");
+      section.setAttribute("data-cp-toggle-label", config.label);
+      main.appendChild(section);
+    });
+  }
+
+  function extraBlockHeadHtml(data, fallbackTitle) {
+    return '<div class="cp-extra-head">' +
+      (data.kicker ? '<span class="cp-extra-kicker">' + escapeHtml(data.kicker) + '</span>' : '') +
+      '<h2 class="cp-extra-title">' + escapeHtml(data.title || fallbackTitle) + '</h2>' +
+      (data.subtitle ? '<p class="cp-extra-sub">' + escapeHtml(data.subtitle) + '</p>' : '') +
+      '</div>';
+  }
+
+  function safeLinkHref(value) {
+    var url = String(value == null ? "" : value).trim();
+    if (!url) {
+      return "";
+    }
+    if (/^(https?:\/\/|mailto:|tel:)/i.test(url)) {
+      return url;
+    }
+    if (/^[a-z0-9][a-z0-9-]*(\.html|\.php)?$/i.test(url) || /^[./][a-z0-9][a-z0-9./_-]*$/i.test(url)) {
+      return url;
+    }
+    return "";
+  }
+
+  function kalenderBlockHtml(data) {
+    var jam = Array.isArray(data.jam) ? data.jam : [];
+    var slot = Array.isArray(data.slot) ? data.slot : [];
+    var hours = jam.map(function (item) {
+      var isOpen = item.buka !== false;
+      return '<li class="' + (isOpen ? "is-open" : "is-closed") + '">' +
+        '<span class="cp-cal-day">' + escapeHtml(item.hari || "-") + '</span>' +
+        '<span class="cp-cal-time">' + escapeHtml(item.waktu || "-") + '</span>' +
+        '<span class="cp-cal-flag">' + (isOpen ? "Buka" : "Tutup") + '</span>' +
+        '</li>';
+    }).join("");
+    var slots = slot.map(function (item) {
+      return '<span class="cp-cal-slot">' +
+        '<b>' + escapeHtml(item.label || "Slot") + '</b>' +
+        '<small>' + escapeHtml(item.waktu || "-") + '</small>' +
+        '</span>';
+    }).join("");
+
+    return '<div class="cp-extra-inner">' +
+      extraBlockHeadHtml(data, "Jadwal operasional") +
+      '<div class="cp-cal-grid">' +
+      '<div class="cp-cal-card">' +
+      '<h3 class="cp-cal-card-title"><i class="fas fa-clock" aria-hidden="true"></i> Jam buka</h3>' +
+      (hours ? '<ul class="cp-cal-hours">' + hours + '</ul>' : '<p class="cp-cal-empty">Jadwal belum diisi.</p>') +
+      '</div>' +
+      '<div class="cp-cal-card">' +
+      '<h3 class="cp-cal-card-title"><i class="fas fa-truck" aria-hidden="true"></i> Slot antar-jemput</h3>' +
+      (slots ? '<div class="cp-cal-slots">' + slots + '</div>' : '<p class="cp-cal-empty">Slot belum diisi.</p>') +
+      '<p class="cp-cal-hint">Pilih slot lalu konfirmasi lewat WhatsApp.</p>' +
+      '</div>' +
+      '</div>' +
+      '<div class="cp-cal-notes">' +
+      (data.catatan ? '<p class="cp-cal-note"><i class="fas fa-circle-info" aria-hidden="true"></i><span>' + escapeHtml(data.catatan) + '</span></p>' : '') +
+      (data.promo ? '<p class="cp-cal-promo"><i class="fas fa-tags" aria-hidden="true"></i><span>' + escapeHtml(data.promo) + '</span></p>' : '') +
+      '</div>' +
+      '</div>';
+  }
+
+  function sosmedBlockHtml(data, payload) {
+    var links = Array.isArray(data.links) ? data.links : [];
+    var cards = links.map(function (item) {
+      var href = safeLinkHref(item.url);
+      var icon = /^[a-z0-9 -]+$/i.test(String(item.icon || "")) ? String(item.icon) : "fas fa-link";
+      var inner = '<span class="cp-sos-icon"><i class="' + escapeAttr(icon) + '" aria-hidden="true"></i></span>' +
+        '<span class="cp-sos-text"><b>' + escapeHtml(item.label || "Tautan") + '</b>' +
+        '<small>' + escapeHtml(item.value || "") + '</small></span>';
+      if (href) {
+        return '<a class="cp-sos-card" href="' + escapeAttr(href) + '" target="_blank" rel="noopener">' + inner + '</a>';
+      }
+      return '<span class="cp-sos-card is-static">' + inner + '</span>';
+    }).join("");
+
+    var alamat = payload && payload.kontak && payload.kontak.alamat
+      ? payload.kontak.alamat
+      : DEFAULTS.kontak.alamat;
+    var waNumber = payload && payload.kontak && payload.kontak.wa_number
+      ? payload.kontak.wa_number
+      : "6285325730777";
+    var waUrl = "https://wa.me/" + waNumber;
+    var kredit = data.kredit || "Digital313";
+    var kreditUrl = safeLinkHref(data.kredit_url) || CREDIT_WA;
+
+    return '<div class="cp-extra-inner">' +
+      extraBlockHeadHtml(data, "Media sosial & kontak cepat") +
+      '<div class="cp-sos-grid">' + (cards || '<p class="cp-cal-empty">Tautan belum diisi.</p>') + '</div>' +
+      '<div class="cp-sos-foot">' +
+      '<p class="cp-sos-address"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> <span>' + escapeHtml(alamat) + '</span></p>' +
+      '<p class="cp-sos-credit">Dibuat oleh <a href="' + escapeAttr(kreditUrl) + '" target="_blank" rel="noopener">' +
+      escapeHtml(kredit) + '</a> · <a href="' + escapeAttr(waUrl) + '" target="_blank" rel="noopener">WhatsApp 085325730777</a></p>' +
+      '</div>' +
+      '</div>';
+  }
+
+  function renderExtraBlocks(payload) {
+    var kalender = qs('[data-cp-extra-block="kalender"]');
+    if (kalender) {
+      kalender.innerHTML = kalenderBlockHtml(payload.kalender || DEFAULTS.kalender);
+    }
+    var sosmed = qs('[data-cp-extra-block="sosmed"]');
+    if (sosmed) {
+      sosmed.innerHTML = sosmedBlockHtml(payload.sosmed || DEFAULTS.sosmed, payload);
+    }
   }
 
   /* ----------------------------------------------------------------------
@@ -2990,6 +3213,8 @@
       },
       sections: payload.sections,
       blog: payload.blog,
+      kalender: payload.kalender,
+      sosmed: payload.sosmed,
       proses: payload.proses,
       statistik: payload.statistik,
       layanan: payload.layanan,
@@ -3101,6 +3326,31 @@
       lines.push("Urutan langkah: " + config.layout.item.process.join(" → "));
       lines.push("Urutan kartu layanan: " + config.layout.item.offer.join(" → "));
       lines.push("Urutan daftar layanan: " + config.layout.item.layanan.join(" → "));
+      lines.push("");
+    }
+    if (config.kalender) {
+      lines.push("*Jadwal operasional:*");
+      (config.kalender.jam || []).forEach(function (item) {
+        lines.push("- " + item.hari + ": " + item.waktu + (item.buka === false ? " (tutup)" : ""));
+      });
+      if (config.kalender.slot && config.kalender.slot.length) {
+        lines.push("Slot antar-jemput: " + config.kalender.slot.map(function (item) {
+          return item.label + " " + item.waktu;
+        }).join(" · "));
+      }
+      if (config.kalender.catatan) {
+        lines.push("Catatan: " + config.kalender.catatan);
+      }
+      if (config.kalender.promo) {
+        lines.push("Promo: " + config.kalender.promo);
+      }
+      lines.push("");
+    }
+    if (config.sosmed) {
+      lines.push("*Sosmed & kontak cepat:*");
+      (config.sosmed.links || []).forEach(function (item) {
+        lines.push("- " + item.label + ": " + item.value);
+      });
       lines.push("");
     }
     lines.push("Gambar diganti: " + config.gambar.diganti + " dari " + config.gambar.total_slot + " slot.");
@@ -3654,6 +3904,15 @@
     document.addEventListener("noor:clientdata", function (event) {
       var source = event.detail && event.detail.source;
       if (source === "json") {
+        var incomingData = event.detail && event.detail.data;
+        if (isObject(incomingData)) {
+          ["kalender", "sosmed"].forEach(function (key) {
+            if (isObject(incomingData[key])) {
+              state.data[key] = deepMerge(clone(DEFAULTS[key]), incomingData[key]);
+            }
+          });
+          saveState();
+        }
         if (!layoutFromStorage) {
           var incomingLayout = event.detail && event.detail.data && event.detail.data.layout;
           var incomingPages = incomingLayout && (incomingLayout.halaman || incomingLayout.pages);
@@ -3705,6 +3964,7 @@
     renderBlogEditor();
     renderSlotGroups();
     renderThemes();
+    ensureExtraBlocks();
     renderToggleGroups();
     renderLayoutEditor();
     bindEvents();

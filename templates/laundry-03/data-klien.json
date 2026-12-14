@@ -109,7 +109,7 @@
   },
   "layout": {
     "mode": "blogger-widget-ready",
-    "urutan": ["brand", "contact", "hero", "process", "services", "about", "stats", "cta", "map", "footer"],
+    "urutan": ["brand", "contact", "hero", "process", "services", "about", "stats", "cta", "map", "kalender", "sosmed", "footer"],
     "widgets": [
       { "id": "brand", "label": "Identitas usaha", "data": "brand", "repeatable": false },
       { "id": "contact", "label": "Kontak & WhatsApp", "data": "kontak", "repeatable": false },
@@ -120,13 +120,15 @@
       { "id": "stats", "label": "Statistik", "data": "sections.stats", "repeatable": true },
       { "id": "cta", "label": "Ajakan WhatsApp", "data": "sections.cta", "repeatable": false },
       { "id": "map", "label": "Peta & alamat", "data": "kontak", "repeatable": false },
+      { "id": "kalender", "label": "Kalender & jadwal", "data": "kalender", "repeatable": false },
+      { "id": "sosmed", "label": "Sosial media & kontak cepat", "data": "sosmed", "repeatable": false },
       { "id": "footer", "label": "Footer & kredit", "data": "brand.deskripsi", "repeatable": false }
     ],
     "halaman": {
-      "index": ["hero", "process", "offers", "cta", "testimonials", "stats", "about", "map"],
-      "about": ["page-hero", "about", "process", "cta", "testimonials", "stats", "map"],
-      "services": ["page-hero", "process", "offers", "cta", "testimonials", "map"],
-      "contact": ["page-hero", "contact"],
+      "index": ["hero", "process", "offers", "kalender", "cta", "testimonials", "stats", "about", "sosmed", "map"],
+      "about": ["page-hero", "about", "process", "cta", "testimonials", "stats", "kalender", "map", "sosmed"],
+      "services": ["page-hero", "process", "offers", "kalender", "cta", "testimonials", "map", "sosmed"],
+      "contact": ["page-hero", "contact", "kalender", "sosmed"],
       "blog": ["page-hero", "blog"],
       "blog_details": ["page-hero", "article"]
     },
@@ -155,6 +157,36 @@
     { "nama": "Setrika Saja", "deskripsi": "Pakaian rapi dengan setrika uap dan pewangi premium.", "harga": "Mulai Rp5.000/kg", "ikon": "assets/img/icon/services-icon3.svg" },
     { "nama": "Antar Jemput", "deskripsi": "Gratis antar-jemput untuk area Malang dengan minimal order.", "harga": "Gratis*", "ikon": "assets/img/icon/services-icon1.svg" }
   ],
+  "kalender": {
+    "kicker": "Jadwal & Antar-Jemput",
+    "title": "Jadwal operasional {{brand.nama}}",
+    "subtitle": "Cuci, setrika, dan antar-jemput berjalan setiap hari. Pilih slot yang paling nyaman untuk Anda.",
+    "jam": [
+      { "hari": "Senin – Jumat", "waktu": "07.00 – 21.00", "buka": true },
+      { "hari": "Sabtu", "waktu": "07.00 – 20.00", "buka": true },
+      { "hari": "Minggu & hari libur", "waktu": "08.00 – 17.00", "buka": true }
+    ],
+    "slot": [
+      { "label": "Pagi", "waktu": "08.00 – 10.00" },
+      { "label": "Siang", "waktu": "12.00 – 14.00" },
+      { "label": "Sore", "waktu": "16.00 – 18.00" }
+    ],
+    "catatan": "Libur nasional tetap melayani antar-jemput terbatas. Konfirmasi jadwal lewat WhatsApp agar kurir tidak menunggu.",
+    "promo": "Antar-jemput gratis untuk area Malang dengan minimal order 3 kg."
+  },
+  "sosmed": {
+    "kicker": "Terhubung",
+    "title": "Media sosial & kontak cepat",
+    "subtitle": "Ikuti kabar terbaru {{brand.nama}} atau hubungi kami langsung untuk jadwal antar-jemput.",
+    "links": [
+      { "label": "WhatsApp", "value": "0853-2573-0777", "url": "https://wa.me/6285325730777", "icon": "fab fa-whatsapp" },
+      { "label": "Instagram", "value": "@noorlaundry.id", "url": "https://www.instagram.com/noorlaundry.id", "icon": "fab fa-instagram" },
+      { "label": "Email", "value": "halo@noorlaundry.id", "url": "mailto:halo@noorlaundry.id", "icon": "fas fa-envelope" },
+      { "label": "Alamat", "value": "Jl. Kebonsari IV No.18A, Malang", "url": "https://www.google.com/maps/search/?api=1&query=Jl.+Kebonsari+IV+No.18A,+Malang", "icon": "fas fa-map-marker-alt" }
+    ],
+    "kredit": "Digital313",
+    "kredit_url": "https://wa.me/6285325730777"
+  },
   "testimoni": [
     { "isi": "Hasil cuciannya bersih dan wangi. Penjemputan tepat waktu, jadi tidak perlu keluar rumah.", "nama": "Rina", "peran": "Pelanggan Kebonsari" },
     { "isi": "Bed cover dan selimut kembali rapi seperti baru. Pelayanannya ramah dan komunikatif.", "nama": "Aditya", "peran": "Pelanggan Sukun" },
