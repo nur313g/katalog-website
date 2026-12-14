@@ -534,6 +534,110 @@
     { id: "footer", label: "Footer & kredit", data: "brand.deskripsi", repeatable: false }
   ];
 
+  /*
+   * Layout modular ala Blogger: setiap blok adalah widget dengan id stabil
+   * yang dipetakan ke atribut data-cp-toggle yang sudah ada di markup asli.
+   * Urutan hanya diterapkan oleh JavaScript; ketika JS mati, HTML tetap pada
+   * urutan aslinya. Struktur ini selaras dengan `layout.halaman` di
+   * data-klien.json sehingga konfigurasi bisa dipindah antar halaman.
+   */
+  var LAYOUT_PAGES = [
+    {
+      id: "index",
+      label: "index.html · Beranda",
+      blocks: [
+        { id: "hero", toggle: "sec-hero", label: "Hero beranda" },
+        { id: "process", toggle: "sec-process", label: "Proses / cara kerja" },
+        { id: "offers", toggle: "sec-offers", label: "Layanan unggulan" },
+        { id: "cta", toggle: "sec-cta", label: "Ajakan WhatsApp (CTA)" },
+        { id: "testimonials", toggle: "sec-testimonials", label: "Testimoni" },
+        { id: "stats", toggle: "sec-stats", label: "Statistik" },
+        { id: "about", toggle: "sec-about", label: "Tentang kami" },
+        { id: "map", toggle: "sec-map", label: "Peta lokasi" }
+      ]
+    },
+    {
+      id: "about",
+      label: "about.html · Tentang Kami",
+      blocks: [
+        { id: "page-hero", toggle: "sec-page-hero", label: "Banner halaman" },
+        { id: "about", toggle: "sec-about", label: "Tentang kami" },
+        { id: "process", toggle: "sec-process", label: "Proses / cara kerja" },
+        { id: "cta", toggle: "sec-cta", label: "Ajakan WhatsApp (CTA)" },
+        { id: "testimonials", toggle: "sec-testimonials", label: "Testimoni" },
+        { id: "stats", toggle: "sec-stats", label: "Statistik" },
+        { id: "map", toggle: "sec-map", label: "Peta lokasi" }
+      ]
+    },
+    {
+      id: "services",
+      label: "services.html · Layanan",
+      blocks: [
+        { id: "page-hero", toggle: "sec-page-hero", label: "Banner halaman" },
+        { id: "process", toggle: "sec-process", label: "Proses / cara kerja" },
+        { id: "offers", toggle: "sec-offers", label: "Layanan unggulan" },
+        { id: "cta", toggle: "sec-cta", label: "Ajakan WhatsApp (CTA)" },
+        { id: "testimonials", toggle: "sec-testimonials", label: "Testimoni" },
+        { id: "map", toggle: "sec-map", label: "Peta lokasi" }
+      ]
+    },
+    {
+      id: "contact",
+      label: "contact.html · Kontak",
+      blocks: [
+        { id: "page-hero", toggle: "sec-page-hero", label: "Banner halaman" },
+        { id: "contact", toggle: "sec-contact", label: "Formulir & info kontak" }
+      ]
+    },
+    {
+      id: "blog",
+      label: "blog.html · Daftar Blog",
+      blocks: [
+        { id: "page-hero", toggle: "sec-page-hero", label: "Banner halaman" },
+        { id: "blog", toggle: "sec-blog", label: "Daftar artikel & sidebar" }
+      ]
+    },
+    {
+      id: "blog_details",
+      label: "blog_details.html · Detail Blog",
+      blocks: [
+        { id: "page-hero", toggle: "sec-page-hero", label: "Banner halaman" },
+        { id: "article", toggle: "sec-article", label: "Isi artikel & sidebar" }
+      ]
+    }
+  ];
+
+  /*
+   * Item di dalam widget yang bisa diurutkan. Sumber datanya adalah array di
+   * state.data, jadi urutan yang terlihat, ekspor JSON, dan ringkasan
+   * WhatsApp selalu memakai urutan yang sama.
+   */
+  var LAYOUT_ITEMS = [
+    { id: "process", label: "Langkah Cara Kerja", hint: "Urutan kartu proses di beranda, About, dan Services.", path: "sections.process.steps", title: "judul", editor: "sections" },
+    { id: "offer", label: "Kartu Layanan Unggulan", hint: "Dua kartu pada blok Layanan unggulan.", path: "sections.offer.items", title: "nama", editor: "sections" },
+    { id: "layanan", label: "Daftar Layanan & Tarif", hint: "Urutan layanan pada data, JSON, dan ringkasan WhatsApp.", path: "layanan", title: "nama", editor: "services" }
+  ];
+
+  var PAGE_FILES = {
+    "": "index",
+    "index.html": "index",
+    "about.html": "about",
+    "services.html": "services",
+    "contact.html": "contact",
+    "blog.html": "blog",
+    "blog_details.html": "blog_details"
+  };
+
+  function defaultLayoutPages() {
+    var pages = {};
+    LAYOUT_PAGES.forEach(function (page) {
+      pages[page.id] = page.blocks.map(function (block) {
+        return block.id;
+      });
+    });
+    return pages;
+  }
+
   var ADVANCED_SECTIONS = [
     {
       id: "process",
@@ -659,6 +763,7 @@
     }
   ];
 
+  var layoutFromStorage = false;
   var state = loadState();
   var originals = new WeakMap();
   var originalHidden = new WeakMap();
@@ -834,7 +939,12 @@
      Persistence
      ---------------------------------------------------------------------- */
   function createState() {
-    return { data: clone(DEFAULTS), images: {}, hidden: {} };
+    return {
+      data: clone(DEFAULTS),
+      images: {},
+      hidden: {},
+      layout: { pages: defaultLayoutPages() }
+    };
   }
 
   function loadState() {
@@ -864,6 +974,13 @@
           }
         });
       }
+      var layoutPages = isObject(parsed.layout) && isObject(parsed.layout.pages)
+        ? parsed.layout.pages
+        : (isObject(parsed.layout) && isObject(parsed.layout.halaman) ? parsed.layout.halaman : null);
+      if (layoutPages) {
+        fresh.layout.pages = sanitizeLayoutPages(layoutPages);
+        layoutFromStorage = true;
+      }
     } catch (error) {
       return fresh;
     }
@@ -872,6 +989,38 @@
 
   function textOr(value, fallback) {
     return typeof value === "string" && value.trim() ? value : fallback;
+  }
+
+  function sanitizeLayoutPages(input) {
+    var pages = defaultLayoutPages();
+    if (!isObject(input)) {
+      return pages;
+    }
+    LAYOUT_PAGES.forEach(function (page) {
+      var saved = input[page.id];
+      if (!Array.isArray(saved)) {
+        return;
+      }
+      var valid = {};
+      page.blocks.forEach(function (block) {
+        valid[block.id] = true;
+      });
+      var seen = {};
+      var order = [];
+      saved.forEach(function (id) {
+        if (typeof id === "string" && valid[id] && !seen[id]) {
+          seen[id] = true;
+          order.push(id);
+        }
+      });
+      page.blocks.forEach(function (block) {
+        if (!seen[block.id]) {
+          order.push(block.id);
+        }
+      });
+      pages[page.id] = order;
+    });
+    return pages;
   }
 
   function sanitizeState(target) {
@@ -1070,6 +1219,7 @@
         data: state.data,
         images: state.images,
         hidden: state.hidden,
+        layout: { pages: state.layout.pages },
         widgets: WIDGET_SCHEMA
       }));
       return true;
@@ -1144,6 +1294,7 @@
     }
 
     applyProcessRepeaters(payload.sections.process.steps);
+    applyLayout();
     updateMapEmbeds();
     refreshAdvancedValues();
     applyVisibility();
@@ -1286,6 +1437,75 @@
     });
   }
 
+  function renderLayoutEditor() {
+    var select = qs("[data-cp-layout-page]");
+    if (select && !layoutPageByKey(select.value)) {
+      select.value = currentPageKey();
+    }
+    var pageId = select ? select.value : currentPageKey();
+    var page = layoutPageByKey(pageId) || LAYOUT_PAGES[0];
+    if (!page) {
+      return;
+    }
+
+    var order = state.layout.pages[page.id] || page.blocks.map(function (block) {
+      return block.id;
+    });
+    var blocksById = {};
+    page.blocks.forEach(function (block) {
+      blocksById[block.id] = block;
+    });
+
+    var editor = qs("[data-cp-layout-editor]");
+    if (editor) {
+      var rows = order.map(function (id, index) {
+        var block = blocksById[id];
+        if (!block) {
+          return "";
+        }
+        var element = layoutBlockElement(block);
+        var hidden = element ? toggleIsHidden(element) : false;
+        return '<div class="cp-layout-row" data-cp-layout-row="' + escapeAttr(block.id) + '">' +
+          '<span class="cp-layout-index" aria-hidden="true">' + (index + 1) + '</span>' +
+          '<span class="cp-layout-name"><b>' + escapeHtml(block.label) + '</b><small>widget: ' + escapeHtml(block.id) + '</small></span>' +
+          '<label class="cp-layout-vis" title="Tampilkan blok ini">' +
+          '  <input type="checkbox" data-cp-layout-toggle="' + escapeAttr(block.toggle) + '"' + (hidden ? "" : " checked") + '>' +
+          '  <span>Tampil</span>' +
+          '</label>' +
+          '<span class="cp-layout-actions">' +
+          '  <button type="button" class="cp-layout-move" data-cp-layout-move="' + escapeAttr(page.id + "|" + block.id + "|-1") + '" aria-label="Naikkan ' + escapeAttr(block.label) + '"' + (index === 0 ? " disabled" : "") + '>&uarr;</button>' +
+          '  <button type="button" class="cp-layout-move" data-cp-layout-move="' + escapeAttr(page.id + "|" + block.id + "|1") + '" aria-label="Turunkan ' + escapeAttr(block.label) + '"' + (index === order.length - 1 ? " disabled" : "") + '>&darr;</button>' +
+          '</span>' +
+          '</div>';
+      }).join("");
+      editor.innerHTML = rows || '<p class="cp-hint">Halaman ini tidak memiliki blok yang bisa diurutkan.</p>';
+    }
+
+    var itemWrap = qs("[data-cp-layout-items]");
+    if (!itemWrap) {
+      return;
+    }
+    itemWrap.innerHTML = LAYOUT_ITEMS.map(function (widget) {
+      var items = getWidgetItems(widget.id) || [];
+      var itemRows = items.map(function (item, index) {
+        var title = item && item[widget.title] ? String(item[widget.title]) : "Item " + (index + 1);
+        var extra = widget.id === "layanan" && item && item.harga ? " · " + item.harga : "";
+        return '<div class="cp-layout-item-row">' +
+          '<span class="cp-layout-index" aria-hidden="true">' + (index + 1) + '</span>' +
+          '<span class="cp-layout-name"><b>' + escapeHtml(title) + '</b><small>' + escapeHtml(extra.replace(/^ · /, "") || widget.id) + '</small></span>' +
+          '<span class="cp-layout-actions">' +
+          '  <button type="button" class="cp-layout-move" data-cp-widget-move="' + escapeAttr(widget.id + "|" + index + "|-1") + '" aria-label="Naikkan item ' + (index + 1) + '"' + (index === 0 ? " disabled" : "") + '>&uarr;</button>' +
+          '  <button type="button" class="cp-layout-move" data-cp-widget-move="' + escapeAttr(widget.id + "|" + index + "|1") + '" aria-label="Turunkan item ' + (index + 1) + '"' + (index === items.length - 1 ? " disabled" : "") + '>&darr;</button>' +
+          '</span>' +
+          '</div>';
+      }).join("");
+      return '<div class="cp-layout-item-group">' +
+        '<div class="cp-layout-item-head"><b>' + escapeHtml(widget.label) + '</b><small>' + escapeHtml(widget.hint) + '</small></div>' +
+        '<div class="cp-layout-item-list">' + (itemRows || '<p class="cp-hint">Belum ada item.</p>') + '</div>' +
+        '</div>';
+    }).join("");
+  }
+
   function setToggleVisibility(id, visible) {
     if (!id) {
       return;
@@ -1335,6 +1555,204 @@
       footer: hiddenIdsByGroup("footer").length,
       section: hiddenIdsByGroup("section").length
     };
+  }
+
+  /* ----------------------------------------------------------------------
+     Modular layout (Blogger-style widgets)
+     The static markup is never rewritten. Blocks are moved at runtime using
+     the existing data-cp-toggle hooks, so the authored order is the fallback.
+     ---------------------------------------------------------------------- */
+  function currentPageKey() {
+    var file = "";
+    try {
+      var path = window.location.pathname || "";
+      file = path.split("/").pop().toLowerCase();
+    } catch (error) {
+      file = "";
+    }
+    return PAGE_FILES[file] || "index";
+  }
+
+  function layoutPageByKey(key) {
+    for (var index = 0; index < LAYOUT_PAGES.length; index += 1) {
+      if (LAYOUT_PAGES[index].id === key) {
+        return LAYOUT_PAGES[index];
+      }
+    }
+    return null;
+  }
+
+  function layoutBlockElement(block) {
+    return qs('[data-cp-toggle="' + String(block.toggle).replace(/"/g, "") + '"]');
+  }
+
+  function applyLayout() {
+    var key = currentPageKey();
+    var page = layoutPageByKey(key);
+    if (!page) {
+      return;
+    }
+    var order = state.layout.pages[key] || page.blocks.map(function (block) {
+      return block.id;
+    });
+    var blocksById = {};
+    page.blocks.forEach(function (block) {
+      blocksById[block.id] = block;
+    });
+
+    var nodes = [];
+    order.forEach(function (id) {
+      var block = blocksById[id];
+      if (!block) {
+        return;
+      }
+      var node = layoutBlockElement(block);
+      if (node && nodes.indexOf(node) === -1) {
+        nodes.push(node);
+      }
+    });
+    if (nodes.length < 2) {
+      return;
+    }
+
+    var groups = [];
+    nodes.forEach(function (node) {
+      var parent = node.parentNode;
+      if (!parent) {
+        return;
+      }
+      var group = null;
+      for (var index = 0; index < groups.length; index += 1) {
+        if (groups[index].parent === parent) {
+          group = groups[index];
+          break;
+        }
+      }
+      if (!group) {
+        group = { parent: parent, nodes: [] };
+        groups.push(group);
+      }
+      group.nodes.push(node);
+    });
+
+    groups.forEach(function (group) {
+      var desired = group.nodes;
+      if (desired.length < 2) {
+        return;
+      }
+      var current = Array.prototype.filter.call(group.parent.children, function (child) {
+        return desired.indexOf(child) !== -1;
+      });
+      var same = current.length === desired.length && current.every(function (node, index) {
+        return node === desired[index];
+      });
+      if (same) {
+        return;
+      }
+      var anchor = current.length ? current[0].nextSibling : null;
+      while (anchor && desired.indexOf(anchor) !== -1) {
+        anchor = anchor.nextSibling;
+      }
+      desired.forEach(function (node) {
+        group.parent.insertBefore(node, anchor);
+      });
+    });
+  }
+
+  function layoutOrderLabels(pageKey) {
+    var page = layoutPageByKey(pageKey);
+    if (!page) {
+      return [];
+    }
+    var order = state.layout.pages[pageKey] || page.blocks.map(function (block) {
+      return block.id;
+    });
+    var blocksById = {};
+    page.blocks.forEach(function (block) {
+      blocksById[block.id] = block;
+    });
+    return order.map(function (id) {
+      return blocksById[id] ? blocksById[id].label : id;
+    });
+  }
+
+  function getWidgetItems(widgetId) {
+    if (widgetId === "process") {
+      return state.data.sections.process.steps;
+    }
+    if (widgetId === "offer") {
+      return state.data.sections.offer.items;
+    }
+    if (widgetId === "layanan") {
+      return state.data.layanan;
+    }
+    return null;
+  }
+
+  function moveLayoutBlock(pageId, blockId, direction) {
+    var page = layoutPageByKey(pageId);
+    if (!page) {
+      return;
+    }
+    var order = (state.layout.pages[pageId] || []).slice();
+    var index = order.indexOf(blockId);
+    var target = index + direction;
+    if (index < 0 || target < 0 || target >= order.length) {
+      return;
+    }
+    order.splice(index, 1);
+    order.splice(target, 0, blockId);
+    state.layout.pages[pageId] = order;
+    saveState();
+    applyLayout();
+    updateExports();
+    renderLayoutEditor();
+    showToast("Urutan blok disimpan.");
+  }
+
+  function moveWidgetItem(widgetId, index, direction) {
+    var items = getWidgetItems(widgetId);
+    if (!items || index < 0 || index >= items.length) {
+      return;
+    }
+    var target = index + direction;
+    if (target < 0 || target >= items.length) {
+      return;
+    }
+    var moved = items.splice(index, 1)[0];
+    items.splice(target, 0, moved);
+    if (widgetId === "layanan") {
+      renderServicesEditor();
+    } else {
+      renderSectionsEditor();
+    }
+    saveState();
+    scheduleApply();
+    updateExports();
+    renderLayoutEditor();
+    showToast("Urutan item widget disimpan.");
+  }
+
+  function resetLayoutPage(pageId) {
+    var defaults = defaultLayoutPages();
+    if (!defaults[pageId]) {
+      return;
+    }
+    state.layout.pages[pageId] = defaults[pageId];
+    saveState();
+    applyLayout();
+    updateExports();
+    renderLayoutEditor();
+    showToast("Urutan layout halaman dikembalikan ke default.");
+  }
+
+  function resetLayoutAll() {
+    state.layout.pages = defaultLayoutPages();
+    saveState();
+    applyLayout();
+    updateExports();
+    renderLayoutEditor();
+    showToast("Semua urutan layout & widget dikembalikan ke default.");
   }
 
   /* ----------------------------------------------------------------------
@@ -1639,6 +2057,7 @@
       '      <button type="button" class="cp-tab" id="cp-tab-gambar" role="tab" aria-selected="false" aria-controls="cp-pane-gambar" data-cp-tab="gambar">Gambar &amp; Logo</button>' +
       '      <button type="button" class="cp-tab" id="cp-tab-tema" role="tab" aria-selected="false" aria-controls="cp-pane-tema" data-cp-tab="tema">Tema &amp; Ekspor</button>' +
       '      <button type="button" class="cp-tab" id="cp-tab-tampil" role="tab" aria-selected="false" aria-controls="cp-pane-tampil" data-cp-tab="tampil">Tampil</button>' +
+      '      <button type="button" class="cp-tab" id="cp-tab-layout" role="tab" aria-selected="false" aria-controls="cp-pane-layout" data-cp-tab="layout">Layout</button>' +
       '    </div>' +
       '    <div class="cp-body">' +
       '      <section class="cp-pane" id="cp-pane-data" role="tabpanel" aria-labelledby="cp-tab-data">' +
@@ -1702,6 +2121,29 @@
       '          <button type="button" class="cp-btn cp-btn-ghost cp-btn-danger" data-cp-reset-toggle-group="section">Reset seksi</button>' +
       '        </div>' +
       '        <p class="cp-hint">Reset semua juga mengembalikan seluruh pengaturan tampil/sembunyi ke default.</p>' +
+      '      </section>' +
+      '      <section class="cp-pane" id="cp-pane-layout" role="tabpanel" aria-labelledby="cp-tab-layout" hidden>' +
+      '        <p class="cp-intro">Susun blok halaman seperti widget Blogger. Urutan disimpan di browser ini, diterapkan saat halaman dibuka, dan tidak mengubah markup asli saat JavaScript mati.</p>' +
+      '        <p class="cp-note">Blok dan item di bawah ini juga diselaraskan dengan <code>data-klien.json</code>. Gunakan panah untuk memindahkan urutan; perubahan langsung terlihat di halaman yang sedang dibuka.</p>' +
+      '        <label class="cp-field"><span>Halaman yang diatur</span>' +
+      '          <select class="cp-input" data-cp-layout-page aria-label="Pilih halaman untuk layout">' +
+                   LAYOUT_PAGES.map(function (page) {
+                     return '<option value="' + escapeAttr(page.id) + '">' + escapeHtml(page.label) + '</option>';
+                   }).join("") +
+      '          </select>' +
+      '        </label>' +
+      '        <div class="cp-layout-toolbar">' +
+      '          <span class="cp-label">Urutan blok &amp; visibilitas</span>' +
+      '          <button type="button" class="cp-btn cp-btn-ghost" data-cp-layout-reset>Reset halaman ini</button>' +
+      '        </div>' +
+      '        <div data-cp-layout-editor></div>' +
+      '        <div class="cp-btn-row">' +
+      '          <button type="button" class="cp-btn cp-btn-ghost cp-btn-danger" data-cp-layout-reset-all>Reset semua layout</button>' +
+      '        </div>' +
+      '        <h3 class="cp-section-title">Urutan item widget</h3>' +
+      '        <p class="cp-intro">Atur urutan item yang berulang. Urutan ini ikut tersimpan, diekspor ke JSON, dan tampil di ringkasan WhatsApp.</p>' +
+      '        <div data-cp-layout-items></div>' +
+      '        <p class="cp-note"><b>Fallback aman:</b> pengurutan hanya berjalan di browser. Jika JavaScript atau localStorage gagal, website tetap tampil dengan urutan HTML asli dan identitas default Noor Laundry.</p>' +
       '      </section>' +
       '      <section class="cp-pane" id="cp-pane-tema" role="tabpanel" aria-labelledby="cp-tab-tema" hidden>' +
       '        <h3 class="cp-section-title">Pilih tema (theme-01 – theme-10)</h3>' +
@@ -2185,7 +2627,36 @@
         urutan: WIDGET_SCHEMA.map(function (widget) {
           return widget.id;
         }),
-        widgets: clone(WIDGET_SCHEMA)
+        halaman: clone(state.layout.pages),
+        halaman_aktif: currentPageKey(),
+        widgets: WIDGET_SCHEMA.map(function (widget) {
+          var entry = clone(widget);
+          if (widget.id === "process") {
+            entry.items = state.data.sections.process.steps.map(function (item) {
+              return item.judul;
+            });
+          } else if (widget.id === "services") {
+            entry.items = state.data.layanan.map(function (item) {
+              return item.nama;
+            });
+          } else if (widget.id === "stats") {
+            entry.items = state.data.sections.stats.items.map(function (item) {
+              return item.nilai + " — " + item.label;
+            });
+          }
+          return entry;
+        }),
+        item: {
+          process: state.data.sections.process.steps.map(function (item) {
+            return item.judul;
+          }),
+          offer: state.data.sections.offer.items.map(function (item) {
+            return item.nama;
+          }),
+          layanan: state.data.layanan.map(function (item) {
+            return item.nama;
+          })
+        }
       },
       gambar: {
         total_slot: SLOTS.length,
@@ -2249,6 +2720,14 @@
       });
       lines.push("Artikel detail: " + config.blog.detail.title);
       lines.push("Penulis: " + config.blog.detail.author_name + " · " + config.blog.detail.comments_title);
+      lines.push("");
+    }
+    if (config.layout && config.layout.halaman) {
+      lines.push("*Layout & widget:*");
+      lines.push("Urutan beranda: " + layoutOrderLabels("index").join(" → "));
+      lines.push("Urutan langkah: " + config.layout.item.process.join(" → "));
+      lines.push("Urutan kartu layanan: " + config.layout.item.offer.join(" → "));
+      lines.push("Urutan daftar layanan: " + config.layout.item.layanan.join(" → "));
       lines.push("");
     }
     lines.push("Gambar diganti: " + config.gambar.diganti + " dari " + config.gambar.total_slot + " slot.");
@@ -2433,6 +2912,7 @@
     renderBlogEditor();
     renderThemes();
     renderToggleGroups();
+    renderLayoutEditor();
     applyImages();
     applyPreview();
     saveState();
@@ -2521,6 +3001,9 @@
     if (name === "tampil") {
       renderToggleGroups();
     }
+    if (name === "layout") {
+      renderLayoutEditor();
+    }
   }
 
   /* ----------------------------------------------------------------------
@@ -2531,7 +3014,8 @@
       ".cp-fab, [data-cp-close], [data-cp-tab], [data-cp-add-service], [data-cp-remove-service], " +
       "[data-cp-slot-apply], [data-cp-slot-reset], [data-cp-theme], [data-cp-copy-json], " +
       "[data-cp-download-json], [data-cp-copy-wa], [data-cp-reset-all], [data-cp-reset-section], " +
-      "[data-cp-add-step], [data-cp-remove-step], [data-cp-reset-toggle-group]"
+      "[data-cp-add-step], [data-cp-remove-step], [data-cp-reset-toggle-group], " +
+      "[data-cp-layout-move], [data-cp-widget-move], [data-cp-layout-reset], [data-cp-layout-reset-all]"
     ) : null;
 
     if (!target) {
@@ -2650,6 +3134,29 @@
       resetToggleGroup(target.getAttribute("data-cp-reset-toggle-group"));
       return;
     }
+    if (target.hasAttribute("data-cp-layout-move")) {
+      var layoutMove = String(target.getAttribute("data-cp-layout-move")).split("|");
+      if (layoutMove.length === 3) {
+        moveLayoutBlock(layoutMove[0], layoutMove[1], Number(layoutMove[2]));
+      }
+      return;
+    }
+    if (target.hasAttribute("data-cp-widget-move")) {
+      var widgetMove = String(target.getAttribute("data-cp-widget-move")).split("|");
+      if (widgetMove.length === 3) {
+        moveWidgetItem(widgetMove[0], Number(widgetMove[1]), Number(widgetMove[2]));
+      }
+      return;
+    }
+    if (target.hasAttribute("data-cp-layout-reset")) {
+      var layoutSelect = qs("[data-cp-layout-page]");
+      resetLayoutPage(layoutSelect ? layoutSelect.value : currentPageKey());
+      return;
+    }
+    if (target.hasAttribute("data-cp-layout-reset-all")) {
+      resetLayoutAll();
+      return;
+    }
     if (target.hasAttribute("data-cp-reset-all")) {
       resetAll();
     }
@@ -2686,6 +3193,20 @@
   }
 
   function handleRootChange(event) {
+    var layoutPage = event.target.closest ? event.target.closest("[data-cp-layout-page]") : null;
+    if (layoutPage) {
+      renderLayoutEditor();
+      return;
+    }
+
+    var layoutToggle = event.target.closest ? event.target.closest("[data-cp-layout-toggle]") : null;
+    if (layoutToggle) {
+      setToggleVisibility(layoutToggle.getAttribute("data-cp-layout-toggle"), layoutToggle.checked);
+      renderLayoutEditor();
+      renderToggleGroups();
+      return;
+    }
+
     var toggleInput = event.target.closest ? event.target.closest("[data-cp-toggle-input]") : null;
     if (toggleInput) {
       setToggleVisibility(toggleInput.getAttribute("data-cp-toggle-input"), toggleInput.checked);
@@ -2732,6 +3253,15 @@
     document.addEventListener("noor:clientdata", function (event) {
       var source = event.detail && event.detail.source;
       if (source === "json") {
+        if (!layoutFromStorage) {
+          var incomingLayout = event.detail && event.detail.data && event.detail.data.layout;
+          var incomingPages = incomingLayout && (incomingLayout.halaman || incomingLayout.pages);
+          if (isObject(incomingPages)) {
+            state.layout.pages = sanitizeLayoutPages(incomingPages);
+            saveState();
+            renderLayoutEditor();
+          }
+        }
         /* Re-assert saved preview values after data-klien.json finishes loading. */
         applyPreview();
         applyImages();
@@ -2775,6 +3305,7 @@
     renderSlotGroups();
     renderThemes();
     renderToggleGroups();
+    renderLayoutEditor();
     bindEvents();
 
     applyImages();
@@ -2796,8 +3327,16 @@
     getHidden: function () {
       return clone(state.hidden);
     },
+    getLayout: function () {
+      return clone(state.layout);
+    },
+    getLayoutPages: function () {
+      return clone(LAYOUT_PAGES);
+    },
     setHidden: setToggleVisibility,
     resetToggleGroup: resetToggleGroup,
+    resetLayoutPage: resetLayoutPage,
+    resetLayoutAll: resetLayoutAll,
     resetSection: resetSection,
     resetAll: resetAll
   };
